@@ -144,7 +144,9 @@ function ground(z){return Y+cameraHeight/z}
 function terrain(){
  let horizon=ground(16),w=max(W*1.14,H*1.43),left=(W-w)/2-p.x*.052*W
  rect('#1855ac',0,0,W,H)
- if(sky.naturalWidth)c.drawImage(sky,0,lv*418+2,1254,[409,400,405][lv],left,horizon-max(H*.39,horizon+H*.028),w,max(H*.39,horizon+H*.028))
+ // Keep the skyline at a constant scale and pan with the horizon.
+ const skyHeight=H*.67
+ if(sky.naturalWidth)c.drawImage(sky,0,lv*418+2,1254,[409,400,405][lv],left,horizon-skyHeight,w,skyHeight)
  rect(lv?'#121c57':'#83b942',0,horizon,W,H)
  let travel=flight,offset=travel%1,index=floor(travel)
  let hd=surfaceRender?.(horizon,travel)
