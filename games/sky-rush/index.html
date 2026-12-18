@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>蒼閃 — SKY RUSH</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#03132e;color:white;font-family:Arial,'Hiragino Sans',sans-serif;overflow:hidden}
+canvas,main,#shade{position:fixed;inset:0;width:100%;height:100%}
+main{background:linear-gradient(90deg,#01133380,transparent 70%),linear-gradient(0deg,#031536b0,transparent 33%),url(v0.webp) center/cover}
+#shade{background:#000e2cb8;backdrop-filter:blur(7px);display:grid;place-content:center;text-align:center}
+[hidden]{display:none!important}
+#logo{position:absolute;top:19%;left:7%;transform:skew(-12deg);font-size:min(12.5vw,19vh);font-weight:1000;line-height:.78;letter-spacing:-.08em;filter:drop-shadow(.02em .04em #072956)}
+#logo span{display:block;background:linear-gradient(white,#b7f4ff 44%,#43cfff 48%,#0586f2);background-clip:text;color:transparent;-webkit-text-stroke:.012em #cffaff}
+#logo small{font-size:.115em;letter-spacing:.37em;display:flex;align-items:center;gap:1em;margin:0 0 1.45em .4em}
+#logo small:before{content:'';width:2.8em;height:.7em;background:repeating-linear-gradient(110deg,#ff5229 0 21%,transparent 21% 30%)}
+#actions{position:absolute;left:6.2%;top:65%;display:grid;gap:1.7vh;width:min(29vw,44vh)}
+button{cursor:pointer;border:0;color:white;font-weight:900;background:#0217359e;font-size:clamp(12px,2vmin,20px);padding:1em;letter-spacing:.1em}
+.primary,#how{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);padding:.82em 2em}
+.primary{background:linear-gradient(110deg,#ff3315,#ff7422);font-style:italic;font-size:clamp(15px,2.6vmin,27px);box-shadow:inset 0 2px #ffb96b}
+button:hover{filter:brightness(1.22)}button:active{transform:scale(.95)}
+footer{position:absolute;bottom:4%;left:6%;font:bold clamp(11px,1.8vmin,19px) monospace;letter-spacing:.16em}
+#tools{position:fixed;right:max(2vw,env(safe-area-inset-right));top:3%;display:flex;gap:8px}
+#tools button{padding:10px;border:1px solid #c2eeff66;border-radius:50%;display:grid;place-content:center;width:42px;height:42px}
+svg{width:20px;fill:none;stroke:white;stroke-width:2}
+#pulse{position:fixed;bottom:5%;right:4%;width:clamp(70px,13vmin,120px);aspect-ratio:1;border:2px solid #8efaff;border-radius:100%;font:bold clamp(11px,1.9vmin,18px) monospace;padding:0;box-shadow:0 0 20px #00cfff55}
+h1{font-size:clamp(28px,7vmin,72px);font-style:italic;margin:0;letter-spacing:-.04em}p{white-space:pre-line;font-size:clamp(13px,2.2vmin,23px);line-height:1.9;margin:3vh auto}#shade button{min-width:220px;margin:4px auto}
+@media(max-aspect-ratio:1/1){main{background-position:67% center}#logo{font-size:17vw;top:13%}#actions{width:60vw;top:71%}footer{bottom:3%}}
+#sub{display:flex;gap:3px;transform:skew(-12deg);margin:0 3%}#sub button{flex:1;padding:.95em 0;clip-path:none;font-size:clamp(11px,1.8vmin,19px)}
+@media(max-height:460px){#actions{top:61%;width:38vw}#sub button{padding:.65em 0}#logo{top:14%}footer{bottom:2%}}
+#actions{width:min(36vw,53vh)}#sub button{font-size:clamp(10px,1.65vmin,18px)}
+@media(max-aspect-ratio:1/1){#actions{width:82vw}}@media(max-height:480px){#actions{width:45vw}}
+</style>
+<canvas id="screen"></canvas>
+<main id="home"><div id="logo"><small>蒼閃　/　SOUSEN</small>SKY<span>RUSH</span></div><div id="actions"><button class="primary" id="start">▶　出撃</button><div id="sub"><button id="how">操作方法</button><button id="tokyo">東京練習</button><button id="future">未来練習</button></div></div><footer>HI-SCORE　<b id="best"></b></footer></main>
+<button hidden id="pulse">BURST</button>
+<div id="shade" hidden><h1 id="head"></h1><p id="info"></p><button id="yes" class="primary"></button><button id="back">タイトルに戻る</button></div>
+<div id="tools"><button id="sound" aria-label="音声切替"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z" fill="white"/><path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="pause" hidden aria-label="一時停止">Ⅱ</button><button id="full" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+<script src="voices.js?v=5"></script><script src="sound.js?v=5"></script><script src="engine.js?v=5"></script><script src="runner.js?v=5"></script><script src="game.js?v=5"></script></html>
