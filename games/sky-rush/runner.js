@@ -54,30 +54,3 @@ function runner(){
  let u=(time*2.9+rnd(i))%1,z=x+(rnd(i+11)-.5)*S*(.04+u*.22),b=y+S*(.1+u*.11)
  line(lv?'#ffe694ac':'#fffbe6aa',S*.002,z,b,z+(z-x)*.12,b+S*.015*u)}
 }
-function causeway(z,z2,a,b,n){
- let w=1.38,k=px(-w,z),l=px(w,z),m=px(-w,z2),r=px(w,z2)
- let g=c.createLinearGradient(k,0,l,0)
- let colors=[['#685f4f','#b4afa0','#898679'],['#101329','#3a4767','#151c34'],['#536072','#fff4de','#7a8a96']][lv]
- colors.forEach((v,i)=>g.addColorStop(i/2,v))
- poly(g,m,a,r,a,l,b+1,k,b+1)
- for(let j=-8;j<=8;j++){
- let xx=j*.16
- line(j%4?'#00000014':'#00000031',S*.003/z,px(xx,z2),a,px(xx,z),b)}
- for(let side of [-1,1]){
- for(let [u,v,col] of [[1.32,1.38,'#252939'],[1.29,1.32,['#fff5c6','#ff973a','#00f6ff'][lv]],[1.21,1.22,'#ffffffae']]){
- poly(col,px(side*u,z2),a,px(side*v,z2),a,px(side*v,z),b,px(side*u,z),b)}
- if(n%2==1)line('#fffbe599',S*.011/z,px(side*.56,z2),a,px(side*.56,z),b)
- if(lv==2&&n%4==0)glow(px(side*1.3,z),b,S*.08/z,'#18ffff')
- }
- line('#0a102032',S*.004/z,k,b,l,b)
-}
-function spire(n,size){
- let h=75+130*rnd(n)
- let g=c.createLinearGradient(-26,0,24,0)
- g.addColorStop(0,'#193754');g.addColorStop(.4,'#779dac');g.addColorStop(.44,'#fffadc');g.addColorStop(1,'#ac8052')
- poly(g,-30,1,-12,-h,1,-h-14,21,-.53*h,24,0)
- poly('#2b4051',-8,-h,0,-h-9,5,-18,-15,0)
- for(let i=4;i<h-9;i+=6)rect('#7de7ee',-7,-i,5,1)
- line('#85ffff',1.6,-29,0,-12,-h,1,-h-14)
- glow(0,-h-14,7,'#ffa132')
-}
