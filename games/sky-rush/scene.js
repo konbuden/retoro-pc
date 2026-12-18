@@ -1,6 +1,61 @@
 const scenery=new Image();scenery.src='scenery.webp'
 const frames=[[46,3,447,480],[505,113,518,340],[1025,23,502,455],[103,504,311,502],[616,515,301,492],[1130,495,294,513]]
 const pavements=[]
+const walls=new Image();walls.src='walls.webp'
+// All corners use the same pinhole projection as the guard rail.
+function building(kind,x,z,height){
+ const house=kind===1,side=Math.sign(x)
+ const width=house?.345:min(.69,.26+height*.25)
+ const depth=width*(house?1.43:.92),back=z+depth
+ const inner=x-side*width/2,outer=x+side*width/2
+ const a=px(inner,z),b=px(outer,z),d=px(inner,back),e=px(outer,back)
+ if(min(a,b,d,e)>W+2||max(a,b,d,e)<-2)return
+ const y=ground(z),v=ground(back),h=S*height/z,k=h*z/back
+ const l=min(a,b),w=abs(b-a),m=house?.683:1
+ const face=house?[744,34,444,563]:kind===3?[19,640,590,594]:[644,640,590,594]
+ const tex=house?[53,222,590,374]:face
+ const levels=house?1:max(1,Math.round(h/w))
+ c.save()
+ c.globalAlpha=sat((16.5-z)/3)
+ if(!house){
+ c.save();c.translate(l,y);c.scale(1,-.32);c.globalAlpha*=.21
+ c.drawImage(walls,...face,0,0,w,h);c.restore()
+ poly('#74869b',a,y-h,b,y-h,e,v-k,d,v-k)
+ }else{
+ poly('#28361166',a,y,b,y,b+side*w*.5,y+h*.048,a+side*w*.2,y+h*.048)
+ }
+ // Receding wall: interpolate inverse depth in screen space.
+ const span=abs(d-a),count=min(44,Math.ceil(span/4))
+ poly(house?'#493c33':'#283754',a,y,d,v,d,v-m*k,a,y-m*h)
+ for(let i=0;i<count;i++){
+ const f=i/count,g=(i+1)/count
+ const q=f*z/(back-f*depth),r=g*z/(back-g*depth)
+ const X0=a+(d-a)*f,X1=a+(d-a)*g
+ const dh=(h+(k-h)*(f+g)*.5)*m/levels
+ for(let j=0;j<levels;j++){
+ const top=y+(v-y)*f-(h+(k-h)*f)*m*j/levels
+ const rise=(v-y-(k-h)*m*(j+.5)/levels)/count
+ c.save();c.transform(X1-X0,rise,0,dh,X0,top)
+ c.drawImage(walls,tex[0]+tex[2]*q,tex[1],tex[2]*(r-q),tex[3],0,-1.003,1+.7*count/span,1.006)
+ c.restore()
+ }}
+ poly(side>0?'#07133059':'#17234535',a,y,d,v,d,v-m*k,a,y-m*h)
+ if(house){
+ const ridge=(a+b)/2,far=(d+e)/2
+ const lip=a-side*w*.104,tip=d-side*abs(e-d)*.104
+ poly('#48474e',lip,y-h*.61,tip,v-k*.61,far,v-k,ridge,y-h)
+ for(let j=1;j<8;j++){
+ const f=j/8
+ line('#aca8a358',h*.006,lip+(ridge-lip)*f,y-h*(.61+.39*f),tip+(far-tip)*f,v-k*(.61+.39*f))
+ }
+ c.drawImage(walls,691,30,550,337,l-w*.119,y-h*1.007,w*1.238,h*.6)
+ c.drawImage(walls,744,366,444,231,l,y-h*.411,w,h*.411)
+ }else{
+ for(let j=0;j<levels;j++)c.drawImage(walls,...face,l,y-h*(j+1)/levels,w,h/levels+.45)
+ rect('#ebc9a585',l,y-h,w,max(.55,h*.004))
+ }
+ c.restore()
+}
 function pavement(stage){
  if(pavements[stage])return pavements[stage]
  const tile=document.createElement('canvas')
@@ -69,6 +124,7 @@ function causeway(z,z2,a,b,n){
  }
 }
 function landmark(kind,x,z,height,ratio=1){
+ if(kind===1||kind===3||kind===4){if(walls.naturalWidth)building(kind,x,z,height);return}
  if(!scenery.naturalWidth||!scenery.naturalHeight)return
  const [sx,sy,sw,sh]=frames[kind],h=S*height/z,w=h*sw/sh*ratio,left=px(x,z)-w/2,y=ground(z)
  if(left>W*1.1||left+w<-W*.1)return

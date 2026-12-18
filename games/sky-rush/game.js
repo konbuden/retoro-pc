@@ -247,7 +247,7 @@ function label(str,x,y,size,align='center',color='white'){
 function draw(){
  c.setTransform(1,0,0,1,0,0);rect(lv?'#161d50':'#428dcc',0,0,W,H)
  setCamera()
- c.save();c.translate(W*.5+shake*S*(random()-.5)*.09,H*.5+shake*S*(random()-.5)*.09);c.rotate(-roll*.036);c.scale(1.05,1.05);c.translate(-W*.5,-H*.5)
+ c.save();c.translate(W*.5+shake*S*(random()-.5)*.09,H*.5+shake*S*(random()-.5)*.09);c.rotate(-roll*.009);c.scale(1.05,1.05);c.translate(-W*.5,-H*.5)
  terrain();hoopsDraw()
  foes.sort((a,b)=>b.z-a.z).forEach(enemy)
  for(let f of lasers){let e=f.to,j=1-f.l/.105;c.globalAlpha=min(1,f.l*22)
