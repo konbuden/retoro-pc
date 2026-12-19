@@ -105,16 +105,45 @@ function hoopsDraw(){
  c.restore()
  rect('#aaffef',x-r*.23,y-r*.06,r*.46,r*.12);rect('#aaffef',x-r*.06,y-r*.23,r*.12,r*.46)}
 }
-let musicBuffers=[],musicNode=null,musicGain=null
+let musicBuffers=[],musicNode=null,musicGain=null,musicRequest=0
+const loadingTracks=[]
+function loadTrack(id){
+ if(musicBuffers[id])return Promise.resolve(musicBuffers[id])
+ const context=ac
+ if(!loadingTracks[id])loadingTracks[id]=fetch((id>=3?'boss':'rush')+(id%3)+'.m4a')
+  .then(r=>{if(!r.ok)throw Error('track');return r.arrayBuffer()})
+  .then(a=>context.decodeAudioData(a))
+  .then(b=>musicBuffers[id]=b)
+  .catch(()=>null).finally(()=>{loadingTracks[id]=null})
+ return loadingTracks[id]
+}
+function stopTrack(fade=.1){
+ musicRequest++
+ if(!musicNode)return
+ const end=ac.currentTime+fade,v=musicGain.gain
+ v.cancelScheduledValues(ac.currentTime)
+ v.setValueAtTime(v.value,ac.currentTime);v.linearRampToValueAtTime(0,end)
+ musicNode.stop(end);musicNode=null;musicGain=null
+}
 function soundtrack(){
  if(!ac)return
- if(!musicGain){musicGain=ac.createGain();musicGain.gain.value=.62;musicGain.connect(out)}
- musicGain.gain.cancelScheduledValues(ac.currentTime);musicGain.gain.value=.62
- if(musicNode){musicNode.stop();musicNode=null}
- let stage=lv
- function play(){
- if(mode!='play'||lv!=stage||musicNode)return
- let node=ac.createBufferSource();node.buffer=musicBuffers[stage];node.loop=true;node.connect(musicGain);node.start(0,t%node.buffer.duration);musicNode=node}
- if(musicBuffers[stage])play()
- else fetch('rush'+stage+'.m4a').then(r=>r.arrayBuffer()).then(a=>ac.decodeAudioData(a)).then(b=>{musicBuffers[stage]=b;play()}).catch(()=>{})
+ const duel=!!boss,id=lv+(duel?3:0)
+ stopTrack(duel?.18:.04)
+ if(clear)return
+ const request=musicRequest,channel=musicGain=ac.createGain()
+ channel.gain.value=.62;channel.connect(out)
+ function play(buf){
+  if(!buf||request!==musicRequest||mode!=='play'||clear)return
+  const node=ac.createBufferSource()
+  node.buffer=buf;node.loop=true;node.connect(channel)
+  if(duel){
+   channel.gain.setValueAtTime(.07,ac.currentTime)
+   channel.gain.linearRampToValueAtTime(.52,ac.currentTime+.16)
+  }
+  node.start(0,(duel?boss.age:t)%buf.duration)
+  musicNode=node
+ }
+ if(musicBuffers[id])play(musicBuffers[id])
+ else loadTrack(id).then(play)
+ if(!duel)loadTrack(lv+3)
 }

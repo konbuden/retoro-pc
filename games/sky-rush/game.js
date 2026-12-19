@@ -5,11 +5,47 @@ try{high=+localStorage.sky39||0}catch{}$('best').textContent=pad(high)
 function resize(){let d=min(devicePixelRatio||1,2,2100/max(innerWidth,innerHeight));W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d);S=min(W/1.42,H);U=min(W*.395,S*.79);V=min(H*.34,S*.49)}
 onresize=resize;resize()
 let ac,out,noise,echo,next,beat,mute=false
+function audioState(){
+ const retry=!mute&&ac?.state!=='running'&&(mode==='play'||mode==='credits')
+ $('recover').hidden=!retry
+}
+function wakeAudio(){
+ if(!ac||mute||document.hidden)return
+ const context=ac
+ try{
+  if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'
+ }catch{}
+ if(context.state!=='running'){
+  context.resume().then(audioState,audioState)
+  const pulse=context.createBufferSource()
+  pulse.buffer=context.createBuffer(1,1,context.sampleRate)
+  pulse.connect(out);pulse.start()
+ }
+ setTimeout(audioState,350)
+}
+function recoverAudio(){
+ if(ac){
+  stopTrack(0);musicGain=null
+  ac.onstatechange=null
+  if(ac.state!=='closed')ac.close().catch(()=>{})
+  ac=null
+ }
+ audio()
+ if(mode==='play')soundtrack()
+ if(mode==='credits'&&ac)codaNext=ac.currentTime
+ tone(660,880,.13,.16)
+ audioState()
+}
+$('recover').onclick=recoverAudio
+window.addEventListener?.('pageshow',()=>{if(mode==='credits'||mode==='play')wakeAudio()})
+document.addEventListener?.('touchend',e=>{
+ if(e.target!==$('recover')&&ac&&ac.state!=='running'&&(mode==='play'||mode==='credits'))wakeAudio()
+},{passive:true})
 function audio(){
  if(!window.AudioContext&&!window.webkitAudioContext)return
- if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=random()*2-1
+ if(!ac){if(!mute)try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{};ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=random()*2-1
  echo=ac.createDelay();let g=ac.createGain();g.gain.value=.24;echo.delayTime.value=.304;echo.connect(g);g.connect(out);g.connect(echo)}
- ac.resume();out.gain.cancelScheduledValues(ac.currentTime);out.gain.value=mute?0:.68;next=ac.currentTime+.04
+ ac.onstatechange=audioState;wakeAudio();out.gain.cancelScheduledValues(ac.currentTime);out.gain.value=mute?0:.68;next=ac.currentTime+.04
 }
 function tone(f,end,len,vol,type='sine',at=ac?.currentTime,delay=false){
  if(!ac||mute)return
@@ -19,11 +55,11 @@ function tone(f,end,len,vol,type='sine',at=ac?.currentTime,delay=false){
  g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+.007);g.gain.exponentialRampToValueAtTime(.0001,at+len);g.connect(out);if(delay)g.connect(echo);o.start(at);o.stop(at+len+.01)
 }
 function music(){
- if(!ac||musicNode)return
- let d=15/(lv?164:148)
+ if(!ac||musicNode||clear)return
+ let d=15/(boss?[172,180,188][lv]:lv?164:148)
  if(next<ac.currentTime-.2)next=ac.currentTime
  while(next<ac.currentTime+.11){
- let i=beat%16,b=floor(beat/16)%8,r=(lv?[38,34,36,33,38,41,36,37]:[36,38,35,40,36,38,40,43])[b],f=n=>440*2**((n-69)/12),minor=[35,40,38].includes(r)&&(lv||r!=38),a=next
+ let i=beat%16,b=floor(beat/16)%8,r=boss?[38,38,39,33,38,36,34,33][b]:(lv?[38,34,36,33,38,41,36,37]:[36,38,35,40,36,38,40,43])[b],f=n=>440*2**((n-69)/12),minor=[35,40,38].includes(r)&&(lv||r!=38),a=next
  if(i%4==0||boss&&i==14)tone(164,43,.27,.58,'sine',a)
  if(i%8==4){tone(0,5300,.17,.17,'sine',a);tone(185,99,.15,.17,'triangle',a)}
  if(i%2||i%4==2)tone(0,16000,i%4==2?.13:.046,.042,'sine',a)
@@ -34,10 +70,10 @@ function music(){
  if(i%2==0&&i!=6&&i!=14){let m=f(melody[i/2]-(b>3?12:0));tone(m,m,.36,.135,'triangle',a,true);tone(m*1.006,m,.23,.031,'sawtooth',a,true)}
  next+=d;beat++
  }}
-$('sound').onclick=()=>{mute=!mute;$('waves').setAttribute('d',mute?'M15 9L22 16M15 16L22 9':'M15 8Q19 12 15 16M18 5Q25 12 18 19');audio()}
+$('sound').onclick=()=>{if(!mute&&ac&&ac.state!=='running'&&(mode==='play'||mode==='credits'))return recoverAudio();mute=!mute;$('waves').setAttribute('d',mute?'M15 9L22 16M15 16L22 9':'M15 8Q19 12 15 16M18 5Q25 12 18 19');if(!mute&&(mode==='play'||mode==='credits'))return recoverAudio();audio();audioState();if(!mute)tone(660,880,.13,.16)}
 $('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})
 function panel(state,title,msg,button,cb){
- $('replay').hidden=true;mode=state;$('shade').hidden=false;$('head').textContent=title;$('info').textContent=msg;$('yes').textContent=button;$('yes').onclick=cb;$('pause').hidden=$('pulse').hidden=true;pointer=null;keys={};if(ac)out.gain.setTargetAtTime(0,ac.currentTime,.16)
+ $('replay').hidden=true;mode=state;stopTrack();audioState();$('shade').hidden=false;$('head').textContent=title;$('info').textContent=msg;$('yes').textContent=button;$('yes').onclick=cb;$('pause').hidden=$('pulse').hidden=true;pointer=null;keys={};if(ac)out.gain.setTargetAtTime(0,ac.currentTime,.16)
 }
 function resume(){audio();$('home').hidden=true;$('shade').hidden=true;$('pause').hidden=$('pulse').hidden=false;mode='play';soundtrack()}
 function begin(stage=0){
@@ -49,7 +85,7 @@ $('tokyo').onclick=()=>{practice=true;checkpoint=0;begin(1)}
 $('back').onclick=()=>{$('home').hidden=false;$('shade').hidden=true;mode='title'}
 $('how').onclick=()=>panel('help','操作方法','ドラッグで上下左右に移動。照準内の敵を自動射撃。\n赤い弾を回避。緑のリングで回復。\n画面下まで降りると疾走。上に移動して再離陸。\nBURST で敵弾を消去し、短時間ショットを強化。\n\nPC　矢印 / WASD で移動　　Space で BURST\nP で一時停止　　横画面推奨','出撃',$('start').onclick)
 function pause(){if(mode=='play')panel('pause','PAUSE','飛行を一時停止しています','再開',resume);else if(mode=='pause')resume()}
-$('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode=='play')pause()}
+$('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode=='play')pause();else if(!document.hidden&&mode==='credits')wakeAudio()}
 function bomb(){if(mode=='play'&&charge>=1&&!clear){charge=0;burst=2.4;fire=[];flash=.36;shake=.1;tone(90,900,.58,.28,'triangle');tone(0,2200,.58,.23)}}
 $('pulse').onpointerdown=bomb
 onkeydown=e=>{if(['Space','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys[e.code]=1;if(e.repeat)return;if(mode==='credits'){if(e.code==='Enter'||e.code==='Escape')results();return}if(e.code=='KeyP'||e.code=='Escape')pause();if(e.code=='Space')bomb();if(e.code=='Enter'){if(mode=='title')$('start').click();else if(mode!='play')$('yes').click()}}
@@ -84,7 +120,7 @@ function step(d){
  p.dx=cl(p.dx+h*d*2.55);p.dy=cl(p.dy+v*d*3.2);let a=1-Math.exp(-12*d);roll+=(cl((p.dx-p.x)*3)-roll)*a;p.x+=(p.dx-p.x)*a;p.y+=(p.dy-p.y)*a
  animate(d);hoopsStep(d);let duration=durationFor()
  if(!clear&&t>(lv?1:2.7)+wave*(lv?2.5:2.8)&&t<duration-4)spawn()
- if(!boss&&!clear&&t>=duration){let hp=lv==2?162:lv?138:104;boss={x:0,y:0,z:5,b:true,hp,max:hp,cd:2.4,age:0};foes.push(boss);tone(220,55,1,.27,'sawtooth')}
+ if(!boss&&!clear&&t>=duration){let hp=lv==2?162:lv?138:104;boss={x:0,y:0,z:5,b:true,hp,max:hp,cd:2.4,age:0};foes.push(boss);beat=0;if(ac)next=ac.currentTime;soundtrack();tone(220,55,1,.27,'sawtooth')}
  for(let e of foes){
  e.hit=max(0,(e.hit||0)-d)
  if(e.b){let u=e.age+=d;e.z=max(2.16,e.z-d*1.6);e.x=.84*sin(u*(lv?1.24:.96));e.y=.58*cos(u*1.47)-.17
@@ -112,7 +148,7 @@ function step(d){
  if(target){tone(1580,580,.06,.07);e.hit=.066;e.hp--;pop(e,'#5ffaff',3)
  if(e.hp<=0){
  foes.splice(foes.indexOf(e),1);p.target=null;combo++;chain=3;add(e.b?25000:(e.type==2?600:200)*min(10,combo));charge=min(1,charge+.035);impact(e.b);pop(e,'#ff8126',e.b?120:27)
- if(e.b){victory();shot=0;hoops=[];clear=3.6;fire=[];boss=null;shake=.4;flash=.8;tone(0,1200,.98,.58);tone(108,22,.97,.54)}
+ if(e.b){stopTrack(.16);victory();shot=0;hoops=[];clear=3.6;fire=[];boss=null;shake=.4;flash=.8;tone(0,1200,.98,.58);tone(108,22,.97,.54)}
  }}
  }
  for(let f of fx){f.x+=f.vx*d;f.y+=f.vy*d;f.vy+=d*1.4;f.z=max(.63,f.z-d*.48);f.l-=d}
