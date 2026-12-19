@@ -177,12 +177,51 @@ function setCamera(){
 }
 function py(y,z){return Y+(playerPlane+y*V-Y)/z}
 function ground(z){return Y+cameraHeight/z}
+// Continue the road from the last detailed slab to the true vanishing point.
+// The subpixel overlap keeps the two surfaces joined while the slabs scroll.
+function distantRoad(z){
+ const bottom=ground(z),overlap=.85
+ function taper(l,r,col){
+  poly(col,X,Y-.5,px(l,z),bottom,px(l,z),bottom+overlap,px(r,z),bottom+overlap,px(r,z),bottom)
+ }
+ const tint=c.createLinearGradient(0,Y,0,bottom)
+ tint.addColorStop(0,['#788480','#676581','#c0adb0'][lv])
+ tint.addColorStop(1,['#474848','#182036','#696f7c'][lv])
+ taper(-1.38,1.38,tint)
+ for(const s of [-1,1]){
+  taper(1.2*s,1.22*s,'#ffffe79c')
+  taper(1.29*s,1.38*s,'#343f51')
+  taper(1.31*s,1.36*s,['#ced2ba','#ffc873','#66efff'][lv])
+  if(lv===2)taper(.55*s,.555*s,'#80efff')
+ }
+ if(!lv)taper(-.008,.008,'#f2b748aa')
+}
+// Canvas fallback: keep distant plots visible beyond the last detailed row.
+function distantFields(z,index){
+ const farY=ground(z)-Y
+ const haze=c.createLinearGradient(0,Y,0,Y+farY)
+ haze.addColorStop(0,'#748f62');haze.addColorStop(1,'#8c9f48')
+ rect(haze,0,Y,W,farY+1)
+ c.save()
+ for(let row=13;row>=0;row--){
+  const near=z+row,far=near+1,a=ground(far),b=ground(near)
+  c.globalAlpha=.85*(z/near)**2
+  const left=floor((shoulder-X*far)/(1.44*U*1.37))
+  const right=Math.ceil((shoulder+(W-X)*far)/(1.44*U*1.37))
+  for(let j=left;j<right;j++){
+   const x=j*1.37,u=x+1.37
+   const col=['#aeb250','#669238','#77972c','#719936','#879a41','#678639','#bdbe5e'][floor(rnd((index+row)*11+j)*7)]
+   poly(col,px(x,far),a,px(u,far),a,px(u,near),b+.5,px(x,near),b+.5)
+  }
+ }
+ c.restore()
+}
 function terrain(){
- let horizon=ground(16),w=max(W*1.14,H*1.43),left=(W-w)/2-p.x*.052*W
+ let horizon=Y,w=max(W*1.14,H*1.43),left=(W-w)/2-p.x*.052*W
  rect('#1855ac',0,0,W,H)
  // Keep the skyline at a constant scale and pan with the horizon.
  const skyHeight=H*.67
- if(sky.naturalWidth)c.drawImage(sky,0,lv*418+2,1254,[409,400,405][lv],left,horizon-skyHeight,w,skyHeight)
+ if(sky.naturalWidth)c.drawImage(sky,0,lv*418+2,1254,[409,400,405][lv],left,horizon-skyHeight+(lv?0:skyHeight*13/409),w,skyHeight)
  rect(lv?'#121c57':'#83b942',0,horizon,W,H)
  let travel=flight,offset=travel%1,index=floor(travel)
  let hd=surfaceRender?.(horizon,travel)
@@ -194,6 +233,8 @@ function terrain(){
  c.drawImage(sky,0,lv*418+390-y*185+rnd(i)*12,1254,6,left+r,u,w,1+(H-horizon)/48)}
  c.restore()
  }
+ if(!lv&&!hd)distantFields(17-offset,index+17)
+ distantRoad(17-offset)
  for(let i=16;i>=0;i--){
  let z=i-offset,z2=z+1,near=max(.35,z),a=ground(z2),b=ground(near),n=i+index
  if(a>H*1.15)continue
@@ -231,7 +272,7 @@ function terrain(){
  c.restore()}
  sceneryRow(n,near)
  }
- let mist=c.createLinearGradient(0,horizon-H*.07,0,horizon+H*.09);mist.addColorStop(0,"#ffffff00");mist.addColorStop(.43,lv==2?'#ffdfaa65':lv?'#7685ff55':'#d7f9ff66');mist.addColorStop(1,'#ffffff00');rect(mist,0,horizon-H*.07,W,H*.16)
+ let mist=c.createLinearGradient(0,horizon-H*.04,0,horizon+H*.085);mist.addColorStop(0,"#ffffff00");mist.addColorStop(.43,lv==2?'#ffdfaa65':lv?'#7685ff55':'#d7f9ff66');mist.addColorStop(1,'#ffffff00');rect(mist,0,horizon-H*.07,W,H*.16)
  for(let i=0;i<68;i++){let z=(rnd(i)*4+time*1.65)%2.1+.18,x=sin(i*52)*1.8,y=cos(i*52)*1.55;line('#eafdff61',S*.0017,px(x,z),py(y,z),px(x,z+.19),py(y,z+.19))}
 }
 function enemy(e){
