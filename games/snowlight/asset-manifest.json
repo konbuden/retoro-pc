@@ -1,0 +1,159 @@
+{
+  "snow": {
+    "id": "snow_02",
+    "source": "https://polyhaven.com/a/snow_02",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "downloads": {
+      "color": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+        "bytes": 325497,
+        "md5": "fc54766c6b36ff298699115a619d440b"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
+        "bytes": 1081858,
+        "md5": "f16b5701f9ad521cdd6af10c1d6d2b48"
+      },
+      "roughness": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_rough_1k.jpg",
+        "bytes": 146089,
+        "md5": "1dbae0269e53dbf80d4fd1c4335f25a2"
+      }
+    },
+    "sourceDimensions": [
+      2000,
+      2000
+    ],
+    "color": "assets/snow_02_diff_1k.jpg",
+    "normal": "assets/snow_02_nor_gl_1k.jpg",
+    "roughness": "assets/snow_02_rough_1k.jpg"
+  },
+  "road": {
+    "id": "asphalt_snow",
+    "source": "https://polyhaven.com/a/asphalt_snow",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "authors": {
+      "eye-candy.xyz": "All"
+    },
+    "downloads": {
+      "color": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_diff_1k.jpg",
+        "bytes": 1310523,
+        "md5": "8da1c527776a6f348e0d12ddeb369b94"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_nor_gl_1k.jpg",
+        "bytes": 1324225,
+        "md5": "9f5f7033a707dc6f95402b1128a9eb9c"
+      },
+      "roughness": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_rough_1k.jpg",
+        "bytes": 608056,
+        "md5": "ddeaf7b8a50a85278436594abaeed81a"
+      }
+    },
+    "sourceDimensions": [
+      2000,
+      2000
+    ],
+    "color": "assets/asphalt_snow_diff_1k.jpg",
+    "normal": "assets/asphalt_snow_nor_gl_1k.jpg",
+    "roughness": "assets/asphalt_snow_rough_1k.jpg"
+  },
+  "wood": {
+    "id": "weathered_brown_planks",
+    "source": "https://polyhaven.com/a/weathered_brown_planks",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "downloads": {
+      "color": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg",
+        "bytes": 226049,
+        "md5": "e2fbdf7ed402e272e33e3f7ba707cf69"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg",
+        "bytes": 223250,
+        "md5": "1180a2ce3566529b25128252e02bd049"
+      },
+      "roughness": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_rough_1k.jpg",
+        "bytes": 234672,
+        "md5": "4893f3ee360a4e1e30b96a157e65e50a"
+      }
+    },
+    "sourceDimensions": [
+      1799.9999523162842,
+      1799.9999523162842
+    ],
+    "color": "assets/weathered_brown_planks_diff_1k.jpg",
+    "normal": "assets/weathered_brown_planks_nor_gl_1k.jpg",
+    "roughness": "assets/weathered_brown_planks_rough_1k.jpg"
+  },
+  "plaster": {
+    "id": "white_plaster_rough_02",
+    "source": "https://polyhaven.com/a/white_plaster_rough_02",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "downloads": {
+      "color": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_diff_1k.jpg",
+        "bytes": 734866,
+        "md5": "72b5ae937f3d3d2bec8507eec60f1a53"
+      },
+      "normal": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_nor_gl_1k.jpg",
+        "bytes": 489123,
+        "md5": "2aed5eddc51874ce455053eeba090698"
+      },
+      "roughness": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_rough_02/white_plaster_rough_02_rough_1k.jpg",
+        "bytes": 587568,
+        "md5": "037965bfac4d35b066caf51b3f2b256d"
+      }
+    },
+    "sourceDimensions": [
+      1000,
+      1000
+    ],
+    "color": "assets/white_plaster_rough_02_diff_1k.jpg",
+    "normal": "assets/white_plaster_rough_02_nor_gl_1k.jpg",
+    "roughness": "assets/white_plaster_rough_02_rough_1k.jpg"
+  },
+  "environment": {
+    "id": "snow_field_2_puresky",
+    "source": "https://polyhaven.com/a/snow_field_2_puresky",
+    "resolution": "1k",
+    "license": "CC0-1.0",
+    "authors": {
+      "Jarod Guest": "Sky Edits",
+      "Sergej Majboroda": "Original"
+    },
+    "downloads": {
+      "hdr": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/snow_field_2_puresky_1k.hdr",
+        "bytes": 1012239,
+        "md5": "eb0c783f3358a8d1dcdbe263b0e9d342"
+      }
+    },
+    "hdr": "assets/snow_field_2_puresky_1k.hdr"
+  },
+  "licenses": {
+    "assets": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "providerLicenseUrl": "https://polyhaven.com/license",
+    "api": "https://api.polyhaven.com"
+  }
+}

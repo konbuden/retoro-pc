@@ -11,8 +11,9 @@ const captures=process.env.SNOWLIGHT_CAPTURES;
   const errors=[];
   async function open(options){
     const context=await browser.newContext(options),page=await context.newPage();
-    page.setDefaultTimeout(60000);
+    page.setDefaultTimeout(120000);
     page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
     await page.goto(base);await page.waitForFunction(()=>window.snowlight?.getState().ready);
     return {context,page};
@@ -27,6 +28,7 @@ const captures=process.env.SNOWLIGHT_CAPTURES;
     const before=await state(page);await page.keyboard.down('w');await page.waitForFunction(z=>window.snowlight.getState().position.z<z-.15,before.position.z);await page.keyboard.up('w');
     const moved=await state(page);assert.ok(moved.position.z<before.position.z-.08,'W moves forward');
     assert.ok(moved.drawCalls>20,'rendered town geometry');
+    assert.deepEqual(moved.assetFailures,[],'all photographic surfaces and HDR loaded');
     assert.equal(await page.locator('#opening').isVisible(),false);
     await page.mouse.move(800,420);await page.mouse.down();await page.mouse.move(920,445,{steps:3});await page.mouse.up();
     const looked=await state(page);assert.ok(Math.abs(looked.yaw)>.1,'drag changes view');

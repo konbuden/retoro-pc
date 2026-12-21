@@ -6,7 +6,17 @@
 
 リポジトリのルートから `python3 -m http.server 3000 --bind 0.0.0.0` を実行し、`/games/snowlight/` を開きます。GitHub Pagesでも同じ相対URLを使用します。ES modulesを使うため、`file://` や「ファイル」アプリのプレビューでは起動しません。
 
-Three.js 0.160.1を `vendor/` に同梱。画像、フォント、音源はローカルで生成し、起動後のCDNや外部APIへのアクセスは不要です。Three.jsはMIT License（`vendor/THREE-LICENSE.txt`）。
+Three.js 0.160.1とRGBELoaderを `vendor/` に同梱。写真由来のPBR画像とHDRも `assets/` に同梱し、実行時のCDNや外部APIへのアクセスは不要です。Three.jsはMIT License（`vendor/THREE-LICENSE.txt`）、写真素材はPoly HavenのCC0です。出典・作者・ライセンスは [CREDITS.md](CREDITS.md)、元ファイルの検証情報は `asset-manifest.json` に記録しています。画像とHDRの初回転送量は約8.3MBです。
+
+## 質感・光の改修（第2版）
+
+- 雪・雪混じりのアスファルト・古い木板・漆喰の写真由来の色／法線／粗さ画像を使用。形状の大きさによらず実寸で模様を配置します。
+- 曇天HDRによる環境光と反射、プレイヤー周辺の柔らかい影、画面上での近距離の接触陰影、控えめな窓明かりの拡散を追加しました。線形HDRからACESとsRGBへ一度だけ変換します。
+- 商店の高さ・幅・後退量を変え、窓の掘込み、室内の棚・瓶・カップ、天井灯、雨樋、軒下の構造を立体化。球の列だった雪だまりを連続した変形メッシュへ置き換えました。
+- 人物のコートと関節、車体・ガラス・タイヤ・ワイパーも改修しています。人物・車は手続き的なモデルで、実写スキャンではありません。
+- 「軽量」は画面効果と主光源の影を無効化します。「自動」も実時間の描画間隔に応じて内部解像度を下げ、必要なら軽量表示へ移ります。
+
+画質改善の段階版です。人物の顔・服の細部、車の質感、接近したときの形状密度にはまだ改善の余地があります。特定の商用大作と同等の画質・性能を検証したものではありません。
 
 ## 操作
 
@@ -30,6 +40,8 @@ Three.js 0.160.1を `vendor/` に同梱。画像、フォント、音源はロ�
 
 `node tests/snowlight-core.mjs`（リポジトリルートで実行）で、大きな移動量でも壁を通過しないこと、壁に沿った移動、境界、斜め移動速度、向きの計算を確認します。実際の街の衝突データで経路を探索し、5つの風景に到達できることも検証します。
 
-PlaywrightとChromiumがある環境では、HTTPサーバー起動後に `node tests/snowlight-browser.cjs` を実行できます。`CHROMIUM_PATH`、`SNOWLIGHT_URL`、`SNOWLIGHT_CAPTURES` でブラウザ・接続先・スクリーンショット保存先を指定できます。
+`node tests/snowlight-assets.mjs` で全13アセットのサイズ・チェックサム・画像形式と、実際のローダーでのHDR読み取りを確認します。
+
+PlaywrightとChromiumがある環境では、HTTPサーバー起動後に `node tests/snowlight-browser.cjs` を実行できます。`node tests/snowlight-render.cjs` は描画品質の切替・GPUエラー・色変換の一致を検証します。`CHROMIUM_PATH`、`SNOWLIGHT_URL`、`SNOWLIGHT_CAPTURES` でブラウザ・接続先・スクリーンショット保存先を指定できます。
 
 物理iPhone・iPadのSafariでの操作、フレームレート、音の聴感は未確認です。見た目は手続き的な3D表現で、写真計測による酒田の復元や写真画質を保証するものではありません。

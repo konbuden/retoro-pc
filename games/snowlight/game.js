@@ -1,6 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import {createWorld} from './world.js';
 import SnowAudio from './audio.js';
+import {loadPhotographicMaterials} from './materials.js';
+import {createCinema} from './cinema.js';
 import {resolveMovement,movementVector,nearestSpot} from './core.js';
 
 const $ = id => document.getElementById(id);
@@ -8,7 +10,8 @@ const canvas=$('scene'), mobile=matchMedia('(pointer:coarse)').matches||navigato
 const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.body.classList.toggle('has-touch',mobile);
 const audio=new SnowAudio();
-let renderer,scene,camera,world,snow,footprints,breath;
+let renderer,scene,camera,world,snow,footprints,breath,cinema,keyLight;
+let assetFailures=[],automaticLightweight=false,needsRender=true;
 let started=false,paused=false,viewOnly=false,audioWanted=true,ready=false,contextLost=false;
 let yaw=0,pitch=-.035,walkPhase=0,stepDistance=0,totalDistance=0,time=0;
 let position={x:-5.8,z:34},velocity={x:0,z:0},lastFrame=0,quality='auto',pixelRatio=1;
@@ -33,12 +36,12 @@ function makeGlowTexture() {
 }
 
 function makeSnow() {
-  const count=mobile?1800:3000,positions=new Float32Array(count*3),seeds=new Float32Array(count);
+  const count=mobile?2800:4800,positions=new Float32Array(count*3),seeds=new Float32Array(count);
   for(let i=0;i<count;i++) {positions[i*3]=(Math.random()-.5)*48;positions[i*3+1]=Math.random()*17;positions[i*3+2]=(Math.random()-.5)*48;seeds[i]=Math.random();}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));geometry.setAttribute('seed',new THREE.BufferAttribute(seeds,1));
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{clock:{value:0},origin:{value:new THREE.Vector3(position.x,0,position.z)},resolutionScale:{value:1}},
-    vertexShader:`attribute float seed;uniform float clock;uniform vec3 origin;uniform float resolutionScale;varying float alpha;void main(){vec3 p=position;float gust=sin(clock*.32)*.8+.8;p.x=mod(p.x+clock*(.65+gust)+sin(clock*.6+seed*40.)*.7+24.,48.)-24.;p.y=mod(p.y-clock*(1.0+seed*1.3),17.);p.z+=sin(clock*.3+seed*90.)*.5;p+=origin;vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((65.+seed*85.)*resolutionScale/max(d,1.),1.,11.*resolutionScale);alpha=smoothstep(.6,2.,d)*(1.-smoothstep(15.,36.,d))*(.24+seed*.46);}`,
-    fragmentShader:`varying float alpha;void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*4.)*(1.-smoothstep(.65,1.,d))*alpha;gl_FragColor=vec4(.91,.95,1.,a);}`});
+    vertexShader:`attribute float seed;uniform float clock;uniform vec3 origin;uniform float resolutionScale;varying float alpha;void main(){vec3 p=position;float gust=sin(clock*.32)*.8+.8;p.x=mod(p.x-origin.x+clock*(.65+gust)+sin(clock*.6+seed*40.)*.7+24.,48.)-24.;p.z=mod(p.z-origin.z+24.,48.)-24.;p.y=mod(p.y-clock*(1.0+seed*1.3),17.);p.z+=sin(clock*.3+seed*90.)*.5;p+=origin;vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((38.+seed*65.)*resolutionScale/max(d,1.),.7,7.*resolutionScale);alpha=smoothstep(.6,2.,d)*(1.-smoothstep(15.,36.,d))*(.32+seed*.5);}`,
+    fragmentShader:`varying float alpha;void main(){vec2 p=gl_PointCoord-.5;p.x+=p.y*.2;p.y*=.75;float d=length(p)*2.;float a=exp(-d*d*3.5)*(1.-smoothstep(.65,1.,d))*alpha;gl_FragColor=vec4(.91,.95,1.,a);}`});
   const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
   return {material};
 }
@@ -59,20 +62,23 @@ function makeBreath() {
   const sprite=new THREE.Sprite(material);sprite.position.set(.08,-.38,-.9);camera.add(sprite);scene.add(camera);return sprite;
 }
 
-function init() {
+async function init() {
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:mobile?'default':'high-performance'});
-  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-  renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene=new THREE.Scene();scene.background=new THREE.Color('#72899c');scene.fog=new THREE.FogExp2('#7c909f',.024);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  scene=new THREE.Scene();scene.background=new THREE.Color('#9ba7b0');scene.fog=new THREE.Fog('#a4afb7',14,90);
   camera=new THREE.PerspectiveCamera(mobile?72:64,1,.08,180);camera.rotation.order='YXZ';
-  const hemi=new THREE.HemisphereLight('#c6d8eb','#56626a',2.2);scene.add(hemi);
-  const moon=new THREE.DirectionalLight('#b9cee8',1.45);moon.position.set(-25,42,-16);moon.castShadow=!mobile;moon.shadow.mapSize.set(1024,1024);moon.shadow.camera.left=-55;moon.shadow.camera.right=55;moon.shadow.camera.top=55;moon.shadow.camera.bottom=-55;moon.shadow.bias=-.0008;moon.shadow.normalBias=.06;scene.add(moon);
-  const warmSky=new THREE.DirectionalLight('#d6b39e',.3);warmSky.position.set(20,10,30);scene.add(warmSky);
+  const hemi=new THREE.HemisphereLight('#dce6ef','#65686a',.42);scene.add(hemi);
+  const moon=new THREE.DirectionalLight('#dee5e9',1.3);moon.position.set(-25,42,-16);moon.castShadow=true;moon.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);moon.shadow.camera.left=-25;moon.shadow.camera.right=25;moon.shadow.camera.top=25;moon.shadow.camera.bottom=-25;moon.shadow.camera.near=.5;moon.shadow.camera.far=90;moon.shadow.bias=-.00012;moon.shadow.normalBias=.025;moon.shadow.radius=3;scene.add(moon);scene.add(moon.target);keyLight=moon;
+  const warmSky=new THREE.DirectionalLight('#e2c6ad',.12);warmSky.position.set(20,10,30);scene.add(warmSky);
   world=createWorld(THREE,scene,{mobile});
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;
   snow=makeSnow();footprints=makeFootprints();breath=makeBreath();
+  cinema=createCinema(THREE,renderer,camera,{mobile});
   resize();camera.position.set(position.x,1.69,position.z);camera.rotation.set(pitch,yaw,0);
   $('discoveryCount').textContent=`00 / ${String(world.spots.length).padStart(2,'0')}`;
+  const loaded=await loadPhotographicMaterials(THREE,renderer,scene,world.surfaces,(n,total)=>{$('loadingStatus').textContent=`雪・木材・曇天の光を準備しています… ${Math.round(n/total*100)}%`;}).catch(error=>({failed:['materials']}));
+  assetFailures=loaded.failed;
   $('loadingStatus').textContent=mobile?'左手で移動、右手で見回す · 時間制限なし':'WASDで移動、ドラッグで見回す · 時間制限なし';
   $('startButton').disabled=false;ready=true;
   renderer.compile(scene,camera);
@@ -81,10 +87,13 @@ function init() {
 
 function resize() {
   if(!renderer)return;
+  needsRender=true;
   const w=innerWidth,h=innerHeight;
-  pixelRatio=quality==='low'?.8:quality==='high'?Math.min(devicePixelRatio,2):Math.min(devicePixelRatio,mobile?1.25:1.5);
+  pixelRatio=quality==='low'||automaticLightweight?.8:quality==='high'?Math.min(devicePixelRatio,2):Math.min(devicePixelRatio,mobile?1.25:1.5);
   renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   if(snow)snow.material.uniforms.resolutionScale.value=pixelRatio;
+  if(cinema){cinema.setQuality(automaticLightweight?'low':quality);cinema.resize(w,h,pixelRatio);}
+  if(keyLight)keyLight.castShadow=quality!=='low'&&!automaticLightweight;
 }
 
 function clearInput() {
@@ -167,21 +176,23 @@ function animatePlayer(dt) {
 
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt=Math.min((now-lastFrame)/1000||.016,.05);lastFrame=now;
-  if(contextLost||document.hidden)return;
+  const elapsed=lastFrame?(now-lastFrame)/1000:1/60;
+  const dt=Math.min(elapsed,.05);lastFrame=now;
+  if(contextLost||document.hidden||(paused&&!needsRender))return;
   if(!paused) {
     time+=dt;
+    keyLight.position.set(position.x-18,32,position.z-12);keyLight.target.position.set(position.x,0,position.z);
     if(started)animatePlayer(dt);
     else {camera.position.set(position.x,1.69,position.z);camera.rotation.set(-.025,yaw+Math.sin(time*.11)*.035,0);}
     world.update?.(dt,time,position);
     snow.material.uniforms.clock.value=time;
     snow.material.uniforms.origin.value.set(position.x,0,position.z);
     if(started&&quality==='auto') {
-      frameAverage+=(dt-frameAverage)*.025;qualityClock+=dt;
-      if(qualityClock>5&&frameAverage>.038&&pixelRatio>.8){pixelRatio=Math.max(.8,pixelRatio-.2);renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;qualityClock=0;}
+      frameAverage+=(Math.min(elapsed,.25)-frameAverage)*.1;qualityClock+=elapsed;
+      if(qualityClock>3&&frameAverage>.045){pixelRatio=Math.max(.8,pixelRatio-.25);if(pixelRatio<=1||frameAverage>.12){automaticLightweight=true;cinema.setQuality('low');keyLight.castShadow=false;}renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;cinema.resize(innerWidth,innerHeight,pixelRatio);qualityClock=0;}
     }
   }
-  renderer.render(scene,camera);
+  cinema.render(scene,camera,time);needsRender=false;
 }
 
 $('startButton').addEventListener('click',async()=>{
@@ -193,7 +204,7 @@ $('startButton').addEventListener('click',async()=>{
 });
 $('openingAudio').addEventListener('click',()=>{audioWanted=!audioWanted;$('openingAudio').setAttribute('aria-pressed',String(audioWanted));$('openingAudio').innerHTML=audioWanted?'音あり <span>♪</span>':'音なし <span>−</span>';$('soundSetting').checked=audioWanted;});
 $('soundSetting').addEventListener('change',async e=>{audioWanted=e.target.checked;if(audioWanted){const ok=await audio.unlock();if(!ok){e.target.checked=false;toast('音声を開始できませんでした。ブラウザの設定をご確認ください。');}syncPause();}else audio.setEnabled(false);});
-$('qualitySetting').addEventListener('change',e=>{quality=e.target.value;resize();});
+$('qualitySetting').addEventListener('change',e=>{quality=e.target.value;automaticLightweight=false;qualityClock=0;frameAverage=1/60;resize();});
 $('mapButton').onclick=$('journalButton').onclick=()=>showDialog($('mapDialog'));
 $('settingsButton').onclick=()=>showDialog($('settingsDialog'));
 $('viewButton').onclick=()=>setViewOnly(true);$('restoreView').onclick=()=>setViewOnly(false);
@@ -239,5 +250,5 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=tr
 canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;syncPause();toast('雪の街に戻りました。');});
 window.addEventListener('pagehide',()=>audio.setPaused(true));window.addEventListener('pageshow',syncPause);
 // Read-only diagnostics support reproducible input, rendering and collision checks.
-Object.defineProperty(window,'snowlight',{value:Object.freeze({getState:()=>({ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
-try {init();}catch(error){console.error(error);fail('WebGLに対応したSafariやChromeでお試しください。端末の描画機能が利用できない場合は、ブラウザの再起動もお試しください。');}
+Object.defineProperty(window,'snowlight',{value:Object.freeze({getState:()=>({version:2,assetFailures,automaticLightweight,ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
+init().catch(error=>{console.error(error);fail('WebGLに対応したSafariやChromeでお試しください。端末の描画機能が利用できない場合は、ブラウザの再起動もお試しください。');});
