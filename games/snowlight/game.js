@@ -5,6 +5,9 @@ import {loadPhotographicMaterials} from './materials.js';
 import {createCinema} from './cinema.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {createCafeGround} from './cafe-ground.js';
+import {configureSurfaceQuality} from './surface-quality.js';
+import {configureWindowQuality} from './window-quality.js';
+import {trimCafeBackdrop} from './cafe-visibility.js';
 import {resolveMovement,movementVector,nearestSpot} from './core.js';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +17,7 @@ document.body.classList.toggle('has-touch',mobile);
 const audio=new SnowAudio();
 let renderer,scene,camera,world,snow,footprints,breath,cinema,keyLight;
 let assetFailures=[],automaticLightweight=false,needsRender=true,cafeGround,heroLoaded=false;
+let materialsReady=false,surfaceRendering={},windowRendering={},backdropRendering={};
 let eyeY=1.78,lastSurface='packed';
 const frameIntervals=[];
 let started=false,paused=false,viewOnly=false,audioWanted=true,ready=false,contextLost=false;
@@ -44,7 +48,7 @@ function makeSnow() {
   for(let i=0;i<count;i++) {positions[i*3]=(Math.random()-.5)*48;positions[i*3+1]=Math.random()*17;positions[i*3+2]=(Math.random()-.5)*48;seeds[i]=Math.random();}
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));geometry.setAttribute('seed',new THREE.BufferAttribute(seeds,1));
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{clock:{value:0},origin:{value:new THREE.Vector3(position.x,0,position.z)},resolutionScale:{value:1}},
-    vertexShader:`attribute float seed;uniform float clock;uniform vec3 origin;uniform float resolutionScale;varying float alpha;void main(){vec3 p=position;float gust=sin(clock*.32)*.8+.8;p.x=mod(p.x-origin.x+clock*(.65+gust)+sin(clock*.6+seed*40.)*.7+24.,48.)-24.;p.z=mod(p.z-origin.z+24.,48.)-24.;p.y=mod(p.y-clock*(1.0+seed*1.3),17.);p.z+=sin(clock*.3+seed*90.)*.5;p+=origin;vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((38.+seed*65.)*resolutionScale/max(d,1.),.7,7.*resolutionScale);alpha=smoothstep(.6,2.,d)*(1.-smoothstep(15.,36.,d))*(.32+seed*.5);}`,
+    vertexShader:`attribute float seed;uniform float clock;uniform vec3 origin;uniform float resolutionScale;varying float alpha;void main(){vec3 p=position;float gust=sin(clock*.32)*.8+.8;p.x=mod(p.x-origin.x+clock*(.65+gust)+sin(clock*.6+seed*40.)*.7+24.,48.)-24.;p.z=mod(p.z-origin.z+24.,48.)-24.;p.y=mod(p.y-clock*(1.0+seed*1.3),17.);p.z+=sin(clock*.3+seed*90.)*.5;p+=origin;vec4 mv=modelViewMatrix*vec4(p,1.);float d=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((38.+seed*65.)*resolutionScale/max(d,1.),.7,7.*resolutionScale);alpha=smoothstep(.6,2.,d)*(1.-smoothstep(15.,36.,d))*(.32+seed*.5);bool insideCafe=p.x>-16.1&&p.x< -8.15&&p.z>29.5&&p.z<40.5&&p.y<7.6;bool underAwning=p.x>=-8.15&&p.x< -6.85&&p.z>29.4&&p.z<40.6&&p.y<3.4;if(insideCafe||underAwning)alpha=0.;}`,
     fragmentShader:`varying float alpha;void main(){vec2 p=gl_PointCoord-.5;p.x+=p.y*.2;p.y*=.75;float d=length(p)*2.;float a=exp(-d*d*3.5)*(1.-smoothstep(.65,1.,d))*alpha;gl_FragColor=vec4(.91,.95,1.,a);}`});
   const points=new THREE.Points(geometry,material);points.frustumCulled=false;scene.add(points);
   return {material};
@@ -67,10 +71,10 @@ function makeBreath() {
 }
 
 async function init() {
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:mobile?'default':'high-performance'});
+  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:mobile?'default':'high-performance'});
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene=new THREE.Scene();scene.background=new THREE.Color('#9ba7b0');scene.fog=new THREE.Fog('#a4afb7',14,90);
+  scene=new THREE.Scene();scene.background=new THREE.Color('#9ba7b0');scene.fog=new THREE.Fog('#a4afb7',12,36);
   camera=new THREE.PerspectiveCamera(mobile?72:64,1,.08,180);camera.rotation.order='YXZ';
   const hemi=new THREE.HemisphereLight('#dce6ef','#65686a',.42);scene.add(hemi);
   const moon=new THREE.DirectionalLight('#dee5e9',1.3);moon.position.set(-25,42,-16);moon.castShadow=true;moon.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);moon.shadow.camera.left=-25;moon.shadow.camera.right=25;moon.shadow.camera.top=25;moon.shadow.camera.bottom=-25;moon.shadow.camera.near=.5;moon.shadow.camera.far=90;moon.shadow.bias=-.00012;moon.shadow.normalBias=.025;moon.shadow.radius=3;scene.add(moon);scene.add(moon.target);keyLight=moon;
@@ -80,11 +84,16 @@ async function init() {
   heroLoaded=Boolean(hero);
   if(!hero)assetFailures.push('cafe-model');
   world=createWorld(THREE,scene,{mobile,heroCafe:heroLoaded});
+  // This preview is a café-front study, with no route into trimmed scenery.
+  world.bounds={minX:-7.8,maxX:4,minZ:24.3,maxZ:44.7};
+  world.spots=world.spots.filter(spot=>spot.id==='coffee');
+  backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'));
   if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);}
   world.spawn={x:-5.95,z:40.5,yaw:.08};
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
-  for(const z of [32.8,36.5,39]){const light=new THREE.PointLight(0xffbb78,4.5,5.5,2);light.position.set(-7.9,1.85,z);scene.add(light);}
-  const interior=new THREE.PointLight(0xffca91,12,7,2);interior.position.set(-9.6,2.3,35.4);scene.add(interior);
+  for(const z of [33.2,37.8]){const light=new THREE.PointLight(0xffbb78,6,6,2);light.position.set(-7.9,1.85,z);scene.add(light);}
+  const interior=new THREE.PointLight(0xffca91,8,7,2);interior.position.set(-9.6,2.3,35.4);scene.add(interior);
+  scene.traverse(o=>{if(o.isPointLight&&Math.hypot(o.position.x+6,o.position.z-35)>18)o.visible=false;});
   snow=makeSnow();footprints=makeFootprints();breath=makeBreath();
   cinema=createCinema(THREE,renderer,camera,{mobile});
   resize();camera.position.set(position.x,1.69,position.z);camera.rotation.set(pitch,yaw,0);
@@ -93,7 +102,7 @@ async function init() {
   assetFailures.push(...loaded.failed);
   cafeGround=createCafeGround(THREE,scene,world.surfaces,{mobile});
   cafeGround.setQuality(quality);
-  applyTextureQuality();
+  materialsReady=true;applyTextureQuality();
   eyeY=(cafeGround.heightAt(position.x,position.z)??.073)+1.67;
   camera.position.y=eyeY;
   $('loadingStatus').textContent=mobile?'左手で移動、右手で見回す · 時間制限なし':'WASDで移動、ドラッグで見回す · 時間制限なし';
@@ -103,12 +112,9 @@ async function init() {
 }
 
 function applyTextureQuality(){
-  if(!scene)return;
-  const amount=quality==='high'?8:quality==='low'||automaticLightweight?1:2;
-  const done=new Set();
-  scene.traverse(o=>{for(const material of Array.isArray(o.material)?o.material:[o.material]){if(!material)continue;
-    for(const key of ['map','normalMap','roughnessMap','aoMap','emissiveMap']){const texture=material[key];if(texture&&!done.has(texture)){done.add(texture);if(texture.anisotropy!==amount){texture.anisotropy=amount;texture.needsUpdate=true;}}}
-  }});
+  if(!scene||!materialsReady)return;
+  surfaceRendering=configureSurfaceQuality(THREE,scene,automaticLightweight?'low':quality);
+  windowRendering=configureWindowQuality(THREE,scene,automaticLightweight?'low':quality);
 }
 
 function resize() {
@@ -151,31 +157,44 @@ function setViewOnly(value) {
 }
 
 function updateDistrict() {
-  const warehouse=position.x<-17&&position.z<-25;
-  const district=warehouse?'SANKYO / 倉庫沿いの道':'NAKAMACHI / 中町通り';
-  if(previousDistrict!==district){previousDistrict=district;$('district').textContent=district;$('placeTitle').textContent=warehouse?'倉庫と、雪の並木道':'雪の商店街';$('placeNote').textContent=warehouse?'木々の間を、川風が抜けていく。':'急がず、足音のするほうへ。';}
+  const district='NAKAMACHI / 喫茶こはく前';
+  if(previousDistrict!==district){previousDistrict=district;$('district').textContent=district;$('placeTitle').textContent='喫茶店前の雪道';$('placeNote').textContent='窓に寄り、足元の音を確かめて。';}
 }
 
 function discover() {
   const spot=nearestSpot(world.spots,position.x,position.z,8);
   if(spot&&spot.distance<(spot.radius||3.2)&&!found.has(spot.id)) {
-    found.add(spot.id);audio.discover();
+    found.add(spot.id);
     $('discoveryCount').textContent=`${String(found.size).padStart(2,'0')} / ${String(world.spots.length).padStart(2,'0')}`;
     toast(`${spot.title} — ${spot.description}`);
-    if(found.size===world.spots.length)setTimeout(()=>toast('今日の寄り道が、ひとつの記憶に。どうぞ、このままごゆっくり。'),6500);
   }
 }
 
 function drawMap() {
-  const mx=x=>18+(x+64)*2.65,mz=z=>12+(z+94)*1.45;
-  const line=(x,z,w,h,fill,stroke='none')=>`<rect x="${mx(x)}" y="${mz(z)}" width="${w*2.65}" height="${h*1.45}" rx="2" fill="${fill}" stroke="${stroke}"/>`;
-  const dots=world.spots.map((s,i)=>`<g><circle cx="${mx(s.x)}" cy="${mz(s.z)}" r="7" fill="${found.has(s.id)?'#ddc691':'#263f47'}" stroke="#c6d6c3" stroke-width=".7"/><text x="${mx(s.x)}" y="${mz(s.z)+2.8}" text-anchor="middle" fill="${found.has(s.id)?'#243941':'#d0dbc6'}" font-size="7">${i+1}</text></g>`).join('');
-  $('mapCanvas').innerHTML=`<svg viewBox="0 0 285 250" role="img" aria-label="商店街と倉庫沿いの散策地図。金色の矢印が現在地です。"><defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#c8d4c408" stroke-width=".5"/></pattern></defs><rect width="285" height="250" fill="url(#grid)"/>${line(-63,-91,9,142,'#527c881c')}${line(-8,-34,16,83,'#bbcdbd17')}${line(-46,-37,48,10,'#bbcdbd17')}${line(-46,-88,10,61,'#bbcdbd17')}${[-85,-67,-49].map(z=>line(-33,z,15,13,'#94a99d22','#a0b1a22a')).join('')}${[-19,-1,17,35].map(z=>line(-20,z,10,11,'#94a99d22')+line(11,z,9,11,'#94a99d22')).join('')}<text x="${mx(-59)}" y="${mz(-10)}" fill="#8fa9a1" font-size="6" transform="rotate(-90 ${mx(-59)} ${mz(-10)})" letter-spacing="3">川沿い</text><text x="${mx(-24)}" y="${mz(-80)}" fill="#b9c9b1" font-size="6" letter-spacing="2">倉庫</text><text x="${mx(10)}" y="${mz(10)}" fill="#b9c9b1" font-size="6" letter-spacing="2">中町通り</text>${dots}<g transform="translate(${mx(position.x)} ${mz(position.z)}) rotate(${-yaw*180/Math.PI})"><circle r="10" fill="#efcf8912"/><path d="M0 -6L4 5L0 3L-4 5Z" fill="#ffe0a0" stroke="#223b42" stroke-width="1"/></g></svg>`;
-  $('spotList').replaceChildren(...world.spots.map((s,i)=>{
-    const el=document.createElement('article');el.className=`spot-card ${found.has(s.id)?'found':''}`;
-    const label=document.createElement('span');label.className='number';label.textContent=`0${i+1} / ${found.has(s.id)?'VISITED':'まだ見ぬ風景'}`;
+  const mx=x=>18+(x+15)*12,mz=z=>18+(z-24)*10.5;
+  const spot=world.spots[0];
+  $('mapCanvas').innerHTML=`<svg viewBox="0 0 290 250" role="img" aria-label="喫茶店前の区間。金色の矢印が現在地、点線が歩ける範囲です。">
+    <rect width="290" height="250" fill="#203740"/>
+    <rect x="150" y="18" width="102" height="220" fill="#30454c"/>
+    <path d="M132 18 Q139 74 134 126 T135 238 L153 238 Q149 148 154 92 T153 18Z" fill="#c5d1cb55"/>
+    <rect x="104" y="18" width="30" height="220" fill="#aebfb73c"/>
+    <rect x="18" y="77" width="82" height="113" fill="#8a84704d" stroke="#c7c2a474"/>
+    <path d="M100 81V186" stroke="#e0c28b" stroke-width="2"/>
+    <rect x="100" y="77" width="16" height="113" fill="#b4a98027"/>
+    <text x="57" y="130" text-anchor="middle" fill="#d7d5b9" font-size="9">喫茶</text>
+    <text x="57" y="145" text-anchor="middle" fill="#d7d5b9" font-size="9">こはく</text>
+    <text x="201" y="140" text-anchor="middle" fill="#adc2ba" font-size="8">濡れた轍</text>
+    <text x="141" y="45" text-anchor="middle" fill="#d2ddd4" font-size="7">新雪</text>
+    <rect x="${mx(world.bounds.minX)}" y="${mz(world.bounds.minZ)}" width="${(world.bounds.maxX-world.bounds.minX)*12}" height="${(world.bounds.maxZ-world.bounds.minZ)*10.5}" fill="none" stroke="#c3d3be77" stroke-dasharray="3 3"/>
+    ${spot?`<circle cx="${mx(spot.x)}" cy="${mz(spot.z)}" r="4" fill="${found.has(spot.id)?'#ddc691':'#8da99b'}"/>`:''}
+    <g transform="translate(${mx(position.x)} ${mz(position.z)}) rotate(${-yaw*180/Math.PI})"><circle r="9" fill="#efcf8915"/><path d="M0 -6L4 5L0 3L-4 5Z" fill="#ffe0a0" stroke="#223b42" stroke-width="1"/></g>
+  </svg>`;
+  const entries=spot?[spot]:[];
+  $('spotList').replaceChildren(...entries.map(s=>{
+    const el=document.createElement('article');el.className=`spot-card ${found.has(s.id)?'found':''}`;el.style.gridColumn='1 / -1';
+    const label=document.createElement('span');label.className='number';label.textContent=`01 / ${found.has(s.id)?'VISITED':'窓の前へ'}`;
     const heading=document.createElement('h3');heading.textContent=s.title;
-    const text=document.createElement('p');text.textContent=found.has(s.id)?s.description:(s.label||'この場所を探してみましょう。');
+    const text=document.createElement('p');text.textContent='窓枠の向こうの棚や灯りを、横からも眺めてみてください。';
     el.append(label,heading,text);return el;
   }));
 }
@@ -203,7 +222,7 @@ function animatePlayer(dt) {
   const traffic=world.getTraffic?.(position.x,position.z)||{};
   audio.update(dt,{x:position.x,z:position.z,yaw,moving,surface,shelter:shelter?.75:0,wind:.45+.2*Math.sin(time*.26),carDistance:traffic.distance??Infinity,carBearing:traffic.bearing});
   const cycle=time%5.8,exhale=Math.max(0,1-Math.abs(cycle-1.1)/1.1);
-  breath.material.opacity=reducedMotion?0:exhale*.065;breath.scale.setScalar(.45+(1-exhale)*1.3);breath.position.x=.06+Math.sin(time*.3)*.04;breath.position.y=-.35+(1-exhale)*.1;
+  breath.material.opacity=0;breath.scale.setScalar(.45+(1-exhale)*1.3);breath.position.x=.06+Math.sin(time*.3)*.04;breath.position.y=-.35+(1-exhale)*.1;
   updateDistrict();discover();
 }
 
@@ -223,7 +242,7 @@ function loop(now) {
     snow.material.uniforms.origin.value.set(position.x,0,position.z);
     if(started&&quality==='auto') {
       frameAverage+=(Math.min(elapsed,.25)-frameAverage)*.1;qualityClock+=elapsed;
-      if(qualityClock>3&&frameAverage>.045){pixelRatio=Math.max(.8,pixelRatio-.25);if(pixelRatio<=1||frameAverage>.12){automaticLightweight=true;cinema.setQuality('low');keyLight.castShadow=false;cafeGround?.setQuality('low');applyTextureQuality();}renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;cinema.resize(innerWidth,innerHeight,pixelRatio);qualityClock=0;}
+      if(qualityClock>3&&frameAverage>.045&&(!automaticLightweight||pixelRatio>.8)){pixelRatio=Math.max(.8,pixelRatio-.25);if(pixelRatio<=1||frameAverage>.12){automaticLightweight=true;cinema.setQuality('low');keyLight.castShadow=false;cafeGround?.setQuality('low');applyTextureQuality();}renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;cinema.resize(innerWidth,innerHeight,pixelRatio);qualityClock=0;}
     }
   }
   cinema.render(scene,camera,time);needsRender=false;
@@ -243,7 +262,7 @@ $('qualitySetting').addEventListener('change',e=>{quality=e.target.value;automat
 $('mapButton').onclick=$('journalButton').onclick=()=>showDialog($('mapDialog'));
 $('settingsButton').onclick=()=>showDialog($('settingsDialog'));
 $('viewButton').onclick=()=>setViewOnly(true);$('restoreView').onclick=()=>setViewOnly(false);
-$('resetPosition').onclick=()=>{position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;pitch=-.035;clearInput();dialogs.forEach(d=>d.close());syncPause();toast('商店街の入口に戻りました。');};
+$('resetPosition').onclick=()=>{position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;pitch=-.035;clearInput();dialogs.forEach(d=>d.close());syncPause();toast('喫茶店前の開始位置に戻りました。');};
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('dialog').close();syncPause();}));
 dialogs.forEach(dialog=>{dialog.addEventListener('close',syncPause);dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){dialog.close();syncPause();}});});
 
@@ -285,5 +304,5 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=tr
 canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;syncPause();toast('雪の街に戻りました。');});
 window.addEventListener('pagehide',()=>audio.setPaused(true));window.addEventListener('pageshow',syncPause);
 // Read-only diagnostics support reproducible input, rendering and collision checks.
-Object.defineProperty(window,'snowlight',{value:Object.freeze({getRecordingStream:()=>audio.getRecordingStream?.(),getState:()=>({version:3,heroLoaded,eyeY,surface:lastSurface,frameIntervals:[...frameIntervals],audio:audio.getDiagnostics?.(),assetFailures,automaticLightweight,ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
+Object.defineProperty(window,'snowlight',{value:Object.freeze({getRecordingStream:()=>audio.getRecordingStream?.(),getState:()=>({version:3,heroLoaded,surfaceRendering,windowRendering,backdropRendering,eyeY,surface:lastSurface,frameIntervals:[...frameIntervals],audio:audio.getDiagnostics?.(),assetFailures,automaticLightweight,ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
 init().catch(error=>{console.error(error);fail('WebGLに対応したSafariやChromeでお試しください。端末の描画機能が利用できない場合は、ブラウザの再起動もお試しください。');});

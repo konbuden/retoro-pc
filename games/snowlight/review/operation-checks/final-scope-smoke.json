@@ -1,0 +1,13 @@
+{
+  "heroLoaded": true,
+  "assetsLoaded": true,
+  "cafeBounds": true,
+  "cafeMap": true,
+  "reset": true,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "renderer": "Chromium SwiftShader; smoke only, not a performance result",
+  "errors": []
+}

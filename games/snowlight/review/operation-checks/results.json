@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "mode": "Linux Chromium PC, SwiftShader",
+      "walk": true,
+      "stop": true,
+      "approachWindow": true,
+      "sideways": true,
+      "turnBack": true,
+      "cameraBob": false,
+      "medianFrameMs": 1317,
+      "physicalGPU": false
+    },
+    {
+      "mode": "iPhone-sized Chrome touch emulation",
+      "walk": true,
+      "simultaneousLook": true,
+      "physicalDevice": false
+    },
+    {
+      "mode": "iPad-sized Chrome touch emulation",
+      "walk": true,
+      "simultaneousLook": true,
+      "physicalDevice": false
+    }
+  ],
+  "errors": []
+}
