@@ -3,6 +3,8 @@ import {createWorld} from './world.js';
 import SnowAudio from './audio.js';
 import {loadPhotographicMaterials} from './materials.js';
 import {createCinema} from './cinema.js';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {createCafeGround} from './cafe-ground.js';
 import {resolveMovement,movementVector,nearestSpot} from './core.js';
 
 const $ = id => document.getElementById(id);
@@ -11,15 +13,17 @@ const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.body.classList.toggle('has-touch',mobile);
 const audio=new SnowAudio();
 let renderer,scene,camera,world,snow,footprints,breath,cinema,keyLight;
-let assetFailures=[],automaticLightweight=false,needsRender=true;
+let assetFailures=[],automaticLightweight=false,needsRender=true,cafeGround,heroLoaded=false;
+let eyeY=1.78,lastSurface='packed';
+const frameIntervals=[];
 let started=false,paused=false,viewOnly=false,audioWanted=true,ready=false,contextLost=false;
-let yaw=0,pitch=-.035,walkPhase=0,stepDistance=0,totalDistance=0,time=0;
+let yaw=0,pitch=-.035,walkPhase=0,stepDistance=.39,totalDistance=0,time=0;
 let position={x:-5.8,z:34},velocity={x:0,z:0},lastFrame=0,quality='auto',pixelRatio=1;
 let frameAverage=1/60,qualityClock=0,previousDistrict='',toastTimer;
 const keys=new Set(),found=new Set(),joystick={x:0,y:0,id:null};
 const dialogs=[$('mapDialog'),$('settingsDialog')];
 const boundsFallback={minX:-64,maxX:25,minZ:-94,maxZ:55};
-$('swaySetting').checked=!reducedMotion;
+$('swaySetting').checked=false;
 
 function fail(message) {
   $('fatalMessage').textContent=message;
@@ -54,7 +58,7 @@ function makeFootprints() {
   const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.29,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),140);
   mesh.frustumCulled=false;const dummy=new THREE.Object3D();dummy.position.y=-50;dummy.updateMatrix();for(let i=0;i<140;i++)mesh.setMatrixAt(i,dummy.matrix);scene.add(mesh);
   let cursor=0,side=1;
-  return {add(surface){side*=-1;dummy.position.set(position.x+Math.cos(yaw)*.11*side,surface==='snow'?.008:.079,position.z-Math.sin(yaw)*.11*side);dummy.rotation.set(0,yaw,0);dummy.updateMatrix();mesh.setMatrixAt(cursor,dummy.matrix);mesh.instanceMatrix.needsUpdate=true;cursor=(cursor+1)%140;}};
+  return {add(surface,height){side*=-1;dummy.position.set(position.x+Math.cos(yaw)*.11*side,(height??(surface==='snow'?.002:.073))+.006,position.z-Math.sin(yaw)*.11*side);dummy.rotation.set(0,yaw,0);dummy.updateMatrix();mesh.setMatrixAt(cursor,dummy.matrix);mesh.instanceMatrix.needsUpdate=true;cursor=(cursor+1)%140;}};
 }
 
 function makeBreath() {
@@ -71,18 +75,40 @@ async function init() {
   const hemi=new THREE.HemisphereLight('#dce6ef','#65686a',.42);scene.add(hemi);
   const moon=new THREE.DirectionalLight('#dee5e9',1.3);moon.position.set(-25,42,-16);moon.castShadow=true;moon.shadow.mapSize.set(mobile?1024:2048,mobile?1024:2048);moon.shadow.camera.left=-25;moon.shadow.camera.right=25;moon.shadow.camera.top=25;moon.shadow.camera.bottom=-25;moon.shadow.camera.near=.5;moon.shadow.camera.far=90;moon.shadow.bias=-.00012;moon.shadow.normalBias=.025;moon.shadow.radius=3;scene.add(moon);scene.add(moon.target);keyLight=moon;
   const warmSky=new THREE.DirectionalLight('#e2c6ad',.12);warmSky.position.set(20,10,30);scene.add(warmSky);
-  world=createWorld(THREE,scene,{mobile});
-  position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;
+  $('loadingStatus').textContent='喫茶店の窓と室内を支度しています…';
+  const hero=await new GLTFLoader().loadAsync(new URL('./assets/models/hero-cafe.glb',import.meta.url).href).catch(()=>null);
+  heroLoaded=Boolean(hero);
+  if(!hero)assetFailures.push('cafe-model');
+  world=createWorld(THREE,scene,{mobile,heroCafe:heroLoaded});
+  if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);}
+  world.spawn={x:-5.95,z:40.5,yaw:.08};
+  position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
+  for(const z of [32.8,36.5,39]){const light=new THREE.PointLight(0xffbb78,4.5,5.5,2);light.position.set(-7.9,1.85,z);scene.add(light);}
+  const interior=new THREE.PointLight(0xffca91,12,7,2);interior.position.set(-9.6,2.3,35.4);scene.add(interior);
   snow=makeSnow();footprints=makeFootprints();breath=makeBreath();
   cinema=createCinema(THREE,renderer,camera,{mobile});
   resize();camera.position.set(position.x,1.69,position.z);camera.rotation.set(pitch,yaw,0);
   $('discoveryCount').textContent=`00 / ${String(world.spots.length).padStart(2,'0')}`;
   const loaded=await loadPhotographicMaterials(THREE,renderer,scene,world.surfaces,(n,total)=>{$('loadingStatus').textContent=`雪・木材・曇天の光を準備しています… ${Math.round(n/total*100)}%`;}).catch(error=>({failed:['materials']}));
-  assetFailures=loaded.failed;
+  assetFailures.push(...loaded.failed);
+  cafeGround=createCafeGround(THREE,scene,world.surfaces,{mobile});
+  cafeGround.setQuality(quality);
+  applyTextureQuality();
+  eyeY=(cafeGround.heightAt(position.x,position.z)??.073)+1.67;
+  camera.position.y=eyeY;
   $('loadingStatus').textContent=mobile?'左手で移動、右手で見回す · 時間制限なし':'WASDで移動、ドラッグで見回す · 時間制限なし';
   $('startButton').disabled=false;ready=true;
   renderer.compile(scene,camera);
   requestAnimationFrame(loop);
+}
+
+function applyTextureQuality(){
+  if(!scene)return;
+  const amount=quality==='high'?8:quality==='low'||automaticLightweight?1:2;
+  const done=new Set();
+  scene.traverse(o=>{for(const material of Array.isArray(o.material)?o.material:[o.material]){if(!material)continue;
+    for(const key of ['map','normalMap','roughnessMap','aoMap','emissiveMap']){const texture=material[key];if(texture&&!done.has(texture)){done.add(texture);if(texture.anisotropy!==amount){texture.anisotropy=amount;texture.needsUpdate=true;}}}
+  }});
 }
 
 function resize() {
@@ -93,7 +119,9 @@ function resize() {
   renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   if(snow)snow.material.uniforms.resolutionScale.value=pixelRatio;
   if(cinema){cinema.setQuality(automaticLightweight?'low':quality);cinema.resize(w,h,pixelRatio);}
-  if(keyLight)keyLight.castShadow=quality!=='low'&&!automaticLightweight;
+  if(keyLight)keyLight.castShadow=quality==='high'&&!automaticLightweight;
+  applyTextureQuality();
+  cafeGround?.setQuality(automaticLightweight?'low':quality);
 }
 
 function clearInput() {
@@ -156,19 +184,24 @@ function animatePlayer(dt) {
   if(keys.has('ArrowLeft'))yaw+=dt*1.2;if(keys.has('ArrowRight'))yaw-=dt*1.2;
   let forward=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'))-joystick.y;
   let strafe=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))+joystick.x;
-  const speed=keys.has('ShiftLeft')||keys.has('ShiftRight')?2.75:1.85;
-  const target=movementVector(strafe,forward,yaw,speed),smooth=1-Math.exp(-dt*10);
+  const intent=Math.hypot(strafe,forward)>.1;
+  const speed=keys.has('ShiftLeft')||keys.has('ShiftRight')?2.1:1.5;
+  const target=movementVector(strafe,forward,yaw,speed),smooth=1-Math.exp(-dt*(intent?6:11));
   velocity.x+=(target.x-velocity.x)*smooth;velocity.z+=(target.z-velocity.z)*smooth;
   const next=resolveMovement(position,velocity.x*dt,velocity.z*dt,world.colliders,world.bounds||boundsFallback);
   const distance=Math.hypot(next.x-position.x,next.z-position.z);position=next;totalDistance+=distance;stepDistance+=distance;
   walkPhase+=distance*8.1;
-  const moving=distance>dt*.08,surface=world.groundAt?.(position.x,position.z)||'snow';
-  if(stepDistance>.64) {stepDistance%=.64;audio.step(surface,speed/1.85);if(surface!=='slush')footprints.add(surface);}
+  const height=cafeGround?.heightAt(position.x,position.z)??.073;
+  const moving=distance>dt*.08&&intent,surface=cafeGround?.surfaceAt(position.x,position.z)||world.groundAt?.(position.x,position.z)||'snow';
+  lastSurface=surface;
+  if(!moving)stepDistance=.39;
+  else if(stepDistance>.78) {stepDistance%=.78;audio.step(surface,speed/1.5);if(surface!=='slush')footprints.add(surface,height);}
   const sway=$('swaySetting').checked?Math.sin(walkPhase)*Math.min(Math.hypot(velocity.x,velocity.z)*.012,.025):0;
-  camera.position.set(position.x,1.69+sway,position.z);camera.rotation.set(pitch,yaw,0);
-  const shelter=Math.abs(position.x)>7&&position.z>-24;
+  eyeY+=(height+1.67-eyeY)*(1-Math.exp(-dt*14));
+  camera.position.set(position.x,eyeY+sway,position.z);camera.rotation.set(pitch,yaw,0);
+  const shelter=position.x<-6.8&&position.z>29&&position.z<41;
   const traffic=world.getTraffic?.(position.x,position.z)||{};
-  audio.update(dt,{x:position.x,z:position.z,yaw,moving,surface,shelter:shelter?.75:0,wind:.65+.3*Math.sin(time*.26),carDistance:traffic.distance??Infinity,carBearing:traffic.bearing});
+  audio.update(dt,{x:position.x,z:position.z,yaw,moving,surface,shelter:shelter?.75:0,wind:.45+.2*Math.sin(time*.26),carDistance:traffic.distance??Infinity,carBearing:traffic.bearing});
   const cycle=time%5.8,exhale=Math.max(0,1-Math.abs(cycle-1.1)/1.1);
   breath.material.opacity=reducedMotion?0:exhale*.065;breath.scale.setScalar(.45+(1-exhale)*1.3);breath.position.x=.06+Math.sin(time*.3)*.04;breath.position.y=-.35+(1-exhale)*.1;
   updateDistrict();discover();
@@ -177,19 +210,20 @@ function animatePlayer(dt) {
 function loop(now) {
   requestAnimationFrame(loop);
   const elapsed=lastFrame?(now-lastFrame)/1000:1/60;
-  const dt=Math.min(elapsed,.05);lastFrame=now;
+  const dt=Math.min(elapsed,.12);lastFrame=now;
   if(contextLost||document.hidden||(paused&&!needsRender))return;
   if(!paused) {
     time+=dt;
     keyLight.position.set(position.x-18,32,position.z-12);keyLight.target.position.set(position.x,0,position.z);
-    if(started)animatePlayer(dt);
-    else {camera.position.set(position.x,1.69,position.z);camera.rotation.set(-.025,yaw+Math.sin(time*.11)*.035,0);}
+    if(started){frameIntervals.push(elapsed);if(frameIntervals.length>600)frameIntervals.shift();animatePlayer(dt);}
+    else {camera.position.set(position.x,eyeY,position.z);camera.rotation.set(-.025,yaw+Math.sin(time*.11)*.035,0);}
     world.update?.(dt,time,position);
+    cafeGround?.update(dt,time,camera);
     snow.material.uniforms.clock.value=time;
     snow.material.uniforms.origin.value.set(position.x,0,position.z);
     if(started&&quality==='auto') {
       frameAverage+=(Math.min(elapsed,.25)-frameAverage)*.1;qualityClock+=elapsed;
-      if(qualityClock>3&&frameAverage>.045){pixelRatio=Math.max(.8,pixelRatio-.25);if(pixelRatio<=1||frameAverage>.12){automaticLightweight=true;cinema.setQuality('low');keyLight.castShadow=false;}renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;cinema.resize(innerWidth,innerHeight,pixelRatio);qualityClock=0;}
+      if(qualityClock>3&&frameAverage>.045){pixelRatio=Math.max(.8,pixelRatio-.25);if(pixelRatio<=1||frameAverage>.12){automaticLightweight=true;cinema.setQuality('low');keyLight.castShadow=false;cafeGround?.setQuality('low');applyTextureQuality();}renderer.setPixelRatio(pixelRatio);renderer.setSize(innerWidth,innerHeight,false);snow.material.uniforms.resolutionScale.value=pixelRatio;cinema.resize(innerWidth,innerHeight,pixelRatio);qualityClock=0;}
     }
   }
   cinema.render(scene,camera,time);needsRender=false;
@@ -200,10 +234,11 @@ $('startButton').addEventListener('click',async()=>{
   started=true;$('opening').hidden=true;$('hud').hidden=false;$('touchControls').hidden=!mobile;
   syncPause();
   if(audioWanted) {const enabled=await audio.unlock();if(!enabled){toast('音を再生するには「設定」から街の音を入れてください。');audioWanted=false;$('soundSetting').checked=false;}}
-  toast('雪の街へようこそ。商店街の先には、倉庫沿いの道があります。');
+  toast('喫茶店の窓へ。足元を見たり、立ち止まったりして歩いてみてください。');
 });
 $('openingAudio').addEventListener('click',()=>{audioWanted=!audioWanted;$('openingAudio').setAttribute('aria-pressed',String(audioWanted));$('openingAudio').innerHTML=audioWanted?'音あり <span>♪</span>':'音なし <span>−</span>';$('soundSetting').checked=audioWanted;});
 $('soundSetting').addEventListener('change',async e=>{audioWanted=e.target.checked;if(audioWanted){const ok=await audio.unlock();if(!ok){e.target.checked=false;toast('音声を開始できませんでした。ブラウザの設定をご確認ください。');}syncPause();}else audio.setEnabled(false);});
+for(const kind of ['snow','slush'])$('audition-'+kind).onclick=async()=>{await audio.audition(kind);};
 $('qualitySetting').addEventListener('change',e=>{quality=e.target.value;automaticLightweight=false;qualityClock=0;frameAverage=1/60;resize();});
 $('mapButton').onclick=$('journalButton').onclick=()=>showDialog($('mapDialog'));
 $('settingsButton').onclick=()=>showDialog($('settingsDialog'));
@@ -250,5 +285,5 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=tr
 canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;syncPause();toast('雪の街に戻りました。');});
 window.addEventListener('pagehide',()=>audio.setPaused(true));window.addEventListener('pageshow',syncPause);
 // Read-only diagnostics support reproducible input, rendering and collision checks.
-Object.defineProperty(window,'snowlight',{value:Object.freeze({getState:()=>({version:2,assetFailures,automaticLightweight,ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
+Object.defineProperty(window,'snowlight',{value:Object.freeze({getRecordingStream:()=>audio.getRecordingStream?.(),getState:()=>({version:3,heroLoaded,eyeY,surface:lastSurface,frameIntervals:[...frameIntervals],audio:audio.getDiagnostics?.(),assetFailures,automaticLightweight,ready,started,paused,position:{...position},yaw,pitch,found:[...found],distance:totalDistance,pixelRatio,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,spots:world?.spots.map(s=>({...s})),colliders:world?.colliders.map(b=>({...b})),bounds:world?.bounds})})});
 init().catch(error=>{console.error(error);fail('WebGLに対応したSafariやChromeでお試しください。端末の描画機能が利用できない場合は、ブラウザの再起動もお試しください。');});

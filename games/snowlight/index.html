@@ -44,7 +44,7 @@
         <h1>雪灯りの街</h1>
         <div class="title-rule"><span>SNOWLIGHT</span><i></i><span>SAKATA</span></div>
         <p class="opening-poem">雪の向こうに、暮らしの灯り。<br>今日は、少し遠回りして帰ろう。</p>
-        <p class="opening-description">酒田の中町と山居倉庫をモチーフにした、架空の街。<br>風と足音を聴きながら、自由に歩く小さな旅。</p>
+        <p class="opening-description">酒田を思わせる、雪の日の喫茶店前。<br>窓に寄り、足元を見て、立ち止まる短い散策。</p>
         <div class="start-row"><button id="startButton" disabled>街を歩く <span>→</span></button><button id="openingAudio" aria-pressed="true">音あり <span>♪</span></button></div>
         <p class="start-help" id="loadingStatus" role="status">雪の街を支度しています…</p>
       </section>
@@ -62,9 +62,10 @@
       <div class="dialog-top"><span class="overline">TAKE YOUR TIME</span><button class="close" data-close aria-label="設定を閉じる">×</button></div>
       <h2 id="settingsTitle">ひと休み</h2><p class="dialog-sub">散策は一時停止しています。</p>
       <label class="setting"><span>街の音<small>風・足音・通り過ぎる車</small></span><input id="soundSetting" type="checkbox" checked></label>
+      <div class="sound-audition"><span>足音を聴く</span><button id="audition-snow" type="button">新雪</button><button id="audition-slush" type="button">濡れた雪</button></div>
       <label class="setting"><span>歩行時の視点の揺れ<small>小さな上下動。酔いやすい方はオフに。</small></span><input id="swaySetting" type="checkbox"></label>
       <label class="setting"><span>描画品質<small>重いときは「軽量」を選んでください。</small></span><select id="qualitySetting"><option value="auto">自動</option><option value="high">高品質</option><option value="low">軽量</option></select></label>
-      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>5つの場所を訪れると、散策の記録が集まります。<br>集めたあとも、そのまま街を歩けます。</p></div>
+      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>今回は喫茶店前の短い区間です。<br>窓に寄る・足元を見る・振り返る動きを試せます。</p></div>
       <button class="primary resume" data-close>散策に戻る →</button><button id="resetPosition" class="text-button">商店街の入口に戻る</button>
     </dialog>
     <div id="fatal" hidden role="alert"><h1>街を表示できませんでした</h1><p id="fatalMessage"></p><a href="../">ゲーム一覧へ戻る</a></div>

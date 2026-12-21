@@ -1,0 +1,23 @@
+{
+  "asset": "hero-cafe.glb",
+  "front": "+Z",
+  "floor": 0,
+  "placement": [
+    -12.1,
+    0,
+    35
+  ],
+  "rotationY": 1.5707963267948966,
+  "triangles": 70941,
+  "vertices": 41748,
+  "AO": {
+    "min": 0.5799999833106995,
+    "max": 1.0,
+    "mean": 0.7026901493580424
+  },
+  "textures": "Existing CC0 Poly Haven maps; see ../../CREDITS.md",
+  "optimisation": "Material-specific collapse decimation; authored recession, furnished interior, bevels and baked vertex AO retained.",
+  "bytes": 8274720,
+  "vertexColorEncoding": "RGBA8 normalized linear AO, glTF core",
+  "baseColors": "Authored linear RGB restored after Blender export; vertex COLOR_0 contains only ambient occlusion."
+}

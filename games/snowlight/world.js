@@ -1,6 +1,6 @@
 import { createDetailGeometry } from './detail-geometry.js';
 /** A fictional snowbound port town, inspired by Sakata's Nakamachi and storehouses. */
-export function createWorld(THREE, scene, { mobile = false } = {}) {
+export function createWorld(THREE, scene, { mobile = false, heroCafe = false } = {}) {
   const colliders = [], batches = new Map(), signs = [], people = [], wires = [];
   const root = new THREE.Group(); root.name = 'Snowlight town'; scene.add(root);
   let seed = 61934;
@@ -100,8 +100,15 @@ export function createWorld(THREE, scene, { mobile = false } = {}) {
   box(road,-21,.02,-32,47,.035,8);
   for(const side of [-1,1]) {
     box(packed,side*6.2,.035,9,3.5,.06,95);
-    detailed(detail.drift(.85,80,.32,side+4),snow,side*4.35,0,14);
-    detailed(detail.drift(1.05,80,.41,side+9),snow,side*8.05,0,14);
+    if(heroCafe&&side===-1){
+      for(const [length,center] of [[50,-1],[9,49.5]]){
+        detailed(detail.drift(.85,length,.32,side+4),snow,side*4.35,0,center);
+        detailed(detail.drift(1.05,length,.41,side+9),snow,side*8.05,0,center);
+      }
+    }else{
+      detailed(detail.drift(.85,80,.32,side+4),snow,side*4.35,0,14);
+      detailed(detail.drift(1.05,80,.41,side+9),snow,side*8.05,0,14);
+    }
     for(let z=-25;z<53;z+=.79){const x=side*6.1+Math.sin(z*.4)*.15;box(trackMat,x,.071,z,.16,.008,.28,.18*side);}
   }
   // Slush is ragged and broken up, rather than painted ruler-straight wheel tracks.
@@ -211,7 +218,15 @@ export function createWorld(THREE, scene, { mobile = false } = {}) {
     collide(bx,bz,d/2+.15,w/2+.1);
   }
   const zs=[35,22,9,-4,-17,48];
-  for(let i=0;i<6;i++){shop(-1,zs[i],i);shop(1,zs[i]+.7,i+6);}
+  for(let i=0;i<6;i++){
+    if(heroCafe&&i===0){
+      // The detailed Blender model occupies the same authored footprint.
+      collide(-12.1,35,4.05,5.45);
+      collide(-7.82,31.15,.16,.31); // café menu stand
+      collide(-8.0,30.25,.22,.21);  // sheltered planter
+    }else shop(-1,zs[i],i);
+    shop(1,zs[i]+.7,i+6);
+  }
   // A few soft silhouettes beyond the shop fronts prevent an empty horizon.
   for(let i=0;i<12;i++){const x=i%2?-23:23,z=-46+i*9+(i===1?-5:0);box(wall,x,3+rand()*1.5,z,7,6,8);instance(roofGeo,snow,x,6,z,8,2,9);collide(x,z,3.55,4.05);}
   function lamppost(x,z,index,short=false){const h=short?3.3:4.8;cyl(metal,x,h/2,z,.075,h);cyl(metal,x,.2,z,.15,.4);box(metal,x,h,z,.75,.09,.7);box(lampMaterial,x,h-.27,z,.35,.48,.35);box(metal,x,h-.52,z,.49,.07,.49);instance(roofGeo,snow,x,h+.04,z,.9,.45,.8);glow(x,h-.3,z,short?2.8:4);pool(x,z,4.5);if(index<2){const l=new THREE.PointLight(0xffd6a2,9,12,2);l.position.set(x,h-.3,z);root.add(l);}collide(x,z,.17,.17);}
@@ -301,7 +316,7 @@ export function createWorld(THREE, scene, { mobile = false } = {}) {
     if(shovel){const sg=new THREE.Group();sg.position.set(.21,.44,.48);sg.rotation.x=-.65;dynamicMesh(cylinderGeo,woodLight,sg,0,.3,0,.02,1.27,.02);dynamicMesh(detail.beveledBox(.39,.34,.06,.03),metal,sg,0,-.42,.02);g.add(sg);arms[0].rotation.x=-.48;arms[1].rotation.x=-.53;}
     for(const arm of arms)collapseRigid(arm);for(const knee of knees)collapseRigid(knee);collapseRigid(g,new Set([...legs,...arms]));people.push({group:g,x,z,heading,legs,arms,knees,index,shovel});return g;
   }
-  resident(5.9,17,pi,coatBlue,0);resident(-6.4,-7,0,coatBrown,1);resident(-7.6,25.6,pi/2,coatWine,2,true);resident(-43.5,-62,pi,coatBlue,3);
+  resident(5.9,17,pi,coatBlue,0);resident(-6.4,-7,0,coatBrown,1);resident(-7.6,heroCafe?17:25.6,pi/2,coatWine,2,true);resident(-43.5,-62,pi,coatBlue,3);
   // A compact local car has a bevelled pressed body, sloping glazing and rubber wheel sidewalls.
   const car=new THREE.Group();root.add(car);let carZ=31,carSpeed=1.45;const carCollider={x:1.6,z:carZ,hx:.95,hz:1.95};colliders.push(carCollider);car.position.set(1.6,0,carZ);car.rotation.y=pi;
   const carPaint=mat(0x617174,.3,{metalness:.54}),rubber=mat(0x141b20,.94),chrome=mat(0x717b7d,.23,{metalness:.85});

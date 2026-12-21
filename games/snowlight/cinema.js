@@ -176,7 +176,7 @@ export function createCinema(THREE, renderer, initialCamera, {mobile = false} = 
 
   function render(scene, camera) {
     if (disposed) return;
-    if (quality === 'low') {
+    if (quality !== 'high') {
       renderer.render(scene, camera);
       return;
     }
