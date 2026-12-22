@@ -6,6 +6,7 @@ import {createCinema} from './cinema.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {createCafeGround} from './cafe-ground.js';
 import {createCafeWindowBay} from './cafe-window-bay.js';
+import {createCafeStreetSection} from './cafe-street-section.js';
 import {configureSurfaceQuality} from './surface-quality.js';
 import {configureWindowQuality} from './window-quality.js';
 import {trimCafeBackdrop} from './cafe-visibility.js';
@@ -86,11 +87,11 @@ async function init() {
   if(!hero)assetFailures.push('cafe-model');
   world=createWorld(THREE,scene,{mobile,heroCafe:heroLoaded});
   // This preview is a café-front study, with no route into trimmed scenery.
-  world.bounds={minX:-7.8,maxX:4,minZ:24.3,maxZ:44.7};
+  world.bounds={minX:-8.6,maxX:4,minZ:24.3,maxZ:55.85};
   world.spots=world.spots.filter(spot=>spot.id==='coffee');
   backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'));
   if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);createCafeWindowBay(THREE,hero.scene);}
-  world.spawn={x:-5.95,z:40.5,yaw:.08};
+  world.spawn={x:-7.4,z:35.7,yaw:Math.atan2(-1.65,-.4)};
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
   for(const z of [33.2,37.8]){const light=new THREE.PointLight(0xffbb78,6,6,2);light.position.set(-7.9,1.85,z);scene.add(light);}
   const interior=new THREE.PointLight(0xffca91,8,7,2);interior.position.set(-9.6,2.3,35.4);scene.add(interior);
@@ -103,6 +104,7 @@ async function init() {
   assetFailures.push(...loaded.failed);
   cafeGround=createCafeGround(THREE,scene,world.surfaces,{mobile});
   cafeGround.setQuality(quality);
+  createCafeStreetSection(THREE,scene,world,cafeGround);
   materialsReady=true;applyTextureQuality();
   eyeY=(cafeGround.heightAt(position.x,position.z)??.073)+1.67;
   camera.position.y=eyeY;

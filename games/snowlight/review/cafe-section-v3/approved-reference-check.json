@@ -1,0 +1,39 @@
+{
+  "approvedCommit": "6ec4dcbbda11d0592760d5f91420986825c1e2f1",
+  "unchangedSourceFiles": [
+    "games/snowlight/cafe-ground.js",
+    "games/snowlight/entry-snow.js",
+    "games/snowlight/cafe-window-bay.js",
+    "games/snowlight/audio.js",
+    "games/snowlight/core.js",
+    "games/snowlight/world.js",
+    "games/snowlight/index.html",
+    "games/snowlight/style.css",
+    "games/snowlight/materials.js",
+    "games/snowlight/window-quality.js",
+    "games/snowlight/surface-quality.js",
+    "games/snowlight/cinema.js",
+    "games/snowlight/assets/models/hero-cafe.glb",
+    "games/snowlight/assets/audio/snow-steps.wav",
+    "games/snowlight/assets/audio/slush-steps.wav"
+  ],
+  "protectedTerrainFingerprint": {
+    "hash": "c371f6bc4b4a9e6ca57b64fae0f277a1b03c3f005adfbd730b42c39d7563bb2c",
+    "triangles": 47587
+  },
+  "protectedSamples": 7344,
+  "surfaceQueryFunctionUnchanged": true,
+  "movementAndAudioCodeUnchanged": true,
+  "maxMeshHeightError": 1.4117198798846431e-8,
+  "fixtureStats": {
+    "removedCafeTriangles": 2449,
+    "removedOldBankTriangles": 0,
+    "newTriangles": 54741,
+    "edgeTriangles": 1948,
+    "vertices": 27893,
+    "seamVertices": 70,
+    "footprints": 143,
+    "startZ": 37.25,
+    "endZ": 55.8
+  }
+}

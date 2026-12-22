@@ -1,0 +1,145 @@
+{
+  "approvedCommit": "6ec4dcbbda11d0592760d5f91420986825c1e2f1",
+  "method": "One continuous traversal from entrance, using real W key and canvas mouse drag; no position replay, video, movement edits or time scaling.",
+  "initialPosition": {
+    "x": -7.4,
+    "z": 35.7
+  },
+  "legs": [
+    {
+      "from": {
+        "x": -7.4,
+        "z": 35.7
+      },
+      "target": {
+        "x": -5.75,
+        "z": 36.1
+      },
+      "to": {
+        "x": -5.80659185000285,
+        "z": 36.08628076363568
+      },
+      "walked": 1.639561636789633
+    },
+    {
+      "from": {
+        "x": -5.806267337935087,
+        "z": 36.08635943322786
+      },
+      "target": {
+        "x": -5.75,
+        "z": 43.6
+      },
+      "to": {
+        "x": -5.750106787502893,
+        "z": 43.58571870695632
+      },
+      "walked": 7.49956955591279
+    },
+    {
+      "from": {
+        "x": -5.7501042888326905,
+        "z": 43.58605236510997
+      },
+      "target": {
+        "x": -5.75,
+        "z": 54.2
+      },
+      "to": {
+        "x": -5.75000106763008,
+        "z": 54.10407683751416
+      },
+      "walked": 10.518024472923715
+    },
+    {
+      "from": {
+        "x": -5.750001057756926,
+        "z": 54.10508292664985
+      },
+      "target": {
+        "x": -8.2,
+        "z": 54.2
+      },
+      "to": {
+        "x": -8.073269787918356,
+        "z": 54.19509023141372
+      },
+      "walked": 2.325011592983113
+    }
+  ],
+  "finalPosition": {
+    "x": -8.073634748789258,
+    "z": 54.19510437060643
+  },
+  "yaw": -6.410878982767972,
+  "pitch": -0.11000000000000006,
+  "eyeY": 1.7772717969760898,
+  "conditions": {
+    "stats": {
+      "removedCafeTriangles": 2449,
+      "removedOldBankTriangles": 644,
+      "newTriangles": 54741,
+      "edgeTriangles": 1948,
+      "vertices": 27893,
+      "seamVertices": 70,
+      "footprints": 143,
+      "startZ": 37.25,
+      "endZ": 55.8
+    },
+    "quality": "low",
+    "exposure": 1.06,
+    "fov": 64,
+    "eyeY": 1.7772717969760898,
+    "time": 25.703566666666703
+  },
+  "seamHeightSamples": [
+    {
+      "x": -5.75,
+      "z": 37.249,
+      "y": 0.10140045798627191
+    },
+    {
+      "x": -5.75,
+      "z": 37.251,
+      "y": 0.10140150210006652
+    },
+    {
+      "x": -5.75,
+      "z": 44.999,
+      "y": 0.10871901898602576
+    },
+    {
+      "x": -5.75,
+      "z": 45.001,
+      "y": 0.10895560625754616
+    },
+    {
+      "x": -7.949,
+      "z": 54.2,
+      "y": 0.09217061687292735
+    },
+    {
+      "x": -7.951,
+      "z": 54.2,
+      "y": 0.09220175003974598
+    }
+  ],
+  "metres": 21.98420616155587,
+  "simulationSeconds": 25.31020000000003,
+  "errors": [],
+  "movingSecondsOver0_1mps": 15.799999999999981,
+  "nominalRouteMetres": 22.247792684634966,
+  "nominalSecondsAt1_5mps": 14.831861789756644,
+  "visualInspection": {
+    "startSeam": "No visible gap or abrupt surface change on the walked line.",
+    "legacyEndSeam": "No visible gap at old terrain end, z45.",
+    "corner": "Stopped and looked back after walking around existing neighbour end.",
+    "remainingIssue": "The edge of the compressed snow near the corner remains too smooth and continuous."
+  },
+  "previewServingCheck": {
+    "nonLoopbackAddress": "172.26.91.253:3000",
+    "gameHttp": 200,
+    "newModuleHttp": 200,
+    "portal": "https://b800c45248348191b4e5919175a557f7--3000--preview.chatgpt.site/games/snowlight/?v=3"
+  }
+}
