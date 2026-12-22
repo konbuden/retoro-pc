@@ -1,0 +1,16 @@
+{
+  "prints": 23,
+  "coarseCells": 8148,
+  "leaves": 26652,
+  "stitchedCells": 157,
+  "triangles": 54129,
+  "vertices": 27280,
+  "fineSpacing": {
+    "maxX": 0.023,
+    "maxZ": 0.03125
+  },
+  "maxVertexHeightError": 1.4725213492994271e-8,
+  "outsideHeightSamplesUnchanged": 10098,
+  "soundSurfaceSamplesUnchanged": 10434,
+  "roughnessUnchanged": true
+}

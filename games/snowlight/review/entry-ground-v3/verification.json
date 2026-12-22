@@ -1,0 +1,43 @@
+{
+  "sameCaptureConditions": {
+    "position": {
+      "x": -3.8,
+      "z": 36.6
+    },
+    "eyeY": 1.74770765260097,
+    "yaw": 1.3439974787410107,
+    "pitch": -0.5,
+    "fov": 64,
+    "exposure": 1.06,
+    "quality": "low",
+    "pixelRatio": 0.8,
+    "weatherTime": 3,
+    "canvas": {
+      "width": 960,
+      "height": 640
+    }
+  },
+  "errors": [],
+  "protectedFilesUnchanged": [
+    "games/snowlight/game.js",
+    "games/snowlight/cafe-window-bay.js",
+    "games/snowlight/audio.js",
+    "games/snowlight/core.js",
+    "games/snowlight/world.js",
+    "games/snowlight/index.html",
+    "games/snowlight/style.css",
+    "games/snowlight/materials.js",
+    "games/snowlight/cinema.js",
+    "games/snowlight/window-quality.js",
+    "games/snowlight/surface-quality.js",
+    "games/snowlight/assets/models/hero-cafe.glb",
+    "games/snowlight/assets/audio/snow-steps.wav",
+    "games/snowlight/assets/audio/slush-steps.wav"
+  ],
+  "windowAndFacadeTopPixelsUnchanged": true,
+  "approachMetres": 1.8935922979204065,
+  "oneShapeRevision": true,
+  "reference": "https://stat.ameba.jp/user_images/20211228/01/komachi-supers/d4/8c/j/o1008056715052661098.jpg",
+  "referenceNotUsedAsGameAsset": true,
+  "remaining": "削れた雪の縁がまだ丸く、固く締まった雪の割れた角は弱い"
+}

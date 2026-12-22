@@ -5,6 +5,7 @@ import {loadPhotographicMaterials} from './materials.js';
 import {createCinema} from './cinema.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {createCafeGround} from './cafe-ground.js';
+import {createCafeWindowBay} from './cafe-window-bay.js';
 import {configureSurfaceQuality} from './surface-quality.js';
 import {configureWindowQuality} from './window-quality.js';
 import {trimCafeBackdrop} from './cafe-visibility.js';
@@ -88,7 +89,7 @@ async function init() {
   world.bounds={minX:-7.8,maxX:4,minZ:24.3,maxZ:44.7};
   world.spots=world.spots.filter(spot=>spot.id==='coffee');
   backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'));
-  if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);}
+  if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);createCafeWindowBay(THREE,hero.scene);}
   world.spawn={x:-5.95,z:40.5,yaw:.08};
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
   for(const z of [33.2,37.8]){const light=new THREE.PointLight(0xffbb78,6,6,2);light.position.set(-7.9,1.85,z);scene.add(light);}

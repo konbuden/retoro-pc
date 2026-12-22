@@ -1,0 +1,69 @@
+{
+  "mode": "after",
+  "conditions": {
+    "position": {
+      "x": -5.75,
+      "z": 37.48
+    },
+    "eyeY": 1.7716369940659817,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.025,
+    "fov": 64,
+    "exposure": 1.06,
+    "quality": "low",
+    "pixelRatio": 0.8,
+    "weatherTime": 3,
+    "canvas": {
+      "width": 960,
+      "height": 640
+    },
+    "frames": 14
+  },
+  "errors": [],
+  "frontDepth": {
+    "rays": [
+      {
+        "offset": 0,
+        "blockedByFrontJoinery": true
+      },
+      {
+        "offset": -0.08,
+        "blockedByFrontJoinery": false
+      },
+      {
+        "offset": 0.08,
+        "blockedByFrontJoinery": false
+      }
+    ],
+    "lampDistance": 3.956518628248504,
+    "joineryDistance": 2.4750714821290436
+  },
+  "sideStep": {
+    "metres": 0.638864264914595,
+    "headingChange": 0,
+    "position": {
+      "x": -5.75,
+      "z": 38.11886426491459
+    },
+    "eyeY": 1.7725992683079628,
+    "depth": {
+      "rays": [
+        {
+          "offset": 0,
+          "blockedByFrontJoinery": false
+        },
+        {
+          "offset": -0.08,
+          "blockedByFrontJoinery": false
+        },
+        {
+          "offset": 0.08,
+          "blockedByFrontJoinery": false
+        }
+      ],
+      "lampDistance": 4.007605978975622,
+      "joineryDistance": 2.5561342960263356
+    },
+    "errors": []
+  }
+}

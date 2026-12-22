@@ -1,4 +1,5 @@
 import {Reflector} from './vendor/Reflector.js';
+import {entrySnowHeight,buildEntrySnowGeometry} from './entry-snow.js';
 
 // This local patch is deliberately limited to the café frontage. Its height and
 // surface queries use the exact functions from which the visible mesh is built.
@@ -16,8 +17,17 @@ function groundHeight(x,z){
   const packed=.103+noise(x*.75,z*.95)*.007;
   const edgeX=x-windEdge(z);
   // The cleared walking line is lower than the soft edge pushed up by a plough.
-  const bankWidth=.55*(1+Math.sin(z*1.1+.4)*.075);
-  const bank=(.17+.035*Math.sin(z*.53))*gaussian(edgeX+4.63,bankWidth);
+  const frontage=smooth(29.4,30.4,z)*(1-smooth(40.3,41.5,z));
+  // Clearing the shop entrance leaves a low crossing, with the removed snow
+  // pushed to its two sides. These are volumes, not markings on a white strip.
+  const crossing=gaussian(z-35.7,.85);
+  const nearHeap=gaussian(z-37.45,.78),farHeap=gaussian(z-33.85,.67);
+  const originalWidth=.55*(1+Math.sin(z*1.1+.4)*.075);
+  const bankWidth=originalWidth+(.40+.18*nearHeap+.13*farHeap-originalWidth)*frontage;
+  const originalHeight=.17+.035*Math.sin(z*.53);
+  const clearedHeight=(.135+.13*nearHeap+.105*farHeap)*(1-.74*crossing);
+  const bankHeight=originalHeight+(clearedHeight-originalHeight)*frontage;
+  const bank=bankHeight*gaussian(edgeX+4.63,bankWidth);
   const edge=.087+bank+noise(x*1.4,z*1.2)*.009;
   let y=packed+(edge-packed)*smooth(-5.6,-4.9,edgeX);
   y=y+(road-y)*smooth(-4.18,-3.72,edgeX);
@@ -30,7 +40,7 @@ function groundHeight(x,z){
   // At either end the patch meets the existing street without a vertical lip.
   const ends=smooth(24,25.1,z)*(1-smooth(43.9,45,z));
   const existing=.066-.022*smooth(-4.2,-3.8,x);
-  return existing+(y-existing)*ends;
+  return entrySnowHeight(x,z,existing+(y-existing)*ends);
 }
 
 function groundSurface(x,z){
@@ -50,34 +60,24 @@ function cloneSurface(source,name){
 }
 
 function terrainGeometry(THREE){
-  const nx=97,nz=84,p=[],uv=[],colors=[],normalIndexes=[[],[],[]];
-  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
-    const x=BOUNDS.minX+(BOUNDS.maxX-BOUNDS.minX)*i/nx;
-    const z=BOUNDS.minZ+(BOUNDS.maxZ-BOUNDS.minZ)*j/nz;
-    p.push(x,groundHeight(x,z),z);uv.push(x*.65,z*.65);
-    // Low-cost baked contact shading remains when dynamic shadows are reduced.
-    const baseShade=1-.24*Math.exp(-Math.max(0,x+8.18)/.42);
-    const sheltered=1-.055*gaussian(x+7.64,.6)*gaussian(z-35,5.5);
-    const ao=baseShade*sheltered;
-    colors.push(ao,ao,ao);
-  }
-  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
-    const a=j*(nx+1)+i,b=a+1,c=a+nx+1,d=c+1;
-    const x=BOUNDS.minX+(BOUNDS.maxX-BOUNDS.minX)*(i+.5)/nx;
-    const z=BOUNDS.minZ+(BOUNDS.maxZ-BOUNDS.minZ)*(j+.5)/nz;
-    const surface=groundSurface(x,z),group=surface==='packed'?0:surface==='snow'?1:2;
-    normalIndexes[group].push(a,c,b,b,c,d);
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  let offset=0;const indexes=[];
-  for(let i=0;i<normalIndexes.length;i++){
-    const part=normalIndexes[i];indexes.push(...part);g.addGroup(offset,part.length,i);offset+=part.length;
-  }
-  g.setIndex(indexes);g.computeVertexNormals();g.computeBoundingSphere();
-  return g;
+  const nx=97,nz=84;
+  // Keep the original material-aligned grid. Only the entrance crossing is
+  // subdivided; its fine edges are stitched into neighbouring coarse faces.
+  const rowX=(i,z)=>{
+    const packedEnd=-5.34+windEdge(z),snowEnd=-3.73+windEdge(z);
+    if(i<=22)return BOUNDS.minX+(packedEnd-BOUNDS.minX)*i/22;
+    if(i<=38)return packedEnd+(snowEnd-packedEnd)*(i-22)/16;
+    return snowEnd+(BOUNDS.maxX-snowEnd)*(i-38)/59;
+  };
+  return buildEntrySnowGeometry(THREE,{
+    bounds:BOUNDS,nx,nz,rowX,heightAt:groundHeight,
+    materialIndex:i=>i<22?0:i<38?1:2,
+    shadeAt:(x,z)=>{
+      const baseShade=1-.24*Math.exp(-Math.max(0,x+8.18)/.42);
+      const sheltered=1-.055*gaussian(x+7.64,.6)*gaussian(z-35,5.5);
+      return baseShade*sheltered;
+    }
+  });
 }
 
 function puddleGeometry(THREE){

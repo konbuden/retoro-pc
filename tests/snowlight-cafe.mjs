@@ -14,7 +14,8 @@ test('visible café ground and foot-contact queries share the same height field'
   assert.equal(patch.surfaceAt(-6.2,35),'packed');
   assert.equal(patch.surfaceAt(-4.8,35),'snow');
   assert.equal(patch.surfaceAt(-2.8,35),'slush');
-  assert.ok(patch.heightAt(-4.8,35)>patch.heightAt(-6.2,35)+.06);
+  assert.ok(patch.heightAt(-4.8,37.45)>patch.heightAt(-6.2,37.45)+.06);
+  assert.ok(patch.heightAt(-4.63,35.7)+.10<patch.heightAt(-4.63,37.45),'the cleared entrance crossing is lower than the snow piled beside it');
   assert.ok(patch.heightAt(-6.2,35)>patch.heightAt(-2.8,35)+.02);
   assert.equal(patch.surfaceAt(10,35),null);
   assert.equal(patch.heightAt(-6,60),null);
