@@ -1,0 +1,23 @@
+{
+  "mode": "before",
+  "conditions": {
+    "position": {
+      "x": -3.55,
+      "z": 42.05
+    },
+    "eyeY": 1.7382906141792092,
+    "yaw": 0.41,
+    "pitch": -0.115,
+    "fov": 64,
+    "exposure": 1.06,
+    "quality": "low",
+    "pixelRatio": 0.8,
+    "weatherTime": 3,
+    "canvas": {
+      "width": 960,
+      "height": 640
+    },
+    "frames": 13
+  },
+  "errors": []
+}

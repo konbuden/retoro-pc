@@ -1,0 +1,5150 @@
+{
+  "mode": "Linux Chromium PC, SwiftShader software rendering",
+  "baselineCommit": "63d5a61a015e5871468a97539bb5d363f4393cb4",
+  "input": "actual keyboard W and mouse drag",
+  "positionTeleport": false,
+  "legs": [
+    {
+      "from": {
+        "x": -7.4,
+        "z": 35.7
+      },
+      "target": {
+        "x": -9.15,
+        "z": 35.7
+      },
+      "to": {
+        "x": -9.064738066982668,
+        "z": 35.69999997977526
+      },
+      "metres": 1.6647380669826681,
+      "interior": {
+        "state": "open",
+        "doorAngle": 1.7453292519943295,
+        "doorAngleDegrees": 100,
+        "nearDoor": true,
+        "holdSeconds": 1,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9000000477080439
+    },
+    {
+      "from": {
+        "x": -9.065071907300352,
+        "z": 35.6999999797712
+      },
+      "target": {
+        "x": -9,
+        "z": 32.6
+      },
+      "to": {
+        "x": -8.999918570614152,
+        "z": 32.59612201371663
+      },
+      "metres": 3.1045617078187826,
+      "interior": {
+        "state": "closing",
+        "doorAngle": 1.0740487704580488,
+        "doorAngleDegrees": 61.53846153846153,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9
+    },
+    {
+      "from": {
+        "x": -8.999911477885938,
+        "z": 32.59578411909307
+      },
+      "target": {
+        "x": -9,
+        "z": 34.4
+      },
+      "to": {
+        "x": -9.000003371248106,
+        "z": 34.47039198645739
+      },
+      "metres": 1.8746078696928974,
+      "interior": {
+        "state": "closed",
+        "doorAngle": 0,
+        "doorAngleDegrees": 0,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9
+    },
+    {
+      "from": {
+        "x": -9.000003371248106,
+        "z": 34.47039198645739
+      },
+      "target": {
+        "x": -10.25,
+        "z": 34.2
+      },
+      "to": {
+        "x": -10.304728901010886,
+        "z": 34.18849541830869
+      },
+      "metres": 1.3352357787413638,
+      "interior": {
+        "state": "closed",
+        "doorAngle": 0,
+        "doorAngleDegrees": 0,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9
+    },
+    {
+      "from": {
+        "x": -10.30513140345581,
+        "z": 34.188408351340826
+      },
+      "target": {
+        "x": -9.15,
+        "z": 34.4
+      },
+      "to": {
+        "x": -9.097824935348562,
+        "z": 34.40955719751644
+      },
+      "metres": 1.2273938732527583,
+      "interior": {
+        "state": "closed",
+        "doorAngle": 0,
+        "doorAngleDegrees": 0,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9
+    },
+    {
+      "from": {
+        "x": -9.097824935348562,
+        "z": 34.40955719751644
+      },
+      "target": {
+        "x": -9.15,
+        "z": 35.7
+      },
+      "to": {
+        "x": -9.165649869739356,
+        "z": 35.74557648230689
+      },
+      "metres": 1.3515200404602865,
+      "interior": {
+        "state": "open",
+        "doorAngle": 1.7453292519943295,
+        "doorAngleDegrees": 100,
+        "nearDoor": true,
+        "holdSeconds": 1,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "wood",
+      "eyeY": 1.9
+    },
+    {
+      "from": {
+        "x": -9.165649869739356,
+        "z": 35.74557648230689
+      },
+      "target": {
+        "x": -7.35,
+        "z": 35.7
+      },
+      "to": {
+        "x": -7.26660967493443,
+        "z": 35.698239998814785
+      },
+      "metres": 1.8999857628186234,
+      "interior": {
+        "state": "open",
+        "doorAngle": 1.7453292519943295,
+        "doorAngleDegrees": 100,
+        "nearDoor": true,
+        "holdSeconds": 1,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "packed",
+      "eyeY": 1.7643985364786579
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "snow-path",
+      "state": {
+        "version": 3,
+        "heroLoaded": true,
+        "surfaceRendering": {
+          "converted": 169,
+          "retained": 99,
+          "textures": 56
+        },
+        "windowRendering": {
+          "replaced": 3,
+          "restored": 0,
+          "retained": 265,
+          "environment": true
+        },
+        "backdropRendering": {
+          "instancesBefore": 3321,
+          "instancesAfter": 932,
+          "trianglesBefore": 185229,
+          "trianglesAfter": 57765,
+          "meshesHidden": 42,
+          "groupsHidden": 4,
+          "spritesHidden": 14,
+          "segmentsRemoved": 90,
+          "lightsHidden": 2
+        },
+        "eyeY": 1.7549436084576227,
+        "surface": "packed",
+        "interior": {
+          "state": "open",
+          "doorAngle": 1.7453292519943295,
+          "doorAngleDegrees": 100,
+          "nearDoor": true,
+          "holdSeconds": 1,
+          "extracted": {
+            "doorTriangles": 1408,
+            "doorComponents": 11,
+            "counterTriangles": 11272,
+            "counterComponents": 251,
+            "counterMeshes": 7,
+            "counterParts": {
+              "CounterTop": 1,
+              "CounterFront": 1,
+              "BackBarShelf": 3,
+              "BackBarMenu": 1,
+              "MachineBody": 1,
+              "MachinePortafilter": 2,
+              "MachineFront": 1,
+              "BackBarContents": 236,
+              "StackedSaucers": 5
+            },
+            "materials": {
+              "Aged chestnut timber": 108,
+              "Smoked cedar joinery": 1018,
+              "Old clear glass": 74,
+              "Lettering aged brass": 196,
+              "Unbleached curtains": 12
+            }
+          },
+          "doorway": {
+            "localX": [
+              -1.28,
+              -0.11
+            ],
+            "localZ": 3.61,
+            "world": {
+              "x": -8.49,
+              "y": 0,
+              "z": 35.7
+            },
+            "width": 1.17
+          },
+          "waypoints": {
+            "outside": {
+              "x": -7.449999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "threshold": {
+              "x": -8.379999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "inside": {
+              "x": -9.149999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "counter": {
+              "x": -10.28,
+              "y": 0,
+              "z": 35.7
+            },
+            "windowView": {
+              "x": -9,
+              "y": 0,
+              "z": 32.6
+            },
+            "windowSeat": {
+              "x": -9.899999999999999,
+              "y": 0.52,
+              "z": 33.52
+            },
+            "windowLookAt": {
+              "x": -7.699999999999998,
+              "y": 1.45,
+              "z": 32.3
+            }
+          },
+          "floorHeight": 0.23,
+          "stepHeight": 0.255,
+          "rearMassFrontLocalZ": 0.9,
+          "bounds": {
+            "minX": -11.299999999999999,
+            "maxX": 4,
+            "minZ": 24.3,
+            "maxZ": 55.85
+          }
+        },
+        "frameIntervals": [
+          0.9833999999999996,
+          0.8998999999999996,
+          1.2000000000000017,
+          0.01669999999999709,
+          0.8833000000000029,
+          0.46659999999999857,
+          0.3
+        ],
+        "audio": {
+          "recordedReady": true,
+          "loadError": null,
+          "counts": {
+            "snow": 10,
+            "slush": 8
+          },
+          "activeSteps": 0,
+          "history": [],
+          "contextState": "running"
+        },
+        "assetFailures": [],
+        "automaticLightweight": false,
+        "ready": true,
+        "started": true,
+        "paused": false,
+        "position": {
+          "x": -7.4,
+          "z": 35.7
+        },
+        "yaw": -1.8086322542523474,
+        "pitch": -0.035,
+        "found": [
+          "coffee"
+        ],
+        "distance": 0,
+        "pixelRatio": 0.8,
+        "drawCalls": 85,
+        "triangles": 203769,
+        "spots": [
+          {
+            "id": "coffee",
+            "title": "喫茶こはくの窓辺",
+            "label": "喫茶こはく",
+            "description": "曇った窓の向こうに、温かい灯り。ひと息ついて、雪の降る通りを眺めよう。",
+            "x": -6.7,
+            "z": 35,
+            "radius": 2.9
+          }
+        ],
+        "colliders": [
+          {
+            "x": -7.82,
+            "z": 31.15,
+            "hx": 0.16,
+            "hz": 0.31
+          },
+          {
+            "x": -8,
+            "z": 30.25,
+            "hx": 0.22,
+            "hz": 0.21
+          },
+          {
+            "x": 12.5,
+            "z": 35.7,
+            "hx": 4.05,
+            "hz": 5.75
+          },
+          {
+            "x": -12.4,
+            "z": 22,
+            "hx": 4.05,
+            "hz": 4.6
+          },
+          {
+            "x": 12,
+            "z": 22.7,
+            "hx": 4.05,
+            "hz": 4.8999999999999995
+          },
+          {
+            "x": -11.969999999999999,
+            "z": 9,
+            "hx": 4.05,
+            "hz": 5.699999999999999
+          },
+          {
+            "x": 12.33,
+            "z": 9.7,
+            "hx": 4.05,
+            "hz": 5.3
+          },
+          {
+            "x": -12.65,
+            "z": -4,
+            "hx": 4.05,
+            "hz": 4.8
+          },
+          {
+            "x": 12.6,
+            "z": -3.3,
+            "hx": 4.05,
+            "hz": 4.449999999999999
+          },
+          {
+            "x": -12.25,
+            "z": -17,
+            "hx": 4.05,
+            "hz": 5.1499999999999995
+          },
+          {
+            "x": 12.2,
+            "z": -16.3,
+            "hx": 4.05,
+            "hz": 5.6
+          },
+          {
+            "x": -12.549999999999999,
+            "z": 48,
+            "hx": 4.05,
+            "hz": 4.5
+          },
+          {
+            "x": 12.4,
+            "z": 48.7,
+            "hx": 4.05,
+            "hz": 4.75
+          },
+          {
+            "x": 23,
+            "z": -46,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -42,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -28,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -19,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -10,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -1,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 8,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 17,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 26,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 35,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 44,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 53,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -4.95,
+            "z": -25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": -18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": -7,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 0,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 11,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 36,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 47,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 54,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -42,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -59,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -76,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -2,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 52,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -29,
+            "z": -46,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -63,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -80,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -61,
+            "z": -44,
+            "hx": 8,
+            "hz": 74
+          },
+          {
+            "x": -53.1,
+            "z": -56,
+            "hx": 0.4,
+            "hz": 47
+          },
+          {
+            "x": -48.5,
+            "z": -27,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -38,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -49,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -60,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -71,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -82,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -93,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -50,
+            "z": -51,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": -50,
+            "z": -76,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": 16,
+            "z": -47,
+            "hx": 2.6,
+            "hz": 2.1
+          },
+          {
+            "x": 13.8,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": 18.2,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": -6.6,
+            "z": -30,
+            "hx": 0.18,
+            "hz": 0.18
+          },
+          {
+            "x": 7,
+            "z": -29,
+            "hx": 0.57,
+            "hz": 0.5
+          },
+          {
+            "x": 1.6,
+            "z": 29.361548333333342,
+            "hx": 0.95,
+            "hz": 1.95
+          },
+          {
+            "x": -8.3,
+            "z": 38.365,
+            "hx": 0.25,
+            "hz": 2.085000000000001,
+            "name": "CafeInterior / left front glazing"
+          },
+          {
+            "x": -8.3,
+            "z": 32.33,
+            "hx": 0.2500000000000009,
+            "hz": 2.7799999999999994,
+            "name": "CafeInterior / right front glazing"
+          },
+          {
+            "x": -10.360000000000001,
+            "z": 40.18,
+            "hx": 2.1500000000000004,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / left side wall"
+          },
+          {
+            "x": -10.36,
+            "z": 29.82,
+            "hx": 2.1499999999999995,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / right side wall"
+          },
+          {
+            "x": -13.6,
+            "z": 35,
+            "hx": 2.4000000000000004,
+            "hz": 5.450000000000003,
+            "name": "CafeInterior / rear shell"
+          },
+          {
+            "x": -11.01,
+            "z": 35,
+            "hx": 0.3200000000000003,
+            "hz": 2.299999999999997,
+            "name": "CafeInterior / existing counter"
+          },
+          {
+            "x": -11.05,
+            "z": 35,
+            "hx": 0.17000000000000082,
+            "hz": 3.759999999999998,
+            "name": "CafeInterior / existing back-bar shelves"
+          },
+          {
+            "x": -9.1025,
+            "z": 37.480000000000004,
+            "hx": 0.9174999999999995,
+            "hz": 0.7149999999999999,
+            "name": "CafeInterior / approved display niche"
+          },
+          {
+            "x": -9.95,
+            "z": 38.45,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.950000000000001,
+            "z": 39.17,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.95,
+            "z": 37.730000000000004,
+            "hx": 0.2500000000000009,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.8,
+            "hx": 0.5300000000000002,
+            "hz": 0.5299999999999976,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 33.52,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.08,
+            "hx": 0.25,
+            "hz": 0.24999999999999822,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 31.05,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -10.85,
+            "z": 31.770000000000003,
+            "hx": 0.25,
+            "hz": 0.2500000000000018,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 30.33,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "name": "CafeInterior / west boundary before café",
+            "x": -10.2,
+            "z": 26.675,
+            "hx": 1.5999999999999996,
+            "hz": 2.875
+          },
+          {
+            "name": "CafeInterior / west boundary after café",
+            "x": -10.2,
+            "z": 48.400000000000006,
+            "hx": 1.5999999999999996,
+            "hz": 7.949999999999999
+          },
+          {
+            "name": "CafeInterior / moving door",
+            "x": -9.049993485301911,
+            "z": 36.359192643415,
+            "hx": 0.5741093283556884,
+            "hz": 0.15734678185833673
+          }
+        ],
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      }
+    },
+    {
+      "name": "entered",
+      "state": {
+        "version": 3,
+        "heroLoaded": true,
+        "surfaceRendering": {
+          "converted": 169,
+          "retained": 99,
+          "textures": 56
+        },
+        "windowRendering": {
+          "replaced": 3,
+          "restored": 0,
+          "retained": 265,
+          "environment": true
+        },
+        "backdropRendering": {
+          "instancesBefore": 3321,
+          "instancesAfter": 932,
+          "trianglesBefore": 185229,
+          "trianglesAfter": 57765,
+          "meshesHidden": 42,
+          "groupsHidden": 4,
+          "spritesHidden": 14,
+          "segmentsRemoved": 90,
+          "lightsHidden": 2
+        },
+        "eyeY": 1.9000000477080439,
+        "surface": "wood",
+        "interior": {
+          "state": "open",
+          "doorAngle": 1.7453292519943295,
+          "doorAngleDegrees": 100,
+          "nearDoor": true,
+          "holdSeconds": 1,
+          "extracted": {
+            "doorTriangles": 1408,
+            "doorComponents": 11,
+            "counterTriangles": 11272,
+            "counterComponents": 251,
+            "counterMeshes": 7,
+            "counterParts": {
+              "CounterTop": 1,
+              "CounterFront": 1,
+              "BackBarShelf": 3,
+              "BackBarMenu": 1,
+              "MachineBody": 1,
+              "MachinePortafilter": 2,
+              "MachineFront": 1,
+              "BackBarContents": 236,
+              "StackedSaucers": 5
+            },
+            "materials": {
+              "Aged chestnut timber": 108,
+              "Smoked cedar joinery": 1018,
+              "Old clear glass": 74,
+              "Lettering aged brass": 196,
+              "Unbleached curtains": 12
+            }
+          },
+          "doorway": {
+            "localX": [
+              -1.28,
+              -0.11
+            ],
+            "localZ": 3.61,
+            "world": {
+              "x": -8.49,
+              "y": 0,
+              "z": 35.7
+            },
+            "width": 1.17
+          },
+          "waypoints": {
+            "outside": {
+              "x": -7.449999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "threshold": {
+              "x": -8.379999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "inside": {
+              "x": -9.149999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "counter": {
+              "x": -10.28,
+              "y": 0,
+              "z": 35.7
+            },
+            "windowView": {
+              "x": -9,
+              "y": 0,
+              "z": 32.6
+            },
+            "windowSeat": {
+              "x": -9.899999999999999,
+              "y": 0.52,
+              "z": 33.52
+            },
+            "windowLookAt": {
+              "x": -7.699999999999998,
+              "y": 1.45,
+              "z": 32.3
+            }
+          },
+          "floorHeight": 0.23,
+          "stepHeight": 0.255,
+          "rearMassFrontLocalZ": 0.9,
+          "bounds": {
+            "minX": -11.299999999999999,
+            "maxX": 4,
+            "minZ": 24.3,
+            "maxZ": 55.85
+          }
+        },
+        "frameIntervals": [
+          0.9833999999999996,
+          0.8998999999999996,
+          1.2000000000000017,
+          0.01669999999999709,
+          0.8833000000000029,
+          0.46659999999999857,
+          0.3,
+          0.31659999999999855,
+          0.45,
+          0.41670000000000074,
+          0.31660000000000216,
+          1.2,
+          0.016599999999998546,
+          0.33329999999999926,
+          0.36670000000000075,
+          1.1,
+          0.016599999999998546,
+          0.5333000000000029,
+          0.4166999999999971,
+          1.533300000000003,
+          0.016599999999998546,
+          0.11670000000000073,
+          1.149899999999998,
+          0.05,
+          0.4667000000000007,
+          0.6166000000000021,
+          0.4832999999999993,
+          0.5833999999999978,
+          0.4166000000000022,
+          0.41670000000000074,
+          0.6665999999999985,
+          0.5,
+          0.7999000000000015,
+          0.10009999999999855,
+          0.24990000000000145,
+          0.43329999999999563,
+          0.35,
+          0.4,
+          0.36670000000000436,
+          0.35,
+          0.38329999999999564
+        ],
+        "audio": {
+          "recordedReady": true,
+          "loadError": null,
+          "counts": {
+            "snow": 10,
+            "slush": 8
+          },
+          "activeSteps": 0,
+          "history": [
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 13.522721088435373,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 14.802721088435375,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            }
+          ],
+          "contextState": "running"
+        },
+        "assetFailures": [],
+        "automaticLightweight": false,
+        "ready": true,
+        "started": true,
+        "paused": false,
+        "position": {
+          "x": -9.064738066982668,
+          "z": 35.69999997977526
+        },
+        "yaw": -4.712388992533597,
+        "pitch": -0.07,
+        "found": [
+          "coffee"
+        ],
+        "distance": 1.6647380669826681,
+        "pixelRatio": 0.8,
+        "drawCalls": 68,
+        "triangles": 166688,
+        "spots": [
+          {
+            "id": "coffee",
+            "title": "喫茶こはくの窓辺",
+            "label": "喫茶こはく",
+            "description": "曇った窓の向こうに、温かい灯り。ひと息ついて、雪の降る通りを眺めよう。",
+            "x": -6.7,
+            "z": 35,
+            "radius": 2.9
+          }
+        ],
+        "colliders": [
+          {
+            "x": -7.82,
+            "z": 31.15,
+            "hx": 0.16,
+            "hz": 0.31
+          },
+          {
+            "x": -8,
+            "z": 30.25,
+            "hx": 0.22,
+            "hz": 0.21
+          },
+          {
+            "x": 12.5,
+            "z": 35.7,
+            "hx": 4.05,
+            "hz": 5.75
+          },
+          {
+            "x": -12.4,
+            "z": 22,
+            "hx": 4.05,
+            "hz": 4.6
+          },
+          {
+            "x": 12,
+            "z": 22.7,
+            "hx": 4.05,
+            "hz": 4.8999999999999995
+          },
+          {
+            "x": -11.969999999999999,
+            "z": 9,
+            "hx": 4.05,
+            "hz": 5.699999999999999
+          },
+          {
+            "x": 12.33,
+            "z": 9.7,
+            "hx": 4.05,
+            "hz": 5.3
+          },
+          {
+            "x": -12.65,
+            "z": -4,
+            "hx": 4.05,
+            "hz": 4.8
+          },
+          {
+            "x": 12.6,
+            "z": -3.3,
+            "hx": 4.05,
+            "hz": 4.449999999999999
+          },
+          {
+            "x": -12.25,
+            "z": -17,
+            "hx": 4.05,
+            "hz": 5.1499999999999995
+          },
+          {
+            "x": 12.2,
+            "z": -16.3,
+            "hx": 4.05,
+            "hz": 5.6
+          },
+          {
+            "x": -12.549999999999999,
+            "z": 48,
+            "hx": 4.05,
+            "hz": 4.5
+          },
+          {
+            "x": 12.4,
+            "z": 48.7,
+            "hx": 4.05,
+            "hz": 4.75
+          },
+          {
+            "x": 23,
+            "z": -46,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -42,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -28,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -19,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -10,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -1,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 8,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 17,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 26,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 35,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 44,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 53,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -4.95,
+            "z": -25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": -18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": -7,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 0,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 11,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 36,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 47,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 54,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -42,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -59,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -76,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -2,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 52,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -29,
+            "z": -46,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -63,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -80,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -61,
+            "z": -44,
+            "hx": 8,
+            "hz": 74
+          },
+          {
+            "x": -53.1,
+            "z": -56,
+            "hx": 0.4,
+            "hz": 47
+          },
+          {
+            "x": -48.5,
+            "z": -27,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -38,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -49,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -60,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -71,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -82,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -93,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -50,
+            "z": -51,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": -50,
+            "z": -76,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": 16,
+            "z": -47,
+            "hx": 2.6,
+            "hz": 2.1
+          },
+          {
+            "x": 13.8,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": 18.2,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": -6.6,
+            "z": -30,
+            "hx": 0.18,
+            "hz": 0.18
+          },
+          {
+            "x": 7,
+            "z": -29,
+            "hx": 0.57,
+            "hz": 0.5
+          },
+          {
+            "x": 1.6,
+            "z": 24.03047833333336,
+            "hx": 0.95,
+            "hz": 1.95
+          },
+          {
+            "x": -8.3,
+            "z": 38.365,
+            "hx": 0.25,
+            "hz": 2.085000000000001,
+            "name": "CafeInterior / left front glazing"
+          },
+          {
+            "x": -8.3,
+            "z": 32.33,
+            "hx": 0.2500000000000009,
+            "hz": 2.7799999999999994,
+            "name": "CafeInterior / right front glazing"
+          },
+          {
+            "x": -10.360000000000001,
+            "z": 40.18,
+            "hx": 2.1500000000000004,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / left side wall"
+          },
+          {
+            "x": -10.36,
+            "z": 29.82,
+            "hx": 2.1499999999999995,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / right side wall"
+          },
+          {
+            "x": -13.6,
+            "z": 35,
+            "hx": 2.4000000000000004,
+            "hz": 5.450000000000003,
+            "name": "CafeInterior / rear shell"
+          },
+          {
+            "x": -11.01,
+            "z": 35,
+            "hx": 0.3200000000000003,
+            "hz": 2.299999999999997,
+            "name": "CafeInterior / existing counter"
+          },
+          {
+            "x": -11.05,
+            "z": 35,
+            "hx": 0.17000000000000082,
+            "hz": 3.759999999999998,
+            "name": "CafeInterior / existing back-bar shelves"
+          },
+          {
+            "x": -9.1025,
+            "z": 37.480000000000004,
+            "hx": 0.9174999999999995,
+            "hz": 0.7149999999999999,
+            "name": "CafeInterior / approved display niche"
+          },
+          {
+            "x": -9.95,
+            "z": 38.45,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.950000000000001,
+            "z": 39.17,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.95,
+            "z": 37.730000000000004,
+            "hx": 0.2500000000000009,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.8,
+            "hx": 0.5300000000000002,
+            "hz": 0.5299999999999976,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 33.52,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.08,
+            "hx": 0.25,
+            "hz": 0.24999999999999822,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 31.05,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -10.85,
+            "z": 31.770000000000003,
+            "hx": 0.25,
+            "hz": 0.2500000000000018,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 30.33,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "name": "CafeInterior / west boundary before café",
+            "x": -10.2,
+            "z": 26.675,
+            "hx": 1.5999999999999996,
+            "hz": 2.875
+          },
+          {
+            "name": "CafeInterior / west boundary after café",
+            "x": -10.2,
+            "z": 48.400000000000006,
+            "hx": 1.5999999999999996,
+            "hz": 7.949999999999999
+          },
+          {
+            "name": "CafeInterior / moving door",
+            "x": -9.049993485301911,
+            "z": 36.359192643415,
+            "hx": 0.5741093283556884,
+            "hz": 0.15734678185833673
+          }
+        ],
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      }
+    },
+    {
+      "name": "window",
+      "state": {
+        "version": 3,
+        "heroLoaded": true,
+        "surfaceRendering": {
+          "converted": 169,
+          "retained": 99,
+          "textures": 56
+        },
+        "windowRendering": {
+          "replaced": 3,
+          "restored": 0,
+          "retained": 265,
+          "environment": true
+        },
+        "backdropRendering": {
+          "instancesBefore": 3321,
+          "instancesAfter": 932,
+          "trianglesBefore": 185229,
+          "trianglesAfter": 57765,
+          "meshesHidden": 42,
+          "groupsHidden": 4,
+          "spritesHidden": 14,
+          "segmentsRemoved": 90,
+          "lightsHidden": 2
+        },
+        "eyeY": 1.9,
+        "surface": "wood",
+        "interior": {
+          "state": "closing",
+          "doorAngle": 1.0740487704580488,
+          "doorAngleDegrees": 61.53846153846153,
+          "nearDoor": false,
+          "holdSeconds": 0,
+          "extracted": {
+            "doorTriangles": 1408,
+            "doorComponents": 11,
+            "counterTriangles": 11272,
+            "counterComponents": 251,
+            "counterMeshes": 7,
+            "counterParts": {
+              "CounterTop": 1,
+              "CounterFront": 1,
+              "BackBarShelf": 3,
+              "BackBarMenu": 1,
+              "MachineBody": 1,
+              "MachinePortafilter": 2,
+              "MachineFront": 1,
+              "BackBarContents": 236,
+              "StackedSaucers": 5
+            },
+            "materials": {
+              "Aged chestnut timber": 108,
+              "Smoked cedar joinery": 1018,
+              "Old clear glass": 74,
+              "Lettering aged brass": 196,
+              "Unbleached curtains": 12
+            }
+          },
+          "doorway": {
+            "localX": [
+              -1.28,
+              -0.11
+            ],
+            "localZ": 3.61,
+            "world": {
+              "x": -8.49,
+              "y": 0,
+              "z": 35.7
+            },
+            "width": 1.17
+          },
+          "waypoints": {
+            "outside": {
+              "x": -7.449999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "threshold": {
+              "x": -8.379999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "inside": {
+              "x": -9.149999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "counter": {
+              "x": -10.28,
+              "y": 0,
+              "z": 35.7
+            },
+            "windowView": {
+              "x": -9,
+              "y": 0,
+              "z": 32.6
+            },
+            "windowSeat": {
+              "x": -9.899999999999999,
+              "y": 0.52,
+              "z": 33.52
+            },
+            "windowLookAt": {
+              "x": -7.699999999999998,
+              "y": 1.45,
+              "z": 32.3
+            }
+          },
+          "floorHeight": 0.23,
+          "stepHeight": 0.255,
+          "rearMassFrontLocalZ": 0.9,
+          "bounds": {
+            "minX": -11.299999999999999,
+            "maxX": 4,
+            "minZ": 24.3,
+            "maxZ": 55.85
+          }
+        },
+        "frameIntervals": [
+          0.9833999999999996,
+          0.8998999999999996,
+          1.2000000000000017,
+          0.01669999999999709,
+          0.8833000000000029,
+          0.46659999999999857,
+          0.3,
+          0.31659999999999855,
+          0.45,
+          0.41670000000000074,
+          0.31660000000000216,
+          1.2,
+          0.016599999999998546,
+          0.33329999999999926,
+          0.36670000000000075,
+          1.1,
+          0.016599999999998546,
+          0.5333000000000029,
+          0.4166999999999971,
+          1.533300000000003,
+          0.016599999999998546,
+          0.11670000000000073,
+          1.149899999999998,
+          0.05,
+          0.4667000000000007,
+          0.6166000000000021,
+          0.4832999999999993,
+          0.5833999999999978,
+          0.4166000000000022,
+          0.41670000000000074,
+          0.6665999999999985,
+          0.5,
+          0.7999000000000015,
+          0.10009999999999855,
+          0.24990000000000145,
+          0.43329999999999563,
+          0.35,
+          0.4,
+          0.36670000000000436,
+          0.35,
+          0.38329999999999564,
+          0.3833000000000029,
+          0.3666999999999971,
+          0.35,
+          0.4166000000000058,
+          0.38329999999999564,
+          0.36659999999999854,
+          0.7,
+          0.41670000000000434,
+          0.016599999999998546,
+          0.3666999999999971,
+          0.45,
+          0.36670000000000436,
+          0.38329999999999564,
+          0.3333000000000029,
+          0.3999000000000015,
+          0.45009999999999856,
+          0.4331999999999971,
+          0.41670000000000434,
+          0.6666999999999971,
+          0.7832000000000043,
+          0.1666999999999971,
+          0.6833000000000029,
+          0.55,
+          0.13329999999999564,
+          0.3334000000000015,
+          0.46659999999999857,
+          0.3999000000000015,
+          0.4833000000000029,
+          0.8,
+          0.1,
+          0.35,
+          0.516699999999997,
+          0.36659999999999854,
+          0.40009999999999857,
+          0.4166000000000058,
+          0.35,
+          0.3331999999999971,
+          0.3666999999999971,
+          0.3166000000000058,
+          0.3333999999999942,
+          0.4,
+          0.3666000000000058
+        ],
+        "audio": {
+          "recordedReady": true,
+          "loadError": null,
+          "counts": {
+            "snow": 10,
+            "slush": 8
+          },
+          "activeSteps": 0,
+          "history": [
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 13.522721088435373,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 14.802721088435375,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 24.29097505668934,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 25.62031746031746,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 27.01061224489796,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 28.4821768707483,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            }
+          ],
+          "contextState": "running"
+        },
+        "assetFailures": [],
+        "automaticLightweight": false,
+        "ready": true,
+        "started": true,
+        "paused": false,
+        "position": {
+          "x": -8.999918570614152,
+          "z": 32.59612201371663
+        },
+        "yaw": -6.304173172221097,
+        "pitch": -0.07,
+        "found": [
+          "coffee"
+        ],
+        "distance": 4.769633615119134,
+        "pixelRatio": 0.8,
+        "drawCalls": 84,
+        "triangles": 169004,
+        "spots": [
+          {
+            "id": "coffee",
+            "title": "喫茶こはくの窓辺",
+            "label": "喫茶こはく",
+            "description": "曇った窓の向こうに、温かい灯り。ひと息ついて、雪の降る通りを眺めよう。",
+            "x": -6.7,
+            "z": 35,
+            "radius": 2.9
+          }
+        ],
+        "colliders": [
+          {
+            "x": -7.82,
+            "z": 31.15,
+            "hx": 0.16,
+            "hz": 0.31
+          },
+          {
+            "x": -8,
+            "z": 30.25,
+            "hx": 0.22,
+            "hz": 0.21
+          },
+          {
+            "x": 12.5,
+            "z": 35.7,
+            "hx": 4.05,
+            "hz": 5.75
+          },
+          {
+            "x": -12.4,
+            "z": 22,
+            "hx": 4.05,
+            "hz": 4.6
+          },
+          {
+            "x": 12,
+            "z": 22.7,
+            "hx": 4.05,
+            "hz": 4.8999999999999995
+          },
+          {
+            "x": -11.969999999999999,
+            "z": 9,
+            "hx": 4.05,
+            "hz": 5.699999999999999
+          },
+          {
+            "x": 12.33,
+            "z": 9.7,
+            "hx": 4.05,
+            "hz": 5.3
+          },
+          {
+            "x": -12.65,
+            "z": -4,
+            "hx": 4.05,
+            "hz": 4.8
+          },
+          {
+            "x": 12.6,
+            "z": -3.3,
+            "hx": 4.05,
+            "hz": 4.449999999999999
+          },
+          {
+            "x": -12.25,
+            "z": -17,
+            "hx": 4.05,
+            "hz": 5.1499999999999995
+          },
+          {
+            "x": 12.2,
+            "z": -16.3,
+            "hx": 4.05,
+            "hz": 5.6
+          },
+          {
+            "x": -12.549999999999999,
+            "z": 48,
+            "hx": 4.05,
+            "hz": 4.5
+          },
+          {
+            "x": 12.4,
+            "z": 48.7,
+            "hx": 4.05,
+            "hz": 4.75
+          },
+          {
+            "x": 23,
+            "z": -46,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -42,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -28,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -19,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -10,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -1,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 8,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 17,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 26,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 35,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 44,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 53,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -4.95,
+            "z": -25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": -18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": -7,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 0,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 11,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 36,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 47,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 54,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -42,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -59,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -76,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -2,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 52,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -29,
+            "z": -46,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -63,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -80,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -61,
+            "z": -44,
+            "hx": 8,
+            "hz": 74
+          },
+          {
+            "x": -53.1,
+            "z": -56,
+            "hx": 0.4,
+            "hz": 47
+          },
+          {
+            "x": -48.5,
+            "z": -27,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -38,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -49,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -60,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -71,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -82,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -93,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -50,
+            "z": -51,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": -50,
+            "z": -76,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": 16,
+            "z": -47,
+            "hx": 2.6,
+            "hz": 2.1
+          },
+          {
+            "x": 13.8,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": 18.2,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": -6.6,
+            "z": -30,
+            "hx": 0.18,
+            "hz": 0.18
+          },
+          {
+            "x": 7,
+            "z": -29,
+            "hx": 0.57,
+            "hz": 0.5
+          },
+          {
+            "x": 1.6,
+            "z": 16.901408333333382,
+            "hx": 0.95,
+            "hz": 1.95
+          },
+          {
+            "x": -8.3,
+            "z": 38.365,
+            "hx": 0.25,
+            "hz": 2.085000000000001,
+            "name": "CafeInterior / left front glazing"
+          },
+          {
+            "x": -8.3,
+            "z": 32.33,
+            "hx": 0.2500000000000009,
+            "hz": 2.7799999999999994,
+            "name": "CafeInterior / right front glazing"
+          },
+          {
+            "x": -10.360000000000001,
+            "z": 40.18,
+            "hx": 2.1500000000000004,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / left side wall"
+          },
+          {
+            "x": -10.36,
+            "z": 29.82,
+            "hx": 2.1499999999999995,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / right side wall"
+          },
+          {
+            "x": -13.6,
+            "z": 35,
+            "hx": 2.4000000000000004,
+            "hz": 5.450000000000003,
+            "name": "CafeInterior / rear shell"
+          },
+          {
+            "x": -11.01,
+            "z": 35,
+            "hx": 0.3200000000000003,
+            "hz": 2.299999999999997,
+            "name": "CafeInterior / existing counter"
+          },
+          {
+            "x": -11.05,
+            "z": 35,
+            "hx": 0.17000000000000082,
+            "hz": 3.759999999999998,
+            "name": "CafeInterior / existing back-bar shelves"
+          },
+          {
+            "x": -9.1025,
+            "z": 37.480000000000004,
+            "hx": 0.9174999999999995,
+            "hz": 0.7149999999999999,
+            "name": "CafeInterior / approved display niche"
+          },
+          {
+            "x": -9.95,
+            "z": 38.45,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.950000000000001,
+            "z": 39.17,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.95,
+            "z": 37.730000000000004,
+            "hx": 0.2500000000000009,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.8,
+            "hx": 0.5300000000000002,
+            "hz": 0.5299999999999976,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 33.52,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.08,
+            "hx": 0.25,
+            "hz": 0.24999999999999822,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 31.05,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -10.85,
+            "z": 31.770000000000003,
+            "hx": 0.25,
+            "hz": 0.2500000000000018,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 30.33,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "name": "CafeInterior / west boundary before café",
+            "x": -10.2,
+            "z": 26.675,
+            "hx": 1.5999999999999996,
+            "hz": 2.875
+          },
+          {
+            "name": "CafeInterior / west boundary after café",
+            "x": -10.2,
+            "z": 48.400000000000006,
+            "hx": 1.5999999999999996,
+            "hz": 7.949999999999999
+          },
+          {
+            "name": "CafeInterior / moving door",
+            "x": -8.986391985899324,
+            "z": 35.99117705173792,
+            "hx": 0.5288361138174462,
+            "hz": 0.32511309987296144
+          }
+        ],
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      }
+    },
+    {
+      "name": "window-seat-image",
+      "state": {
+        "version": 3,
+        "heroLoaded": true,
+        "surfaceRendering": {
+          "converted": 169,
+          "retained": 99,
+          "textures": 56
+        },
+        "windowRendering": {
+          "replaced": 3,
+          "restored": 0,
+          "retained": 265,
+          "environment": true
+        },
+        "backdropRendering": {
+          "instancesBefore": 3321,
+          "instancesAfter": 932,
+          "trianglesBefore": 185229,
+          "trianglesAfter": 57765,
+          "meshesHidden": 42,
+          "groupsHidden": 4,
+          "spritesHidden": 14,
+          "segmentsRemoved": 90,
+          "lightsHidden": 2
+        },
+        "eyeY": 1.9,
+        "surface": "wood",
+        "interior": {
+          "state": "closed",
+          "doorAngle": 0,
+          "doorAngleDegrees": 0,
+          "nearDoor": false,
+          "holdSeconds": 0,
+          "extracted": {
+            "doorTriangles": 1408,
+            "doorComponents": 11,
+            "counterTriangles": 11272,
+            "counterComponents": 251,
+            "counterMeshes": 7,
+            "counterParts": {
+              "CounterTop": 1,
+              "CounterFront": 1,
+              "BackBarShelf": 3,
+              "BackBarMenu": 1,
+              "MachineBody": 1,
+              "MachinePortafilter": 2,
+              "MachineFront": 1,
+              "BackBarContents": 236,
+              "StackedSaucers": 5
+            },
+            "materials": {
+              "Aged chestnut timber": 108,
+              "Smoked cedar joinery": 1018,
+              "Old clear glass": 74,
+              "Lettering aged brass": 196,
+              "Unbleached curtains": 12
+            }
+          },
+          "doorway": {
+            "localX": [
+              -1.28,
+              -0.11
+            ],
+            "localZ": 3.61,
+            "world": {
+              "x": -8.49,
+              "y": 0,
+              "z": 35.7
+            },
+            "width": 1.17
+          },
+          "waypoints": {
+            "outside": {
+              "x": -7.449999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "threshold": {
+              "x": -8.379999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "inside": {
+              "x": -9.149999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "counter": {
+              "x": -10.28,
+              "y": 0,
+              "z": 35.7
+            },
+            "windowView": {
+              "x": -9,
+              "y": 0,
+              "z": 32.6
+            },
+            "windowSeat": {
+              "x": -9.899999999999999,
+              "y": 0.52,
+              "z": 33.52
+            },
+            "windowLookAt": {
+              "x": -7.699999999999998,
+              "y": 1.45,
+              "z": 32.3
+            }
+          },
+          "floorHeight": 0.23,
+          "stepHeight": 0.255,
+          "rearMassFrontLocalZ": 0.9,
+          "bounds": {
+            "minX": -11.299999999999999,
+            "maxX": 4,
+            "minZ": 24.3,
+            "maxZ": 55.85
+          }
+        },
+        "frameIntervals": [
+          0.9833999999999996,
+          0.8998999999999996,
+          1.2000000000000017,
+          0.01669999999999709,
+          0.8833000000000029,
+          0.46659999999999857,
+          0.3,
+          0.31659999999999855,
+          0.45,
+          0.41670000000000074,
+          0.31660000000000216,
+          1.2,
+          0.016599999999998546,
+          0.33329999999999926,
+          0.36670000000000075,
+          1.1,
+          0.016599999999998546,
+          0.5333000000000029,
+          0.4166999999999971,
+          1.533300000000003,
+          0.016599999999998546,
+          0.11670000000000073,
+          1.149899999999998,
+          0.05,
+          0.4667000000000007,
+          0.6166000000000021,
+          0.4832999999999993,
+          0.5833999999999978,
+          0.4166000000000022,
+          0.41670000000000074,
+          0.6665999999999985,
+          0.5,
+          0.7999000000000015,
+          0.10009999999999855,
+          0.24990000000000145,
+          0.43329999999999563,
+          0.35,
+          0.4,
+          0.36670000000000436,
+          0.35,
+          0.38329999999999564,
+          0.3833000000000029,
+          0.3666999999999971,
+          0.35,
+          0.4166000000000058,
+          0.38329999999999564,
+          0.36659999999999854,
+          0.7,
+          0.41670000000000434,
+          0.016599999999998546,
+          0.3666999999999971,
+          0.45,
+          0.36670000000000436,
+          0.38329999999999564,
+          0.3333000000000029,
+          0.3999000000000015,
+          0.45009999999999856,
+          0.4331999999999971,
+          0.41670000000000434,
+          0.6666999999999971,
+          0.7832000000000043,
+          0.1666999999999971,
+          0.6833000000000029,
+          0.55,
+          0.13329999999999564,
+          0.3334000000000015,
+          0.46659999999999857,
+          0.3999000000000015,
+          0.4833000000000029,
+          0.8,
+          0.1,
+          0.35,
+          0.516699999999997,
+          0.36659999999999854,
+          0.40009999999999857,
+          0.4166000000000058,
+          0.35,
+          0.3331999999999971,
+          0.3666999999999971,
+          0.3166000000000058,
+          0.3333999999999942,
+          0.4,
+          0.3666000000000058,
+          0.33329999999999566,
+          0.7,
+          0.08340000000000146,
+          0.3,
+          0.6833000000000029,
+          0.4832999999999956,
+          0.3333000000000029,
+          0.3999000000000015,
+          0.9166999999999971,
+          0.5333000000000029,
+          0.36659999999999854,
+          0.05009999999999854,
+          0.3831999999999971,
+          0.4,
+          0.45,
+          1.283300000000003,
+          0.01669999999999709,
+          0.14990000000000145,
+          0.45,
+          0.5,
+          0.4833000000000029,
+          0.65,
+          0.45,
+          0.7166999999999971,
+          0.46659999999999857,
+          0.4166000000000058,
+          0.5333999999999942,
+          0.46660000000000584,
+          0.983300000000003,
+          0.13329999999998837,
+          0.46670000000001166,
+          0.43329999999998836,
+          0.5833000000000029,
+          0.4833000000000029,
+          0.6166999999999971,
+          0.4166000000000058,
+          0.5998999999999942,
+          0.4666999999999971,
+          0.6,
+          0.4333000000000029,
+          0.46660000000000584,
+          0.4333999999999942,
+          0.5166000000000058,
+          0.4833000000000029,
+          0.48329999999998835,
+          0.4167000000000116,
+          0.4,
+          0.3,
+          0.4166999999999971,
+          0.3833000000000029,
+          0.38329999999998837,
+          0.4333000000000029,
+          0.35,
+          0.3333000000000029,
+          0.3666000000000058,
+          0.35,
+          0.3666999999999971,
+          0.3833000000000029,
+          0.6166999999999971,
+          0.3165,
+          0.05009999999999127,
+          0.35,
+          0.3166000000000058,
+          0.3833999999999942,
+          0.3666000000000058,
+          0.3333000000000029,
+          0.4,
+          0.3833000000000029,
+          0.38329999999998837,
+          0.5167000000000116,
+          0.41659999999999126,
+          0.5666999999999971,
+          0.7666000000000058,
+          0.03330000000000291,
+          0.01669999999999709,
+          3.433199999999997,
+          3.883199999999997,
+          1.1666000000000059,
+          1.3333000000000028,
+          1.8833000000000029,
+          0.29989999999999417,
+          0.4333999999999942,
+          4.499700000000011,
+          1.5833999999999941,
+          0.016600000000005822
+        ],
+        "audio": {
+          "recordedReady": true,
+          "loadError": null,
+          "counts": {
+            "snow": 10,
+            "slush": 8
+          },
+          "activeSteps": 0,
+          "history": [
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 13.522721088435373,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 14.802721088435375,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 24.29097505668934,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 25.62031746031746,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 27.01061224489796,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 28.4821768707483,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 39.62195011337869,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 41.232834467120185,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 48.77061224489796,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 49.82131519274376,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            }
+          ],
+          "contextState": "running"
+        },
+        "assetFailures": [],
+        "automaticLightweight": false,
+        "ready": true,
+        "started": true,
+        "paused": false,
+        "position": {
+          "x": -10.30513140345581,
+          "z": 34.188408351340826
+        },
+        "yaw": -13.256370633158605,
+        "pitch": -0.16000000000000003,
+        "found": [
+          "coffee"
+        ],
+        "distance": 7.980227044308851,
+        "pixelRatio": 0.8,
+        "drawCalls": 97,
+        "triangles": 171522,
+        "spots": [
+          {
+            "id": "coffee",
+            "title": "喫茶こはくの窓辺",
+            "label": "喫茶こはく",
+            "description": "曇った窓の向こうに、温かい灯り。ひと息ついて、雪の降る通りを眺めよう。",
+            "x": -6.7,
+            "z": 35,
+            "radius": 2.9
+          }
+        ],
+        "colliders": [
+          {
+            "x": -7.82,
+            "z": 31.15,
+            "hx": 0.16,
+            "hz": 0.31
+          },
+          {
+            "x": -8,
+            "z": 30.25,
+            "hx": 0.22,
+            "hz": 0.21
+          },
+          {
+            "x": 12.5,
+            "z": 35.7,
+            "hx": 4.05,
+            "hz": 5.75
+          },
+          {
+            "x": -12.4,
+            "z": 22,
+            "hx": 4.05,
+            "hz": 4.6
+          },
+          {
+            "x": 12,
+            "z": 22.7,
+            "hx": 4.05,
+            "hz": 4.8999999999999995
+          },
+          {
+            "x": -11.969999999999999,
+            "z": 9,
+            "hx": 4.05,
+            "hz": 5.699999999999999
+          },
+          {
+            "x": 12.33,
+            "z": 9.7,
+            "hx": 4.05,
+            "hz": 5.3
+          },
+          {
+            "x": -12.65,
+            "z": -4,
+            "hx": 4.05,
+            "hz": 4.8
+          },
+          {
+            "x": 12.6,
+            "z": -3.3,
+            "hx": 4.05,
+            "hz": 4.449999999999999
+          },
+          {
+            "x": -12.25,
+            "z": -17,
+            "hx": 4.05,
+            "hz": 5.1499999999999995
+          },
+          {
+            "x": 12.2,
+            "z": -16.3,
+            "hx": 4.05,
+            "hz": 5.6
+          },
+          {
+            "x": -12.549999999999999,
+            "z": 48,
+            "hx": 4.05,
+            "hz": 4.5
+          },
+          {
+            "x": 12.4,
+            "z": 48.7,
+            "hx": 4.05,
+            "hz": 4.75
+          },
+          {
+            "x": 23,
+            "z": -46,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -42,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -28,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -19,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -10,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -1,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 8,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 17,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 26,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 35,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 44,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 53,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -4.95,
+            "z": -25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": -18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": -7,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 0,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 11,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 36,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 47,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 54,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -42,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -59,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -76,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -2,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 52,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -29,
+            "z": -46,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -63,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -80,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -61,
+            "z": -44,
+            "hx": 8,
+            "hz": 74
+          },
+          {
+            "x": -53.1,
+            "z": -56,
+            "hx": 0.4,
+            "hz": 47
+          },
+          {
+            "x": -48.5,
+            "z": -27,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -38,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -49,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -60,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -71,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -82,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -93,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -50,
+            "z": -51,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": -50,
+            "z": -76,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": 16,
+            "z": -47,
+            "hx": 2.6,
+            "hz": 2.1
+          },
+          {
+            "x": 13.8,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": 18.2,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": -6.6,
+            "z": -30,
+            "hx": 0.18,
+            "hz": 0.18
+          },
+          {
+            "x": 7,
+            "z": -29,
+            "hx": 0.57,
+            "hz": 0.5
+          },
+          {
+            "x": 1.6,
+            "z": 2.942403333333408,
+            "hx": 0.95,
+            "hz": 1.95
+          },
+          {
+            "x": -8.3,
+            "z": 38.365,
+            "hx": 0.25,
+            "hz": 2.085000000000001,
+            "name": "CafeInterior / left front glazing"
+          },
+          {
+            "x": -8.3,
+            "z": 32.33,
+            "hx": 0.2500000000000009,
+            "hz": 2.7799999999999994,
+            "name": "CafeInterior / right front glazing"
+          },
+          {
+            "x": -10.360000000000001,
+            "z": 40.18,
+            "hx": 2.1500000000000004,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / left side wall"
+          },
+          {
+            "x": -10.36,
+            "z": 29.82,
+            "hx": 2.1499999999999995,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / right side wall"
+          },
+          {
+            "x": -13.6,
+            "z": 35,
+            "hx": 2.4000000000000004,
+            "hz": 5.450000000000003,
+            "name": "CafeInterior / rear shell"
+          },
+          {
+            "x": -11.01,
+            "z": 35,
+            "hx": 0.3200000000000003,
+            "hz": 2.299999999999997,
+            "name": "CafeInterior / existing counter"
+          },
+          {
+            "x": -11.05,
+            "z": 35,
+            "hx": 0.17000000000000082,
+            "hz": 3.759999999999998,
+            "name": "CafeInterior / existing back-bar shelves"
+          },
+          {
+            "x": -9.1025,
+            "z": 37.480000000000004,
+            "hx": 0.9174999999999995,
+            "hz": 0.7149999999999999,
+            "name": "CafeInterior / approved display niche"
+          },
+          {
+            "x": -9.95,
+            "z": 38.45,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.950000000000001,
+            "z": 39.17,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.95,
+            "z": 37.730000000000004,
+            "hx": 0.2500000000000009,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.8,
+            "hx": 0.5300000000000002,
+            "hz": 0.5299999999999976,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 33.52,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.08,
+            "hx": 0.25,
+            "hz": 0.24999999999999822,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 31.05,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -10.85,
+            "z": 31.770000000000003,
+            "hx": 0.25,
+            "hz": 0.2500000000000018,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 30.33,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "name": "CafeInterior / west boundary before café",
+            "x": -10.2,
+            "z": 26.675,
+            "hx": 1.5999999999999996,
+            "hz": 2.875
+          },
+          {
+            "name": "CafeInterior / west boundary after café",
+            "x": -10.2,
+            "z": 48.400000000000006,
+            "hx": 1.5999999999999996,
+            "hz": 7.949999999999999
+          },
+          {
+            "name": "CafeInterior / moving door",
+            "x": -8.452361678481102,
+            "z": 35.70301658867859,
+            "hx": 0.0872659683227539,
+            "hz": 0.5725663208868355
+          }
+        ],
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      }
+    },
+    {
+      "name": "returned-to-snow",
+      "state": {
+        "version": 3,
+        "heroLoaded": true,
+        "surfaceRendering": {
+          "converted": 169,
+          "retained": 99,
+          "textures": 56
+        },
+        "windowRendering": {
+          "replaced": 3,
+          "restored": 0,
+          "retained": 265,
+          "environment": true
+        },
+        "backdropRendering": {
+          "instancesBefore": 3321,
+          "instancesAfter": 932,
+          "trianglesBefore": 185229,
+          "trianglesAfter": 57765,
+          "meshesHidden": 42,
+          "groupsHidden": 4,
+          "spritesHidden": 14,
+          "segmentsRemoved": 90,
+          "lightsHidden": 2
+        },
+        "eyeY": 1.7643985364786579,
+        "surface": "packed",
+        "interior": {
+          "state": "open",
+          "doorAngle": 1.7453292519943295,
+          "doorAngleDegrees": 100,
+          "nearDoor": true,
+          "holdSeconds": 1,
+          "extracted": {
+            "doorTriangles": 1408,
+            "doorComponents": 11,
+            "counterTriangles": 11272,
+            "counterComponents": 251,
+            "counterMeshes": 7,
+            "counterParts": {
+              "CounterTop": 1,
+              "CounterFront": 1,
+              "BackBarShelf": 3,
+              "BackBarMenu": 1,
+              "MachineBody": 1,
+              "MachinePortafilter": 2,
+              "MachineFront": 1,
+              "BackBarContents": 236,
+              "StackedSaucers": 5
+            },
+            "materials": {
+              "Aged chestnut timber": 108,
+              "Smoked cedar joinery": 1018,
+              "Old clear glass": 74,
+              "Lettering aged brass": 196,
+              "Unbleached curtains": 12
+            }
+          },
+          "doorway": {
+            "localX": [
+              -1.28,
+              -0.11
+            ],
+            "localZ": 3.61,
+            "world": {
+              "x": -8.49,
+              "y": 0,
+              "z": 35.7
+            },
+            "width": 1.17
+          },
+          "waypoints": {
+            "outside": {
+              "x": -7.449999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "threshold": {
+              "x": -8.379999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "inside": {
+              "x": -9.149999999999999,
+              "y": 0,
+              "z": 35.7
+            },
+            "counter": {
+              "x": -10.28,
+              "y": 0,
+              "z": 35.7
+            },
+            "windowView": {
+              "x": -9,
+              "y": 0,
+              "z": 32.6
+            },
+            "windowSeat": {
+              "x": -9.899999999999999,
+              "y": 0.52,
+              "z": 33.52
+            },
+            "windowLookAt": {
+              "x": -7.699999999999998,
+              "y": 1.45,
+              "z": 32.3
+            }
+          },
+          "floorHeight": 0.23,
+          "stepHeight": 0.255,
+          "rearMassFrontLocalZ": 0.9,
+          "bounds": {
+            "minX": -11.299999999999999,
+            "maxX": 4,
+            "minZ": 24.3,
+            "maxZ": 55.85
+          }
+        },
+        "frameIntervals": [
+          0.9833999999999996,
+          0.8998999999999996,
+          1.2000000000000017,
+          0.01669999999999709,
+          0.8833000000000029,
+          0.46659999999999857,
+          0.3,
+          0.31659999999999855,
+          0.45,
+          0.41670000000000074,
+          0.31660000000000216,
+          1.2,
+          0.016599999999998546,
+          0.33329999999999926,
+          0.36670000000000075,
+          1.1,
+          0.016599999999998546,
+          0.5333000000000029,
+          0.4166999999999971,
+          1.533300000000003,
+          0.016599999999998546,
+          0.11670000000000073,
+          1.149899999999998,
+          0.05,
+          0.4667000000000007,
+          0.6166000000000021,
+          0.4832999999999993,
+          0.5833999999999978,
+          0.4166000000000022,
+          0.41670000000000074,
+          0.6665999999999985,
+          0.5,
+          0.7999000000000015,
+          0.10009999999999855,
+          0.24990000000000145,
+          0.43329999999999563,
+          0.35,
+          0.4,
+          0.36670000000000436,
+          0.35,
+          0.38329999999999564,
+          0.3833000000000029,
+          0.3666999999999971,
+          0.35,
+          0.4166000000000058,
+          0.38329999999999564,
+          0.36659999999999854,
+          0.7,
+          0.41670000000000434,
+          0.016599999999998546,
+          0.3666999999999971,
+          0.45,
+          0.36670000000000436,
+          0.38329999999999564,
+          0.3333000000000029,
+          0.3999000000000015,
+          0.45009999999999856,
+          0.4331999999999971,
+          0.41670000000000434,
+          0.6666999999999971,
+          0.7832000000000043,
+          0.1666999999999971,
+          0.6833000000000029,
+          0.55,
+          0.13329999999999564,
+          0.3334000000000015,
+          0.46659999999999857,
+          0.3999000000000015,
+          0.4833000000000029,
+          0.8,
+          0.1,
+          0.35,
+          0.516699999999997,
+          0.36659999999999854,
+          0.40009999999999857,
+          0.4166000000000058,
+          0.35,
+          0.3331999999999971,
+          0.3666999999999971,
+          0.3166000000000058,
+          0.3333999999999942,
+          0.4,
+          0.3666000000000058,
+          0.33329999999999566,
+          0.7,
+          0.08340000000000146,
+          0.3,
+          0.6833000000000029,
+          0.4832999999999956,
+          0.3333000000000029,
+          0.3999000000000015,
+          0.9166999999999971,
+          0.5333000000000029,
+          0.36659999999999854,
+          0.05009999999999854,
+          0.3831999999999971,
+          0.4,
+          0.45,
+          1.283300000000003,
+          0.01669999999999709,
+          0.14990000000000145,
+          0.45,
+          0.5,
+          0.4833000000000029,
+          0.65,
+          0.45,
+          0.7166999999999971,
+          0.46659999999999857,
+          0.4166000000000058,
+          0.5333999999999942,
+          0.46660000000000584,
+          0.983300000000003,
+          0.13329999999998837,
+          0.46670000000001166,
+          0.43329999999998836,
+          0.5833000000000029,
+          0.4833000000000029,
+          0.6166999999999971,
+          0.4166000000000058,
+          0.5998999999999942,
+          0.4666999999999971,
+          0.6,
+          0.4333000000000029,
+          0.46660000000000584,
+          0.4333999999999942,
+          0.5166000000000058,
+          0.4833000000000029,
+          0.48329999999998835,
+          0.4167000000000116,
+          0.4,
+          0.3,
+          0.4166999999999971,
+          0.3833000000000029,
+          0.38329999999998837,
+          0.4333000000000029,
+          0.35,
+          0.3333000000000029,
+          0.3666000000000058,
+          0.35,
+          0.3666999999999971,
+          0.3833000000000029,
+          0.6166999999999971,
+          0.3165,
+          0.05009999999999127,
+          0.35,
+          0.3166000000000058,
+          0.3833999999999942,
+          0.3666000000000058,
+          0.3333000000000029,
+          0.4,
+          0.3833000000000029,
+          0.38329999999998837,
+          0.5167000000000116,
+          0.41659999999999126,
+          0.5666999999999971,
+          0.7666000000000058,
+          0.03330000000000291,
+          0.01669999999999709,
+          3.433199999999997,
+          3.883199999999997,
+          1.1666000000000059,
+          1.3333000000000028,
+          1.8833000000000029,
+          0.29989999999999417,
+          0.4333999999999942,
+          4.499700000000011,
+          1.5833999999999941,
+          0.016600000000005822,
+          0.6165999999999913,
+          0.4334000000000087,
+          0.41659999999999126,
+          0.4,
+          0.4999000000000087,
+          0.5000999999999912,
+          0.6166000000000058,
+          0.4333000000000029,
+          0.5666999999999971,
+          0.8165999999999912,
+          0.05,
+          0.6,
+          0.5167000000000116,
+          0.3831999999999971,
+          0.5165999999999913,
+          0.4,
+          0.5333000000000029,
+          0.38340000000000873,
+          0.5165999999999913,
+          0.3666999999999971,
+          0.5166000000000058,
+          0.4166999999999971,
+          0.4,
+          0.44990000000000874,
+          0.6166999999999971,
+          0.4833000000000029,
+          0.6,
+          1.1332999999999884,
+          0.3833000000000029,
+          0.4333000000000029,
+          0.06660000000000582,
+          0.516699999999997,
+          0.4666999999999971,
+          0.6166999999999971,
+          0.4999000000000087,
+          0.5832999999999884,
+          1.05,
+          0.05,
+          0.5,
+          0.5999000000000088,
+          0.5,
+          0.4998999999999942,
+          0.5168000000000029,
+          0.5833000000000029,
+          0.5331999999999971,
+          0.4833000000000029,
+          0.5333999999999942,
+          0.5999000000000088,
+          0.5,
+          0.5832999999999884,
+          0.4833000000000029,
+          0.5001000000000059,
+          0.4498999999999942,
+          0.4333000000000029,
+          0.4,
+          0.4,
+          0.5166000000000058,
+          0.3333999999999942,
+          0.48329999999998835,
+          0.3499000000000233,
+          0.7165999999999767,
+          0.43340000000002327,
+          0.31659999999997673,
+          0.45,
+          0.016700000000011643,
+          0.3332999999999884,
+          0.4,
+          0.35,
+          0.31670000000001164
+        ],
+        "audio": {
+          "recordedReady": true,
+          "loadError": null,
+          "counts": {
+            "snow": 10,
+            "slush": 8
+          },
+          "activeSteps": 0,
+          "history": [
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 13.522721088435373,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 14.802721088435375,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 24.29097505668934,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 25.62031746031746,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 27.01061224489796,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 28.4821768707483,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 39.62195011337869,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 41.232834467120185,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 48.77061224489796,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 49.82131519274376,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 73.401179138322,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 80.82285714285715,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 83.32190476190476,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 90.71165532879819,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            },
+            {
+              "surface": "wood",
+              "group": "wood",
+              "sample": 0,
+              "recorded": false,
+              "contactTime": 92.24126984126984,
+              "pressurePeakDelay": 0.016,
+              "preview": false
+            }
+          ],
+          "contextState": "running"
+        },
+        "assetFailures": [],
+        "automaticLightweight": false,
+        "ready": true,
+        "started": true,
+        "paused": false,
+        "position": {
+          "x": -7.26660967493443,
+          "z": 35.698239998814785
+        },
+        "yaw": -14.112070193705481,
+        "pitch": -0.07000000000000002,
+        "found": [
+          "coffee"
+        ],
+        "distance": 12.45912672084052,
+        "pixelRatio": 0.8,
+        "drawCalls": 84,
+        "triangles": 216955,
+        "spots": [
+          {
+            "id": "coffee",
+            "title": "喫茶こはくの窓辺",
+            "label": "喫茶こはく",
+            "description": "曇った窓の向こうに、温かい灯り。ひと息ついて、雪の降る通りを眺めよう。",
+            "x": -6.7,
+            "z": 35,
+            "radius": 2.9
+          }
+        ],
+        "colliders": [
+          {
+            "x": -7.82,
+            "z": 31.15,
+            "hx": 0.16,
+            "hz": 0.31
+          },
+          {
+            "x": -8,
+            "z": 30.25,
+            "hx": 0.22,
+            "hz": 0.21
+          },
+          {
+            "x": 12.5,
+            "z": 35.7,
+            "hx": 4.05,
+            "hz": 5.75
+          },
+          {
+            "x": -12.4,
+            "z": 22,
+            "hx": 4.05,
+            "hz": 4.6
+          },
+          {
+            "x": 12,
+            "z": 22.7,
+            "hx": 4.05,
+            "hz": 4.8999999999999995
+          },
+          {
+            "x": -11.969999999999999,
+            "z": 9,
+            "hx": 4.05,
+            "hz": 5.699999999999999
+          },
+          {
+            "x": 12.33,
+            "z": 9.7,
+            "hx": 4.05,
+            "hz": 5.3
+          },
+          {
+            "x": -12.65,
+            "z": -4,
+            "hx": 4.05,
+            "hz": 4.8
+          },
+          {
+            "x": 12.6,
+            "z": -3.3,
+            "hx": 4.05,
+            "hz": 4.449999999999999
+          },
+          {
+            "x": -12.25,
+            "z": -17,
+            "hx": 4.05,
+            "hz": 5.1499999999999995
+          },
+          {
+            "x": 12.2,
+            "z": -16.3,
+            "hx": 4.05,
+            "hz": 5.6
+          },
+          {
+            "x": -12.549999999999999,
+            "z": 48,
+            "hx": 4.05,
+            "hz": 4.5
+          },
+          {
+            "x": 12.4,
+            "z": 48.7,
+            "hx": 4.05,
+            "hz": 4.75
+          },
+          {
+            "x": 23,
+            "z": -46,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -42,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -28,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -19,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": -10,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": -1,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 8,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 17,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 26,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 35,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": 23,
+            "z": 44,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -23,
+            "z": 53,
+            "hx": 3.55,
+            "hz": 4.05
+          },
+          {
+            "x": -4.95,
+            "z": -25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": -18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": -7,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 0,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 11,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 18,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 36,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -4.95,
+            "z": 47,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 4.95,
+            "z": 54,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -42,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -59,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -44.3,
+            "z": -76,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -29,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": -2,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 25,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": 7.25,
+            "z": 52,
+            "hx": 0.17,
+            "hz": 0.17
+          },
+          {
+            "x": -29,
+            "z": -46,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -63,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -29,
+            "z": -80,
+            "hx": 7.7,
+            "hz": 6.8500000000000005
+          },
+          {
+            "x": -61,
+            "z": -44,
+            "hx": 8,
+            "hz": 74
+          },
+          {
+            "x": -53.1,
+            "z": -56,
+            "hx": 0.4,
+            "hz": 47
+          },
+          {
+            "x": -48.5,
+            "z": -27,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -38,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -49,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -60,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -71,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -82,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -48.5,
+            "z": -93,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -31,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 13,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": 20,
+            "z": -46,
+            "hx": 0.3,
+            "hz": 0.3
+          },
+          {
+            "x": -50,
+            "z": -51,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": -50,
+            "z": -76,
+            "hx": 0.65,
+            "hz": 1.2
+          },
+          {
+            "x": 16,
+            "z": -47,
+            "hx": 2.6,
+            "hz": 2.1
+          },
+          {
+            "x": 13.8,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": 18.2,
+            "z": -39,
+            "hx": 0.2,
+            "hz": 0.2
+          },
+          {
+            "x": -6.6,
+            "z": -30,
+            "hx": 0.18,
+            "hz": 0.18
+          },
+          {
+            "x": 7,
+            "z": -29,
+            "hx": 0.57,
+            "hz": 0.5
+          },
+          {
+            "x": 1.6,
+            "z": -8.633381666666622,
+            "hx": 0.95,
+            "hz": 1.95
+          },
+          {
+            "x": -8.3,
+            "z": 38.365,
+            "hx": 0.25,
+            "hz": 2.085000000000001,
+            "name": "CafeInterior / left front glazing"
+          },
+          {
+            "x": -8.3,
+            "z": 32.33,
+            "hx": 0.2500000000000009,
+            "hz": 2.7799999999999994,
+            "name": "CafeInterior / right front glazing"
+          },
+          {
+            "x": -10.360000000000001,
+            "z": 40.18,
+            "hx": 2.1500000000000004,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / left side wall"
+          },
+          {
+            "x": -10.36,
+            "z": 29.82,
+            "hx": 2.1499999999999995,
+            "hz": 0.1700000000000017,
+            "name": "CafeInterior / right side wall"
+          },
+          {
+            "x": -13.6,
+            "z": 35,
+            "hx": 2.4000000000000004,
+            "hz": 5.450000000000003,
+            "name": "CafeInterior / rear shell"
+          },
+          {
+            "x": -11.01,
+            "z": 35,
+            "hx": 0.3200000000000003,
+            "hz": 2.299999999999997,
+            "name": "CafeInterior / existing counter"
+          },
+          {
+            "x": -11.05,
+            "z": 35,
+            "hx": 0.17000000000000082,
+            "hz": 3.759999999999998,
+            "name": "CafeInterior / existing back-bar shelves"
+          },
+          {
+            "x": -9.1025,
+            "z": 37.480000000000004,
+            "hx": 0.9174999999999995,
+            "hz": 0.7149999999999999,
+            "name": "CafeInterior / approved display niche"
+          },
+          {
+            "x": -9.95,
+            "z": 38.45,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.950000000000001,
+            "z": 39.17,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.95,
+            "z": 37.730000000000004,
+            "hx": 0.2500000000000009,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.8,
+            "hx": 0.5300000000000002,
+            "hz": 0.5299999999999976,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 33.52,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -9.899999999999999,
+            "z": 32.08,
+            "hx": 0.25,
+            "hz": 0.24999999999999822,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 31.05,
+            "hx": 0.5300000000000002,
+            "hz": 0.5300000000000011,
+            "name": "CafeInterior / existing round table"
+          },
+          {
+            "x": -10.85,
+            "z": 31.770000000000003,
+            "hx": 0.25,
+            "hz": 0.2500000000000018,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "x": -10.849999999999998,
+            "z": 30.33,
+            "hx": 0.25,
+            "hz": 0.25,
+            "name": "CafeInterior / existing chair"
+          },
+          {
+            "name": "CafeInterior / west boundary before café",
+            "x": -10.2,
+            "z": 26.675,
+            "hx": 1.5999999999999996,
+            "hz": 2.875
+          },
+          {
+            "name": "CafeInterior / west boundary after café",
+            "x": -10.2,
+            "z": 48.400000000000006,
+            "hx": 1.5999999999999996,
+            "hz": 7.949999999999999
+          },
+          {
+            "name": "CafeInterior / moving door",
+            "x": -9.049993485301911,
+            "z": 36.359192643415,
+            "hx": 0.5741093283556884,
+            "hz": 0.15734678185833673
+          }
+        ],
+        "bounds": {
+          "minX": -11.299999999999999,
+          "maxX": 4,
+          "minZ": 24.3,
+          "maxZ": 55.85
+        }
+      }
+    }
+  ],
+  "conditions": {
+    "exposure": 1.06,
+    "fov": 64,
+    "quality": "low",
+    "time": 27.573366666666715
+  },
+  "errors": []
+}

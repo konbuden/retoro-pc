@@ -1,0 +1,488 @@
+{
+  "name": "after",
+  "url": "http://127.0.0.1:3000/games/snowlight/",
+  "routeReplay": true,
+  "manualPerformanceEvidence": false,
+  "settings": {
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "canvasScale": 1,
+    "quality": "low",
+    "antialias": false,
+    "textureAnisotropy": 1,
+    "captureRequestFps": 0,
+    "captureMethod": "requestFrame after real GPU finish; no interpolated frames",
+    "matteLighting": "matched fast Phong",
+    "thinGlass": "matched Fresnel",
+    "backdropBounds": {
+      "minX": -23,
+      "maxX": 23,
+      "minZ": 18,
+      "maxZ": 56
+    },
+    "routeDurationSeconds": 20,
+    "finalHoldSeconds": 2,
+    "headHeightAboveGround": 1.67,
+    "footstepStride": 0.78,
+    "cameraSway": false
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "x": -5.95,
+      "z": 40.5,
+      "yaw": 0.08,
+      "pitch": -0.05
+    },
+    {
+      "t": 1,
+      "x": -5.95,
+      "z": 40.5,
+      "yaw": 0.08,
+      "pitch": -0.05
+    },
+    {
+      "t": 5,
+      "x": -6.35,
+      "z": 36,
+      "yaw": 0.15,
+      "pitch": -0.05
+    },
+    {
+      "t": 7,
+      "x": -7.35,
+      "z": 35.3,
+      "yaw": 1.5707963267948966,
+      "pitch": 0.04
+    },
+    {
+      "t": 10,
+      "x": -7.35,
+      "z": 35.3,
+      "yaw": 1.5707963267948966,
+      "pitch": 0.08
+    },
+    {
+      "t": 12,
+      "x": -6.6,
+      "z": 34.2,
+      "yaw": 0.6,
+      "pitch": -0.42
+    },
+    {
+      "t": 15,
+      "x": -4.85,
+      "z": 33.3,
+      "yaw": -0.35,
+      "pitch": -0.55
+    },
+    {
+      "t": 17,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": -1.2,
+      "pitch": -0.45
+    },
+    {
+      "t": 18,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": -1.2,
+      "pitch": -0.45
+    },
+    {
+      "t": 20,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 1.92,
+      "pitch": 0
+    }
+  ],
+  "warmupMs": 22236,
+  "warmFrameIntervals": {
+    "count": 11,
+    "medianMs": 1416.7,
+    "p95Ms": 1833.3,
+    "meanMs": 1489.34,
+    "fpsFromMedian": 0.71
+  },
+  "preflightFramesLastSecond": 0,
+  "recordedFrameIntervals": {
+    "count": 14,
+    "medianMs": 1644.1,
+    "p95Ms": 3040.4,
+    "meanMs": 1546.26,
+    "fpsFromMedian": 0.61
+  },
+  "recordedPoseCount": 15,
+  "actualWallSeconds": 25.225899999999907,
+  "media": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "opus",
+        "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+        "codec_type": "audio",
+        "codec_tag_string": "[0][0][0][0]",
+        "codec_tag": "0x0000",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/1000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "nb_read_frames": "286",
+        "extradata_size": 19,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "DURATION": "00:00:21.891000000"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "vp9",
+        "codec_long_name": "Google VP9",
+        "profile": "Profile 0",
+        "codec_type": "video",
+        "codec_tag_string": "[0][0][0][0]",
+        "codec_tag": "0x0000",
+        "width": 960,
+        "height": 540,
+        "coded_width": 960,
+        "coded_height": 540,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": -99,
+        "color_range": "pc",
+        "color_space": "bt709",
+        "color_transfer": "iec61966-2-1",
+        "color_primaries": "bt709",
+        "refs": 1,
+        "r_frame_rate": "25/4",
+        "avg_frame_rate": "25/4",
+        "time_base": "1/1000",
+        "start_pts": 322,
+        "start_time": "0.322000",
+        "nb_read_frames": "11",
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "ALPHA_MODE": "1",
+          "DURATION": "00:00:18.954000000"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/retoro-pc/review/after.webm",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "matroska,webm",
+      "format_long_name": "Matroska / WebM",
+      "start_time": "0.000000",
+      "duration": "21.891000",
+      "size": "386964",
+      "bit_rate": "141414",
+      "probe_score": 100,
+      "tags": {
+        "ENCODER": "Lavf61.7.103"
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "audioDiagnostics": {
+    "recordedReady": true,
+    "loadError": null,
+    "counts": {
+      "snow": 10,
+      "slush": 8
+    },
+    "activeSteps": 0,
+    "history": [
+      {
+        "surface": "packed",
+        "group": "snow",
+        "sample": 5,
+        "recorded": true,
+        "contactTime": 22.270839002267575,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "packed",
+        "group": "snow",
+        "sample": 3,
+        "recorded": true,
+        "contactTime": 23.38249433106576,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "packed",
+        "group": "snow",
+        "sample": 9,
+        "recorded": true,
+        "contactTime": 24.845351473922904,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "packed",
+        "group": "snow",
+        "sample": 4,
+        "recorded": true,
+        "contactTime": 29.010430839002268,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "packed",
+        "group": "snow",
+        "sample": 1,
+        "recorded": true,
+        "contactTime": 30.24108843537415,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "snow",
+        "group": "snow",
+        "sample": 6,
+        "recorded": true,
+        "contactTime": 31.761995464852607,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      },
+      {
+        "surface": "slush",
+        "group": "slush",
+        "sample": 7,
+        "recorded": true,
+        "contactTime": 34.30167800453515,
+        "pressurePeakDelay": 0.035,
+        "preview": false
+      }
+    ],
+    "contextState": "running"
+  },
+  "trace": [
+    {
+      "t": 0.3523000000000466,
+      "x": -5.95,
+      "z": 40.5,
+      "yaw": 0.08,
+      "pitch": -0.05,
+      "eyeY": 1.7681070130769936,
+      "surface": "packed",
+      "moving": false,
+      "travel": 0
+    },
+    {
+      "t": 3.4333000000000466,
+      "x": -6.213978105074544,
+      "z": 37.53024631791138,
+      "yaw": 0.12619616838804523,
+      "pitch": -0.05,
+      "eyeY": 1.7767084232516355,
+      "surface": "packed",
+      "moving": true,
+      "travel": 2.981462958387657
+    },
+    {
+      "t": 5.031,
+      "x": -6.35071330225,
+      "z": 35.999500688425,
+      "yaw": 0.1510134572166945,
+      "pitch": -0.049935802797500005,
+      "eyeY": 1.7734638909104845,
+      "surface": "packed",
+      "moving": true,
+      "travel": 1.5368404915079021
+    },
+    {
+      "t": 5.145199999999954,
+      "x": -6.36504696564799,
+      "z": 35.989467124046406,
+      "yaw": 0.17137867352207414,
+      "pitch": -0.04864577309168084,
+      "eyeY": 1.7734809054822758,
+      "surface": "packed",
+      "moving": true,
+      "travel": 0.017496465944478894
+    },
+    {
+      "t": 6.959600000000093,
+      "x": -7.348792364816005,
+      "z": 35.30084534462879,
+      "yaw": 1.5690805231613691,
+      "pitch": 0.039891312833440495,
+      "eyeY": 1.7603090075916001,
+      "surface": "packed",
+      "moving": true,
+      "travel": 1.2008142926666558
+    },
+    {
+      "t": 8.4375,
+      "x": -7.35,
+      "z": 35.3,
+      "yaw": 1.5707963267948966,
+      "pitch": 0.05875072337962963,
+      "eyeY": 1.760242894413966,
+      "surface": "packed",
+      "moving": false,
+      "travel": 0.0014741066036925796
+    },
+    {
+      "t": 10.168899999999907,
+      "x": -7.334856865456703,
+      "z": 35.2777900693365,
+      "yaw": 1.5511951276071727,
+      "pitch": 0.06990457697113583,
+      "eyeY": 1.7610812277459837,
+      "surface": "packed",
+      "moving": false,
+      "travel": 0.02688113732478352
+    },
+    {
+      "t": 12.189300000000047,
+      "x": -6.57997588606849,
+      "z": 34.1897018842638,
+      "yaw": 0.5891297667228946,
+      "pitch": -0.42148750560634074,
+      "eyeY": 1.7759008706173651,
+      "surface": "packed",
+      "moving": true,
+      "travel": 1.3243040404442286
+    },
+    {
+      "t": 13.817600000000093,
+      "x": -5.451252845378292,
+      "z": 33.60921574905169,
+      "yaw": -0.02360559822321251,
+      "pitch": -0.5053355029147554,
+      "eyeY": 1.778385519699709,
+      "surface": "packed",
+      "moving": true,
+      "travel": 1.2692438125744054
+    },
+    {
+      "t": 15.805899999999907,
+      "x": -4.262182269243948,
+      "z": 33.371250634031036,
+      "yaw": -0.6528151946319054,
+      "pitch": -0.5143746829844817,
+      "eyeY": 1.8402575562016934,
+      "surface": "snow",
+      "moving": true,
+      "travel": 1.2126484366852806
+    },
+    {
+      "t": 18.846300000000046,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 0.0031741496994441842,
+      "pitch": -0.2764652668702725,
+      "eyeY": 1.7361284279688864,
+      "surface": "slush",
+      "moving": true,
+      "travel": 1.0699568086299713
+    },
+    {
+      "t": 18.865899999999908,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 0.04808696596016748,
+      "pitch": -0.2699874568326681,
+      "eyeY": 1.7361284279688864,
+      "surface": "slush",
+      "moving": false,
+      "travel": 0
+    },
+    {
+      "t": 20.51,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 1.92,
+      "pitch": 0,
+      "eyeY": 1.7361284279688864,
+      "surface": "slush",
+      "moving": false,
+      "travel": 0
+    },
+    {
+      "t": 21.809199999999954,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 1.92,
+      "pitch": 0,
+      "eyeY": 1.7361284279688864,
+      "surface": "slush",
+      "moving": false,
+      "travel": 0
+    },
+    {
+      "t": 22,
+      "x": -3.2,
+      "z": 33.5,
+      "yaw": 1.92,
+      "pitch": 0,
+      "eyeY": 1.7361284279688864,
+      "surface": "slush",
+      "moving": false,
+      "travel": 0
+    }
+  ]
+}

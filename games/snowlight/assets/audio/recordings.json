@@ -1,0 +1,80 @@
+{
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "xkeril",
+  "format": "24000 Hz mono 16-bit PCM WAV",
+  "stride": 0.64,
+  "stepDuration": 0.52,
+  "derivation": "Public HQ MP3 previews decoded to PCM; high-pass65Hz, low-pass8.5kHz; selected isolated steps with120ms lead-in; individual peak normalization to0.76;8ms attack fade and45ms release fade;120ms silent separation. No synthetic impact tones added.",
+  "recordings": {
+    "snow": {
+      "title": "Footsteps on snow (clean)",
+      "sourcePage": "https://freesound.org/people/xkeril/sounds/611277/",
+      "download": "https://cdn.freesound.org/previews/611/611277_13504080-hq.mp3",
+      "sourceFile": "source-snow.mp3",
+      "sourceSha256": "9b36865a7e69f5d2cab94102a36ac2f66a6b16dee8727dfe58c75f9d49154dd5",
+      "atlas": "snow-steps.wav",
+      "atlasSha256": "523cef0c7398204f8163899372132c978fad6b80fc31d6ae2537f98c5ca72035",
+      "bytes": 307244,
+      "count": 10,
+      "sourcePeakTimes": [
+        3.91,
+        15.24,
+        16.0,
+        22.94,
+        23.88,
+        24.52,
+        27.2,
+        27.88,
+        28.52,
+        33.83
+      ],
+      "sourceClipStarts": [
+        3.79,
+        15.12,
+        15.88,
+        22.82,
+        23.76,
+        24.4,
+        27.08,
+        27.76,
+        28.4,
+        33.71
+      ]
+    },
+    "slush": {
+      "title": "Footsteps on slush",
+      "sourcePage": "https://freesound.org/people/xkeril/sounds/611278/",
+      "download": "https://cdn.freesound.org/previews/611/611278_13504080-hq.mp3",
+      "sourceFile": "source-slush.mp3",
+      "sourceSha256": "1438a4998937e579f8f7750b868d132f133927fd1f822e64e70ad19c6cd3bda4",
+      "atlas": "slush-steps.wav",
+      "atlasSha256": "25cd114be42342886a3a16ea159df26178e14c8cbcf488fcab93a9bc6fc8cc1f",
+      "bytes": 245804,
+      "count": 8,
+      "sourcePeakTimes": [
+        1.61,
+        2.75,
+        4.93,
+        6.04,
+        7.18,
+        8.3,
+        11.69,
+        13.65
+      ],
+      "sourceClipStarts": [
+        1.49,
+        2.63,
+        4.81,
+        5.92,
+        7.06,
+        8.18,
+        11.57,
+        13.53
+      ]
+    }
+  },
+  "runtimeContactCropSeconds": 0.085,
+  "runtimePressurePeakAfterContactSeconds": 0.035,
+  "strideMeaning": "Atlas slot length; independent of the walking step distance or cadence."
+}

@@ -1,0 +1,23 @@
+{
+  "page": "games/snowlight/review/",
+  "mp4Playback": true,
+  "synchronizedPlay": true,
+  "synchronizedSeek": true,
+  "singleAudioSelection": true,
+  "hidePicture": true,
+  "blindAudioMetadata": [
+    {
+      "duration": 3,
+      "ready": 4,
+      "error": null
+    },
+    {
+      "duration": 3,
+      "ready": 4,
+      "error": null
+    }
+  ],
+  "lowFrameRateWarning": true,
+  "gameLink": true,
+  "errors": []
+}

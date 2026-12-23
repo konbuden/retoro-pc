@@ -1,0 +1,20 @@
+/** Geometry helpers; coordinates are metres and textures use world-sized UVs. */
+export function createDetailGeometry(THREE) {
+  const noise=(x,z,seed=0)=>Math.sin(x*1.79+seed)*Math.cos(z*1.17-seed)*.52+Math.sin(x*4.53-z*2.31+seed)*.2+Math.cos(z*.83+x*.31+seed)*.28;
+  function grid(nx,nz,point,uvScale=.7){
+    const p=[],uv=[],index=[];
+    for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const a=point(i/nx,j/nz);p.push(...a);uv.push(a[0]*uvScale,a[2]*uvScale);}
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=a+nx+1,d=c+1;index.push(a,c,b,b,c,d);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(index);g.computeVertexNormals();return g;
+  }
+  function drift(width,length,height,seed=1){return grid(10,Math.max(8,Math.ceil(length*2)),(u,v)=>{const z=(v-.5)*length,meander=noise(z*.19,seed)*width*.12,ww=width*(1+noise(z*.27,seed)*.2);const x=(u-.5)*ww+meander;const envelope=Math.pow(Math.max(0,Math.sin(u*Math.PI)),1.4);const ends=Math.min(1,v*8,(1-v)*8);const h=height*(.86+noise(z*.15,seed)*.25)*envelope*ends;return[x,.025+h+noise(x*2,z*2,seed)*.016*envelope,z];});}
+  function snowCap(width,depth,pitch=0,seed=1){
+    // Broad drifts roll over the ridge and overhang the eaves instead of separate white lumps.
+    return grid(28,Math.max(12,Math.ceil(depth*2)),(u,v)=>{let x=(u-.5)*width,z=(v-.5)*depth;const edge=Math.pow(Math.abs(u-.5)*2,8);x+=noise(z*.7,seed)*.055*edge;z+=noise(x*.7,seed)*.065*Math.pow(Math.abs(v-.5)*2,8);const roof=pitch*(1-Math.abs(u-.5)*2);const undulation=.045*noise(x*.8,z*.8,seed)+.035*Math.sin(z*.45+seed);const cornice=.06*Math.pow(Math.abs(u-.5)*2,12);return[x,.16+roof+undulation-cornice,z];});
+  }
+  function beveledBox(w,h,d,r=.06){const shape=new THREE.Shape(),x=-w/2,y=-h/2;shape.moveTo(x+r,y);shape.lineTo(x+w-r,y);shape.quadraticCurveTo(x+w,y,x+w,y+r);shape.lineTo(x+w,y+h-r);shape.quadraticCurveTo(x+w,y+h,x+w-r,y+h);shape.lineTo(x+r,y+h);shape.quadraticCurveTo(x,y+h,x,y+h-r);shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);const g=new THREE.ExtrudeGeometry(shape,{depth:Math.max(.001,d-2*r),bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:r,bevelThickness:r,curveSegments:4});g.translate(0,0,-d/2+r);g.computeVertexNormals();return g;}
+  function rings(levels,segments=18){const p=[],uv=[],idx=[];for(let j=0;j<levels.length;j++){const [y,rx,rz,offset=0]=levels[j];for(let i=0;i<=segments;i++){const a=i/segments*Math.PI*2;p.push(Math.sin(a)*rx,y,Math.cos(a)*rz+offset);uv.push(i/segments,y);}}for(let j=0;j<levels.length-1;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+1,c=a+segments+1,d=c+1;idx.push(a,b,c,b,d,c);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
+  function carBody(){const shape=new THREE.Shape();const points=[[-1.84,.43],[1.79,.43],[1.86,.66],[1.72,.87],[.86,.93],[.48,1.38],[-.77,1.4],[-1.22,1.03],[-1.75,.94]];shape.moveTo(...points[0]);for(const p of points.slice(1))shape.lineTo(...p);shape.closePath();const g=new THREE.ExtrudeGeometry(shape,{depth:1.45,bevelEnabled:true,bevelThickness:.09,bevelSize:.055,bevelSegments:3,curveSegments:3,steps:1});g.translate(0,0,-.725);g.rotateY(-Math.PI/2);g.computeVertexNormals();return g;}
+  function merge(geometries){const arrays={position:[],normal:[],uv:[]};let count=0;for(let g of geometries){if(g.index)g=g.toNonIndexed();const n=g.attributes.position.count;count+=n;for(const k of Object.keys(arrays)){const a=g.attributes[k];if(a)arrays[k].push(a.array);else arrays[k].push(new Float32Array(n*(k==='uv'?2:3)));}}const merged=new THREE.BufferGeometry();for(const [k,parts]of Object.entries(arrays)){const arr=new Float32Array(count*(k==='uv'?2:3));let o=0;for(const p of parts){arr.set(p,o);o+=p.length;}merged.setAttribute(k,new THREE.BufferAttribute(arr,k==='uv'?2:3));}merged.computeBoundingSphere();return merged;}
+  return {noise,grid,drift,snowCap,beveledBox,rings,carBody,merge};
+}

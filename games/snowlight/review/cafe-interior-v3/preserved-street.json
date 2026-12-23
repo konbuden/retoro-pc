@@ -1,0 +1,49 @@
+{
+  "baseline": "63d5a61a015e5871468a97539bb5d363f4393cb4",
+  "unchanged": [
+    {
+      "file": "games/snowlight/cafe-ground.js",
+      "sha256": "36d1600d7e06894340ee6185906d9a82a757e7b09a6f6b238ce282538b1c9cfe"
+    },
+    {
+      "file": "games/snowlight/entry-snow.js",
+      "sha256": "5cb3c882b1088a886e5a01486ee3a98c72235829e8838654502d365dd19de046"
+    },
+    {
+      "file": "games/snowlight/cafe-window-bay.js",
+      "sha256": "799ad2d6b212f8ec9a4477bfbdc0316ed547f89d5e619dac875491671f244ecc"
+    },
+    {
+      "file": "games/snowlight/cafe-street-section.js",
+      "sha256": "fe2bc808ce8b98fca63372c71f4365213f1009154a5ccb62fd9dd615b7b98673"
+    },
+    {
+      "file": "games/snowlight/core.js",
+      "sha256": "f47a52d6d88adcaf18e19db488ddadd6d713accfcbe5c5307de168512be61ad5"
+    },
+    {
+      "file": "games/snowlight/world.js",
+      "sha256": "1b14bdb4300a18e1dffe09fbde59aa791c65957fb810b27e9b7b42d154b78cf8"
+    },
+    {
+      "file": "games/snowlight/materials.js",
+      "sha256": "96b68bd6cd7af7aa5748a0462e8fe1d9745cfd72858c6f0bb35397282d54d72c"
+    },
+    {
+      "file": "games/snowlight/window-quality.js",
+      "sha256": "b9bc20cce092338c33565627ff7062a635465cbcc8ef6b0262615be37ffabf94"
+    },
+    {
+      "file": "games/snowlight/surface-quality.js",
+      "sha256": "0576bd275b6fe48959b93836bb8a9ef3075d57dbd0b098154272bbd3cad3ef9e"
+    },
+    {
+      "file": "games/snowlight/cinema.js",
+      "sha256": "6246200c498ecd6d492d5982898a3219559380fbeafd15b244b760ffbf7588a6"
+    },
+    {
+      "file": "games/snowlight/assets/models/hero-cafe.glb",
+      "sha256": "e2a7cbb205d8e55f4dfd73b05cdcb52a1b655124bdc9acdf7053d729621b9b58"
+    }
+  ]
+}

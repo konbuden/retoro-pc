@@ -1,0 +1,41 @@
+{
+  "baseline": "63d5a61a015e5871468a97539bb5d363f4393cb4",
+  "pcSequence": "snow path → same door entry → window view → same door exit",
+  "touch": "entry and exit via actual CDP joystick/look events; emulation only",
+  "physicalIPhoneVerified": false,
+  "samePhysicalScene": true,
+  "teleport": false,
+  "newExternalAssets": false,
+  "pcErrors": [],
+  "touchErrors": [],
+  "door": {
+    "doorTriangles": 1408,
+    "doorComponents": 11,
+    "counterTriangles": 11272,
+    "counterComponents": 251,
+    "counterMeshes": 7,
+    "counterParts": {
+      "CounterTop": 1,
+      "CounterFront": 1,
+      "BackBarShelf": 3,
+      "BackBarMenu": 1,
+      "MachineBody": 1,
+      "MachinePortafilter": 2,
+      "MachineFront": 1,
+      "BackBarContents": 236,
+      "StackedSaucers": 5
+    },
+    "materials": {
+      "Aged chestnut timber": 108,
+      "Smoked cedar joinery": 1018,
+      "Old clear glass": 74,
+      "Lettering aged brass": 196,
+      "Unbleached curtains": 12
+    }
+  },
+  "image": {
+    "x": -10.30513140345581,
+    "z": 34.188408351340826
+  },
+  "outsideStreetSourcesPreserved": true
+}
