@@ -186,7 +186,7 @@ function loop(now) {
 
 $('startButton').addEventListener('click',async()=>{
   if(!ready||started)return;
-  started=true;$('opening').hidden=true;$('hud').hidden=false;$('touchControls').hidden=!mobile;
+  started=true;window.x1GameStarted?.();$('opening').hidden=true;$('hud').hidden=false;$('touchControls').hidden=!mobile;
   syncPause();
   if(audioWanted) {const enabled=await audio.unlock();if(!enabled){toast('音を再生するには「設定」から街の音を入れてください。');audioWanted=false;$('soundSetting').checked=false;}}
   toast('雪の街へようこそ。商店街の先には、倉庫沿いの道があります。');

@@ -79,9 +79,9 @@ function resume(){audio();$('home').hidden=true;$('shade').hidden=true;$('pause'
 function begin(stage=0){
  contact=gait=landing=0;hoops=[];gateTime=4;noticeTime=0;trail=[];lv=stage;score=stage?checkpoint:0;p={x:0,y:.52,dx:0,dy:.52};health=6;charge=1;inv=2;boss=null;foes=[];fire=[];fx=[];lasers=[];clear=wave=combo=chain=beat=t=burst=shot=shake=flash=roll=0;resume();stageCall(lv)
 }
-$('start').onclick=()=>{practice=false;begin()}
-$('future').onclick=()=>{practice=true;checkpoint=0;begin(2)}
-$('tokyo').onclick=()=>{practice=true;checkpoint=0;begin(1)}
+$('start').onclick=()=>{window.x1GameStarted?.();practice=false;begin()}
+$('future').onclick=()=>{window.x1GameStarted?.();practice=true;checkpoint=0;begin(2)}
+$('tokyo').onclick=()=>{window.x1GameStarted?.();practice=true;checkpoint=0;begin(1)}
 $('back').onclick=()=>{$('home').hidden=false;$('shade').hidden=true;mode='title'}
 $('how').onclick=()=>panel('help','操作方法','ドラッグで上下左右に移動。照準内の敵を自動射撃。\n赤い弾を回避。緑のリングで回復。\n画面下まで降りると疾走。上に移動して再離陸。\nBURST で敵弾を消去し、短時間ショットを強化。\n\nPC　矢印 / WASD で移動　　Space で BURST\nP で一時停止　　横画面推奨','出撃',$('start').onclick)
 function pause(){if(mode=='play')panel('pause','PAUSE','飛行を一時停止しています','再開',resume);else if(mode=='pause')resume()}

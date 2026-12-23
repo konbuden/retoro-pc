@@ -55,7 +55,7 @@
     for (const [name, ids] of Object.entries(touches)) { ids.clear(); document.getElementById(name).classList.remove('active'); }
   }
   function start() {
-    clearInput(); stopSound(); paused=false; previous=0; model.reset();
+    clearInput(); stopSound(); paused=false; previous=0; model.reset(); window.x1GameStarted?.();
     unlockSound(); startButton.textContent='RESTART ↻'; announce();
   }
   startButton.addEventListener('click',start);

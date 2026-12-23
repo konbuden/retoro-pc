@@ -57,7 +57,7 @@
   function free(x,y,r=R){return x>=r&&x<=W-r&&y>=22+r&&y<=H-r&&!buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h);}
   function reset(){player={x:25,y:185};oni={x:295,y:25};items=[{x:25,y:105,type:'B'},{x:185,y:185,type:'S'},{x:145,y:35,type:'S'},{x:305,y:135,type:'B'}];elapsed=blind=boost=respawn=0;route=[];target=lastSeen=null;repath=0;}
   function clear(){keys.clear();for(const [name,set] of Object.entries(touch)){set.clear();document.getElementById(name).classList.remove('active');}}
-  function start(){clear();reset();mode='playing';status.textContent='PLAYING — 建物を使って逃げよう';startButton.textContent='RESTART ↻';previous=0;music.unlock();}
+  function start(){clear();reset();mode='playing';window.x1GameStarted?.();status.textContent='PLAYING — 建物を使って逃げよう';startButton.textContent='RESTART ↻';previous=0;music.unlock();}
   function finish(win){mode=win?'win':'over';clear();status.textContent=win?'YOU WIN — 60秒逃げ切った！':'GAME OVER — 鬼につかまった！';startButton.textContent='RETRY ▶';music.stop();}
   function cell(p){return {x:Math.floor(p.x/T),y:Math.floor(p.y/T)};}
   function path(from,to){
