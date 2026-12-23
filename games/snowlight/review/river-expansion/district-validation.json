@@ -1,0 +1,229 @@
+{
+  "reachedRiver": true,
+  "warehouseDiscovered": true,
+  "riverDiscovered": true,
+  "position": {
+    "x": -51.250595946429854,
+    "z": -70.90688609651284
+  },
+  "legs": [
+    {
+      "from": {
+        "x": -43,
+        "z": -46
+      },
+      "target": {
+        "x": -51.25,
+        "z": -46
+      },
+      "to": {
+        "x": -51.31960285394628,
+        "z": -46
+      },
+      "metres": 8.319602853946279,
+      "interior": {
+        "state": "closed",
+        "doorAngle": 0,
+        "doorAngleDegrees": 0,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -52.5,
+          "maxX": 4,
+          "minZ": -85,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "snow",
+      "eyeY": 2.0029784942393842
+    },
+    {
+      "from": {
+        "x": -51.31960285394628,
+        "z": -46
+      },
+      "target": {
+        "x": -51.25,
+        "z": -71
+      },
+      "to": {
+        "x": -51.250596876707334,
+        "z": -70.90655195715473
+      },
+      "metres": 24.906984846901572,
+      "interior": {
+        "state": "closed",
+        "doorAngle": 0,
+        "doorAngleDegrees": 0,
+        "nearDoor": false,
+        "holdSeconds": 0,
+        "extracted": {
+          "doorTriangles": 1408,
+          "doorComponents": 11,
+          "counterTriangles": 11272,
+          "counterComponents": 251,
+          "counterMeshes": 7,
+          "counterParts": {
+            "CounterTop": 1,
+            "CounterFront": 1,
+            "BackBarShelf": 3,
+            "BackBarMenu": 1,
+            "MachineBody": 1,
+            "MachinePortafilter": 2,
+            "MachineFront": 1,
+            "BackBarContents": 236,
+            "StackedSaucers": 5
+          },
+          "materials": {
+            "Aged chestnut timber": 108,
+            "Smoked cedar joinery": 1018,
+            "Old clear glass": 74,
+            "Lettering aged brass": 196,
+            "Unbleached curtains": 12
+          }
+        },
+        "doorway": {
+          "localX": [
+            -1.28,
+            -0.11
+          ],
+          "localZ": 3.61,
+          "world": {
+            "x": -8.49,
+            "y": 0,
+            "z": 35.7
+          },
+          "width": 1.17
+        },
+        "waypoints": {
+          "outside": {
+            "x": -7.449999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "threshold": {
+            "x": -8.379999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "inside": {
+            "x": -9.149999999999999,
+            "y": 0,
+            "z": 35.7
+          },
+          "counter": {
+            "x": -10.28,
+            "y": 0,
+            "z": 35.7
+          },
+          "windowView": {
+            "x": -9,
+            "y": 0,
+            "z": 32.6
+          },
+          "windowSeat": {
+            "x": -9.899999999999999,
+            "y": 0.52,
+            "z": 33.52
+          },
+          "windowLookAt": {
+            "x": -7.699999999999998,
+            "y": 1.45,
+            "z": 32.3
+          }
+        },
+        "floorHeight": 0.23,
+        "stepHeight": 0.255,
+        "rearMassFrontLocalZ": 0.9,
+        "bounds": {
+          "minX": -52.5,
+          "maxX": 4,
+          "minZ": -85,
+          "maxZ": 55.85
+        }
+      },
+      "surface": "snow",
+      "eyeY": 1.994622012258083
+    }
+  ],
+  "errors": [],
+  "harnessNote": "Traversal and capture succeeded. A stale cafe-only wood-footstep assertion fired after completion; river contact is correctly snow. Captured endpoint and discovery results independently verified."
+}
