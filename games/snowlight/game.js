@@ -8,6 +8,7 @@ import {createCafeGround} from './cafe-ground.js';
 import {createCafeWindowBay} from './cafe-window-bay.js';
 import {createCafeStreetSection} from './cafe-street-section.js';
 import {createCafeInterior} from './cafe-interior.js';
+import {openRiverWalk} from './river-walk.js';
 import {configureSurfaceQuality} from './surface-quality.js';
 import {configureWindowQuality} from './window-quality.js';
 import {trimCafeBackdrop} from './cafe-visibility.js';
@@ -89,14 +90,13 @@ async function init() {
   world=createWorld(THREE,scene,{mobile,heroCafe:heroLoaded});
   // Keep the finished walk at its existing extent; only the café is enterable.
   world.bounds={minX:-8.6,maxX:4,minZ:24.3,maxZ:55.85};
-  world.spots=world.spots.filter(spot=>spot.id==='coffee');
-  backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'));
+  world.spots=world.spots.filter(spot=>['coffee','warehouse','river'].includes(spot.id));
+  backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'),{minX:-74,maxX:23,minZ:-94,maxZ:56});
   if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);createCafeWindowBay(THREE,hero.scene);}
   world.spawn={x:-7.4,z:35.7,yaw:Math.PI/2};
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
   for(const z of [33.2,37.8]){const light=new THREE.PointLight(0xffbb78,6,6,2);light.position.set(-7.9,1.85,z);scene.add(light);}
   const interior=new THREE.PointLight(0xffca91,8,7,2);interior.position.set(-10.1,2.3,35.25);interior.name='Café centre pendant fill';scene.add(interior);
-  scene.traverse(o=>{if(o.isPointLight&&Math.hypot(o.position.x+6,o.position.z-35)>18)o.visible=false;});
   snow=makeSnow();footprints=makeFootprints();breath=makeBreath();
   cinema=createCinema(THREE,renderer,camera,{mobile});
   resize();camera.position.set(position.x,1.69,position.z);camera.rotation.set(pitch,yaw,0);
@@ -107,6 +107,7 @@ async function init() {
   cafeGround.setQuality(quality);
   createCafeStreetSection(THREE,scene,world,cafeGround);
   if(hero)cafeInterior=createCafeInterior(THREE,hero.scene,world);
+  openRiverWalk(THREE,scene,world,cafeGround);
   materialsReady=true;applyTextureQuality();
   eyeY=(cafeGround.heightAt(position.x,position.z)??.073)+1.67;
   camera.position.y=eyeY;
@@ -164,12 +165,17 @@ function setViewOnly(value) {
 function updateDistrict() {
   const inside=cafeInterior?.contains(position.x,position.z);
   const atDoor=Math.hypot(position.x+8.5,position.z-35.7)<2.1;
-  const place=inside?'inside':atDoor?'door':'street';
+  const area=position.x<-47?'river':position.x<-35?'warehouse':position.z<-27?'junction':'street';
+  const place=inside?'inside':atDoor?'door':area;
   if(previousDistrict!==place){
     previousDistrict=place;
     $('district').textContent=inside?'KOHAKU / 喫茶こはくの店内':'NAKAMACHI / 喫茶こはく前';
     $('placeTitle').textContent=inside?'窓辺から、雪の通りへ':'喫茶店前の雪道';
     $('placeNote').textContent=inside?'同じドアから、雪道へ戻れます。':atDoor?'入口へ歩くと、ドアが開きます。':'雪道を歩き、喫茶店でひと休み。';
+    if(!inside&&!atDoor){
+      const copy={river:['RIVERSIDE / 川辺','川辺の雪道','柵の向こうに冬の水面。来た道を戻ると喫茶こはくへ。'],warehouse:['STOREHOUSES / 倉庫沿い','雪をかぶった倉庫','西へ進むと川辺。帰りは北側の横道から中町へ。'],junction:['JUNCTION / 倉庫への曲がり角','倉庫と川辺へ','西へ曲がり、倉庫沿いの道へ。'],street:['NAKAMACHI / 中町通り','倉庫と川辺へ','北へ進み、「倉庫と川辺」の案内板で左折。']}[area];
+      $('district').textContent=copy[0];$('placeTitle').textContent=copy[1];$('placeNote').textContent=copy[2];
+    }
   }
 }
 
@@ -183,33 +189,23 @@ function discover() {
 }
 
 function drawMap() {
-  const mx=x=>18+(x+12)*15,mz=z=>12+(z-24.3)*6.9;
-  const rectangle=(x,z,w,d)=>`x="${mx(x)}" y="${mz(z)}" width="${w*15}" height="${d*6.9}"`;
-  const spot=world.spots[0];
-  const edge=[[-8.6,24.3],[4,24.3],[4,55.85],[-8.6,55.85],[-8.6,40.15],[-11.2,40.15],[-11.2,29.85],[-8.6,29.85]];
-  $('mapCanvas').innerHTML=`<svg viewBox="0 0 290 250" role="img" aria-label="雪道と喫茶こはく。入口は建物中央の切れ目、金色の矢印が現在地です。">
+  const mx=x=>20+(x+54)*4,mz=z=>15+(z+86)*1.55;
+  const line=points=>points.map(([x,z],i)=>`${i?'L':'M'}${mx(x)} ${mz(z)}`).join('');
+  const path=[[-5.75,54.2],[-5.75,-32],[-43,-32],[-43,-46],[-51.25,-46],[-51.25,-71]];
+  $('mapCanvas').innerHTML=`<svg viewBox="0 0 290 250" role="img" aria-label="喫茶こはくから北へ進み、左折して倉庫と川辺へ。">
     <rect width="290" height="250" fill="#203740"/>
-    <rect ${rectangle(-4,24.3,8,31.55)} fill="#30454c"/>
-    <rect ${rectangle(-8.6,24.3,4.6,31.55)} fill="#aebfb73c"/>
-    <path d="M${mx(-5.75)} ${mz(35.7)}V${mz(54.2)}H${mx(-8.2)}" fill="none" stroke="#c5d1cb88" stroke-width="4"/>
-    <rect ${rectangle(-11.2,29.85,2.9,10.3)} fill="#8a84704d"/>
-    <path d="M${mx(-8.3)} ${mz(29.85)}V${mz(35.1)}M${mx(-8.3)} ${mz(36.28)}V${mz(40.15)}" stroke="#e0c28b" stroke-width="2"/>
-    <path d="M${mx(-8.7)} ${mz(35.7)}h14" stroke="#e0c28b" stroke-width="1.5"/>
-    <text x="${mx(-9.85)}" y="${mz(31.3)}" text-anchor="middle" fill="#d7d5b9" font-size="7">喫茶こはく</text>
-    <text x="${mx(-6.7)}" y="${mz(34.6)}" fill="#e0c28b" font-size="7">入口</text>
-    <text x="${mx(-9.6)}" y="${mz(33)}" text-anchor="middle" fill="#d7d5b9" font-size="7">窓席</text>
-    <text x="${mx(.1)}" y="${mz(40)}" text-anchor="middle" fill="#adc2ba" font-size="8">濡れた轍</text>
-    <path d="${edge.map(([x,z],i)=>`${i?'L':'M'}${mx(x)} ${mz(z)}`).join('')}Z" fill="none" stroke="#c3d3be77" stroke-dasharray="3 3"/>
-    ${spot?`<circle cx="${mx(spot.x)}" cy="${mz(spot.z)}" r="4" fill="${found.has(spot.id)?'#ddc691':'#8da99b'}"/>`:''}
-    <g transform="translate(${mx(position.x)} ${mz(position.z)}) rotate(${-yaw*180/Math.PI})"><circle r="9" fill="#efcf8915"/><path d="M0 -6L4 5L0 3L-4 5Z" fill="#ffe0a0" stroke="#223b42" stroke-width="1"/></g>
+    <rect x="0" y="0" width="19" height="250" fill="#304f60"/>
+    <path d="${line(path)}" fill="none" stroke="#bdc9c377" stroke-width="9" stroke-linejoin="round"/>
+    ${[-46,-63,-80].map(z=>`<rect x="${mx(-36.5)}" y="${mz(z-6.5)}" width="58" height="20" fill="#766956"/>`).join('')}
+    ${world.spots.map(s=>`<circle cx="${mx(s.x)}" cy="${mz(s.z)}" r="3" fill="#e7cb93"/><text x="${mx(s.x)+6}" y="${mz(s.z)-5}" fill="#eee2c7" font-size="8">${s.label}</text>`).join('')}
+    <text x="${mx(-27)}" y="${mz(-32)-9}" fill="#d4dace" font-size="8">← 倉庫・川辺</text>
+    <g transform="translate(${mx(position.x)} ${mz(position.z)}) rotate(${-yaw*180/Math.PI})"><circle r="8" fill="#ffe3a033"/><path d="M0 -6L4 5L0 3L-4 5Z" fill="#ffe0a0"/></g>
   </svg>`;
-  const entries=spot?[spot]:[];
-  $('spotList').replaceChildren(...entries.map(s=>{
-    const el=document.createElement('article');el.className=`spot-card ${found.has(s.id)?'found':''}`;el.style.gridColumn='1 / -1';
-    const label=document.createElement('span');label.className='number';label.textContent=`01 / ${found.has(s.id)?'VISITED':'窓の前へ'}`;
-    const heading=document.createElement('h3');heading.textContent=s.title;
-    const text=document.createElement('p');text.textContent='中央のドアは近づくと開きます。店内の窓辺から、さっき歩いた雪道を眺められます。';
-    el.append(label,heading,text);return el;
+  $('spotList').replaceChildren(...world.spots.map((s,i)=>{
+    const el=document.createElement('article');el.className=`spot-card ${found.has(s.id)?'found':''}`;
+    const label=document.createElement('span');label.className='number';label.textContent=`0${i+1} / ${found.has(s.id)?'VISITED':'散策地点'}`;
+    const h=document.createElement('h3');h.textContent=s.title;
+    const p=document.createElement('p');p.textContent=s.description;el.append(label,h,p);return el;
   }));
 }
 

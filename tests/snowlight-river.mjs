@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import * as THREE from '../games/snowlight/vendor/three.module.js';
+import {createWorld} from '../games/snowlight/world.js';
+import {createCafeGround} from '../games/snowlight/cafe-ground.js';
+import {openRiverWalk} from '../games/snowlight/river-walk.js';
+import {resolveMovement} from '../games/snowlight/core.js';
+const noop=()=>{},gradient=()=>({addColorStop:noop});
+const ctx=new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:gradient,createRadialGradient:gradient},{get:(a,k)=>k in a?a[k]:noop});
+globalThis.document={createElement:()=>({getContext:()=>ctx})};
+const scene=new THREE.Scene(),world=createWorld(THREE,scene,{heroCafe:true});
+const ground=createCafeGround(THREE,scene,world.surfaces);
+const old=ground.heightAt(-5.75,35.7);
+const extension=openRiverWalk(THREE,scene,world,ground);
+assert.equal(ground.heightAt(-5.75,35.7),old,'finished cafe ground preserved');
+assert.equal(ground.heightAt(-54,-71),null,'town snow base must not cover the river');
+let position={x:-5.75,z:35.7},length=0;
+for(const [x,z] of extension.route.slice(1)){
+  const start={...position},distance=Math.hypot(x-start.x,z-start.z),steps=Math.ceil(distance/.1);
+  for(let i=1;i<=steps;i++){
+    const target={x:start.x+(x-start.x)*i/steps,z:start.z+(z-start.z)*i/steps};
+    const next=resolveMovement(position,target.x-position.x,target.z-position.z,world.colliders,world.bounds);
+    assert.ok(Math.hypot(next.x-target.x,next.z-target.z)<1e-6,`blocked at ${JSON.stringify(target)}`);
+    const h=ground.heightAt(next.x,next.z);assert.ok(Number.isFinite(h)&&h>-.02&&h<.8,`contact missing at ${JSON.stringify(next)}: ${h}`);
+    length+=Math.hypot(next.x-position.x,next.z-position.z);position=next;
+  }
+}
+assert.ok(resolveMovement(position,-10,0,world.colliders,world.bounds).x>-52.5,'river inaccessible');
+console.log(JSON.stringify({routeMetres:length,secondsAtNormalSpeed:length/1.5,river:position,height:ground.heightAt(position.x,position.z),contactBins:extension.contactBins}));

@@ -26,7 +26,7 @@
         <button id="settingsButton" aria-label="設定と操作説明"><span aria-hidden="true">☷</span><small>設定</small></button>
       </nav>
       <div class="location"><span class="overline" id="district">NAKAMACHI / 喫茶こはく前</span><h1 id="placeTitle">喫茶店前の雪道</h1><p id="placeNote">窓に寄り、足元の音を確かめて。</p></div>
-      <button id="journalButton" class="journal"><span id="discoveryCount">00 / 01</span><span>窓辺の記録 <b>↗</b></span></button>
+      <button id="journalButton" class="journal"><span id="discoveryCount">00 / 03</span><span>散策の記録 <b>↗</b></span></button>
       <div id="desktopHint" class="desktop-hint"><kbd>W A S D</kbd> 歩く <span>·</span> ドラッグで見回す <span>·</span> <kbd>M</kbd> 地図</div>
       <div class="touch-hint" id="touchHint">左で歩く · 右をなぞって見回す</div>
     </div>
@@ -44,7 +44,7 @@
         <h1>雪灯りの街</h1>
         <div class="title-rule"><span>SNOWLIGHT</span><i></i><span>SAKATA</span></div>
         <p class="opening-poem">雪の向こうに、暮らしの灯り。<br>今日は、少し遠回りして帰ろう。</p>
-        <p class="opening-description">酒田を思わせる、雪の日の小さな通り。<br>喫茶店に入り、窓辺からさっきの雪道を眺める散策。</p>
+        <p class="opening-description">酒田を思わせる、雪の日の商店街と倉庫の小道。<br>川辺まで歩き、帰りは喫茶こはくでひと休み。</p>
         <div class="start-row"><button id="startButton" disabled>街を歩く <span>→</span></button><button id="openingAudio" aria-pressed="true">音あり <span>♪</span></button></div>
         <p class="start-help" id="loadingStatus" role="status">雪の街を支度しています…</p>
       </section>
@@ -52,9 +52,9 @@
     </div>
     <dialog id="mapDialog" aria-labelledby="mapTitle">
       <div class="dialog-top"><span class="overline">WALKING MAP</span><button class="close" data-close aria-label="地図を閉じる">×</button></div>
-      <h2 id="mapTitle">雪道と、喫茶こはく。</h2><p class="dialog-sub">中央の入口から店内へ。窓辺でひと休み。</p>
+      <h2 id="mapTitle">喫茶店から、倉庫と川辺へ。</h2><p class="dialog-sub">北へ歩き、案内板で左折。倉庫沿いから川辺の道へ。</p>
       <div id="mapCanvas" class="map-canvas"></div>
-      <div class="map-legend"><span><i class="you-dot"></i>現在地</span><span><i class="place-dot"></i>窓辺</span><span>点線が歩ける範囲</span></div>
+      <div class="map-legend"><span><i class="you-dot"></i>現在地</span><span><i class="place-dot"></i>散策地点</span><span>線は主な散策ルート</span></div>
       <div id="spotList" class="spot-list"></div>
       <p class="map-footnote">比較用区間の案内です。実際の酒田の地図ではありません。</p>
     </dialog>
