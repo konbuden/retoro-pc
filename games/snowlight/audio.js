@@ -273,23 +273,47 @@ export class SnowAudio {
     return buffer;
   }
 
+  _woodFootfall() {
+    // A shoe settling onto a dry floor: short, softly damped pressure and a
+    // little sole friction. Reuse the ambient noise, with no snowy grain layer.
+    const ctx = this.context, duration = .23;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+    const data = buffer.getChannelData(0), noise = this.noise.getChannelData(0);
+    const offset = Math.floor(Math.random() * (noise.length - data.length));
+    let pressureNoise = 0, frictionNoise = 0, peak = 0;
+    for (let i = 0; i < data.length; i++) {
+      const t = i / ctx.sampleRate, sample = noise[offset + i];
+      pressureNoise += (sample - pressureNoise) * .045;
+      frictionNoise += (sample - frictionNoise) * .14;
+      const pressure = Math.min(1, t / .016) * Math.exp(-Math.max(0, t - .016) / .043);
+      const friction = Math.min(1, t / .04) * Math.exp(-Math.max(0, t - .04) / .046);
+      const tail = Math.min(1, (duration - t) / .02);
+      data[i] = (pressureNoise * pressure + frictionNoise * friction * .12) * tail;
+      peak = Math.max(peak, Math.abs(data[i]));
+    }
+    const level = peak > 0 ? .42 / peak : 0;
+    for (let i = 0; i < data.length; i++) data[i] *= level;
+    return buffer;
+  }
+
   _playFootfall(surface, speed, when = this.context.currentTime, preview = false) {
-    const ctx = this.context, group = surface === 'slush' ? 'slush' : 'snow';
-    const recorded = Boolean(this.stepBuffers[group]);
+    const wood = surface === 'wood';
+    const ctx = this.context, group = wood ? 'wood' : surface === 'slush' ? 'slush' : 'snow';
+    const recorded = !wood && Boolean(this.stepBuffers[group]);
     const count = this.stepLayout[group];
     const previous = this.lastSample[group];
     // Pick uniformly from every sample except the immediately preceding one.
-    const index = previous < 0 ? Math.floor(Math.random() * count) : (previous + 1 + Math.floor(Math.random() * (count - 1))) % count;
-    this.lastSample[group] = index;
+    const index = wood ? 0 : previous < 0 ? Math.floor(Math.random() * count) : (previous + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    if (!wood) this.lastSample[group] = index;
     const source = ctx.createBufferSource();
-    source.buffer = recorded ? this.stepBuffers[group] : this._fallbackFootfall(surface);
+    source.buffer = wood ? this._woodFootfall() : recorded ? this.stepBuffers[group] : this._fallbackFootfall(surface);
     source.playbackRate.value = .985 + Math.random() * .03;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = surface === 'packed' ? 5900 : surface === 'slush' ? 7000 : 8600;
+    filter.frequency.value = wood ? 1750 : surface === 'packed' ? 5900 : surface === 'slush' ? 7000 : 8600;
     filter.Q.value = .38;
     const gain = ctx.createGain();
-    const level = (surface === 'packed' ? .43 : surface === 'slush' ? .59 : .55) * clamp(speed, .7, 1.2);
+    const level = (wood ? .29 : surface === 'packed' ? .43 : surface === 'slush' ? .59 : .55) * clamp(speed, .7, 1.2);
     gain.gain.setValueAtTime(0, when);
     gain.gain.linearRampToValueAtTime(level, when + .006);
     const pan = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : ctx.createGain();
@@ -299,7 +323,7 @@ export class SnowAudio {
     this.voices.add(source);
     const duration = recorded ? this.stepLayout.duration - this.stepLayout.lead : source.buffer.duration;
     const offset = recorded ? index * this.stepLayout.stride + this.stepLayout.lead : 0;
-    this.stepHistory.push({surface, group, sample: index, recorded, contactTime: when, pressurePeakDelay: recorded ? .035 : .1, preview});
+    this.stepHistory.push({surface, group, sample: index, recorded, contactTime: when, pressurePeakDelay: wood ? .016 : recorded ? .035 : .1, preview});
     if (this.stepHistory.length > 120) this.stepHistory.shift();
     let complete;
     const ended = new Promise(resolve => { complete = resolve; });

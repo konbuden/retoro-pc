@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#192a35">
-  <meta name="description" content="大雪の日、酒田を思わせる喫茶店前へ。窓の奥行きと足元の雪、風と足音を確かめながら歩く短い3D散策。">
+  <meta name="description" content="大雪の日、酒田を思わせる短い雪道を歩いて喫茶こはくへ。店内の窓辺から、さっき歩いた通りを眺める3D散策。">
   <title>雪灯りの街 — SNOWLIGHT / No.06</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3441'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='45' fill='%23eee7cf'%3E❄%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -44,7 +44,7 @@
         <h1>雪灯りの街</h1>
         <div class="title-rule"><span>SNOWLIGHT</span><i></i><span>SAKATA</span></div>
         <p class="opening-poem">雪の向こうに、暮らしの灯り。<br>今日は、少し遠回りして帰ろう。</p>
-        <p class="opening-description">酒田を思わせる、雪の日の喫茶店前。<br>窓に寄り、足元を見て、立ち止まる短い散策。</p>
+        <p class="opening-description">酒田を思わせる、雪の日の小さな通り。<br>喫茶店に入り、窓辺からさっきの雪道を眺める散策。</p>
         <div class="start-row"><button id="startButton" disabled>街を歩く <span>→</span></button><button id="openingAudio" aria-pressed="true">音あり <span>♪</span></button></div>
         <p class="start-help" id="loadingStatus" role="status">雪の街を支度しています…</p>
       </section>
@@ -52,7 +52,7 @@
     </div>
     <dialog id="mapDialog" aria-labelledby="mapTitle">
       <div class="dialog-top"><span class="overline">WALKING MAP</span><button class="close" data-close aria-label="地図を閉じる">×</button></div>
-      <h2 id="mapTitle">喫茶店前の、小さな地図。</h2><p class="dialog-sub">点線の範囲で、窓と足元を確かめられます。</p>
+      <h2 id="mapTitle">雪道と、喫茶こはく。</h2><p class="dialog-sub">中央の入口から店内へ。窓辺でひと休み。</p>
       <div id="mapCanvas" class="map-canvas"></div>
       <div class="map-legend"><span><i class="you-dot"></i>現在地</span><span><i class="place-dot"></i>窓辺</span><span>点線が歩ける範囲</span></div>
       <div id="spotList" class="spot-list"></div>
@@ -65,7 +65,7 @@
       <div class="sound-audition"><span>足音を聴く</span><button id="audition-snow" type="button">新雪</button><button id="audition-slush" type="button">濡れた雪</button></div>
       <label class="setting"><span>歩行時の視点の揺れ<small>小さな上下動。酔いやすい方はオフに。</small></span><input id="swaySetting" type="checkbox"></label>
       <label class="setting"><span>描画品質<small>重いときは「軽量」を選んでください。</small></span><select id="qualitySetting"><option value="auto">自動</option><option value="high">高品質</option><option value="low">軽量</option></select></label>
-      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>今回は喫茶店前の短い区間です。<br>窓に寄る・足元を見る・振り返る動きを試せます。</p></div>
+      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>喫茶店のドアは、近づくと開きます。<br>そのまま歩いて入り、同じドアから外へ戻れます。<br>窓辺から雪道を眺めて、ひと休み。</p></div>
       <button class="primary resume" data-close>散策に戻る →</button><button id="resetPosition" class="text-button">喫茶店前の開始位置に戻る</button>
     </dialog>
     <div id="fatal" hidden role="alert"><h1>街を表示できませんでした</h1><p id="fatalMessage"></p><a href="../">ゲーム一覧へ戻る</a></div>
