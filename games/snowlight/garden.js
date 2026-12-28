@@ -1,3 +1,5 @@
+import {winterFoliage} from './winter-foliage.js';
+import {sample} from './thaw.js';
 // A standalone winter courtyard. All positions are in fictional local metres.
 import {noise} from './thaw.js';
 import {patch,snowMaterial} from './snow-route.js';
@@ -16,6 +18,12 @@ function ground(x,z){
   for(const [a,b,r] of shrubs){
     const d=hypot(x-a,z-b)/r;
     h+=.14*bell(d,.98);shade-=.45*bell(d,1.12);
+  }
+  if(z>11){
+    const road=sample(-4-x,56);
+    const t=min(1,(z-11)/4),fade=t*t*(3-2*t);
+    h+=(road.h-h)*fade;
+    return {h,packed:packed+(road.packed-packed)*fade,shade:1};
   }
   return {h,packed,shade:max(.38,shade)};
 }
@@ -37,7 +45,7 @@ export function gardenScene(T,scene,world){
   }
   const block=(...a)=>put(box,...a),blob=(...a)=>put(ball,...a);
   const mat=color=>new T.MeshStandardMaterial({color,roughness:.91});
-  const dark=mat(0x302322),bark=mat(0x483632),pine=mat(0x344638),leaf=mat(0x556151),trim=mat(0xc4bdb0);
+  const dark=mat(0x302322),bark=mat(0x483632),trim=mat(0xc4bdb0);
   const pane=new T.MeshStandardMaterial({color:0x34404a,roughness:.29,envMapIntensity:.34});
   const tile=mat(0x202730),brick=mat(0x643f32);
   // Plinth, overlapping siding and recessed screens.
@@ -94,31 +102,24 @@ export function gardenScene(T,scene,world){
     for(let k=0;k<5;k++)block(s.metal,-6.93+1.91*cos(a),.2+2.57*sin(a),4.49-k*1.43,.49,.049,.047,0,0,a+PI/2);
   }
   block(dark,-6.88,1.18,-.97,3.55,2.37,.13);
-  function tuft(x,y,z,r){
-    blob(rand()<.58?pine:leaf,x,y,z,r,r*.92,r,0,rand()*PI);
-    blob(s.snow,x,y+r*.49,z,r*1.09,r*(.49+rand()*.46),r*1.06,.21*rand(),rand()*PI);
-  }
+  const crown=winterFoliage(T,scene);
   for(const [x,z,r,h] of shrubs){
     stop(x,z,r*.77,r*.77);
     put(twig,bark,x,h*.4,z,.125,h*.8,.128);
-    blob(pine,x,h*.55,z,r,h*.51,r);
-    for(let i=0;i<520;i++){
-      const a=rand()*PI*2,t=rand()*1.75-.76,d=r*Math.sqrt(1-t*t)*(.83+rand()*.16);
-      tuft(x+cos(a)*d,h*(.55+.48*t),z+sin(a)*d,.085+rand()*.146);
-    }
+    if(x<0){
+      for(let i=0;i<3;i++)crown(x+.12*sin(i*4),.74+i*.72,z,r-i*.18,.54,r-i*.19);
+    }else crown(x,h*.55,z,r,h*.49,r*.93);
   }
   function fir(x,z,h){
     put(twig,bark,x,h*.46,z,.21,h*.92,.21);
-    for(let i=0;i<63;i++){
-      const a=i*2.4,t=i/63,r=(1-t)*h*(.14+rand()*.15);
-      const y=h*(.14+.82*t);
-      tuft(x+r*cos(a),y,z+r*sin(a),.16+r*.39);
-      if(i%2===0)tuft(x+r*.48*cos(a),y+.18,z+r*.48*sin(a),.19+r*.4);
+    for(let i=0;i<7;i++){
+      const t=i/7,r=h*(.22-.19*t)*(.83+rand()*.31);
+      crown(x+.22*rand(),h*(.28+.75*t),z,r,h*.108,r*(.75+.4*rand()),true);
     }
   }
-  for(let i=0;i<27;i++){
-    const a=i*2.4,r=14+rand()*3;
-    fir(r*cos(a),6+r*sin(a),5+rand()*7);
+  for(let i=0;i<24;i++){
+    const a=i*2.4,r=14+rand()*3,x=r*cos(a),z=6+r*sin(a);
+    if(z<11||abs(x)>11)fir(x,z,5+rand()*7);
   }
   fir(7.6,2,8.4);fir(-9,6,7);
   // A deciduous crown above the hedge.
@@ -135,8 +136,28 @@ export function gardenScene(T,scene,world){
   }
   const snow=snowMaterial(s);
   patch(T,scene,snow,-8,9,0,15,.072,ground);
-  const apron=new T.Mesh(new T.PlaneGeometry(100,100),s.snow);
-  apron.rotation.x=-PI/2;apron.position.y=.09;scene.add(apron);
   return {heightAt:(x,z)=>z<1.06&&abs(x-.37)<1.18?.32:ground(x,z).h,
     surfaceAt:(x,z)=>ground(x,z).packed>.39?'packed':'snow',update(){},setQuality(){}};
+}
+
+// Local +Z points back toward the shopping street. The yard is a single
+// rotated group, with identical transforms for contact, map and collision.
+export function connectGarden(T,scene,world,surface){
+  const yard=new T.Group(),local={surfaces:world.surfaces,colliders:[]};
+  yard.position.set(-4,0,71);yard.rotation.y=Math.PI;scene.add(yard);
+  const garden=gardenScene(T,yard,local);
+  const transform=o=>({...o,x:-4-o.x,z:71-o.z});
+  world.spots.push(...local.spots.map(transform));
+  world.colliders.push(...local.colliders.map(transform),
+    {x:-32,z:63.5,hx:20.6,hz:7.5},{x:3.2,z:63.5,hx:.8,hz:7.5});
+  world.bounds.maxZ=70.54;
+  for(const key of ['heightAt','surfaceAt']){
+    const previous=surface[key];
+    surface[key]=(x,z)=>z>56?garden[key](-4-x,71-z):previous(x,z);
+  }
+  const previous=surface.update;
+  surface.update=(dt,time,camera)=>{
+    previous(dt,time,camera);
+    yard.visible=camera.position.z>12;
+  };
 }
