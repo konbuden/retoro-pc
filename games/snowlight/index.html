@@ -38,13 +38,13 @@
     <div id="crosshair" hidden aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"><span class="toast-line"></span><span id="toastText"></span></div>
     <div id="opening" class="opening">
-      <div class="opening-top"><a href="../">← GAME LIBRARY</a><span>06 / A WINTER WALK</span></div>
+      <div class="opening-top"><a href="../">← GAME LIBRARY</a><span>06 / SNOW STUDY 01</span></div>
       <section class="opening-copy">
         <p class="overline">YAMAGATA, SHONAI · AN IMAGINED TOWN</p>
         <h1>雪灯りの街</h1>
         <div class="title-rule"><span>SNOWLIGHT</span><i></i><span>SAKATA</span></div>
         <p class="opening-poem">雪の向こうに、暮らしの灯り。<br>今日は、少し遠回りして帰ろう。</p>
-        <p class="opening-description">酒田を思わせる、雪の日の商店街と倉庫の小道。<br>川辺まで歩き、帰りは喫茶こはくでひと休み。</p>
+        <p class="opening-description">喫茶こはく前、夕暮れの雪道を約20m。<br>左下で歩き、右側をなぞって足元へ。</p>
         <div class="start-row"><button id="startButton" disabled>街を歩く <span>→</span></button><button id="openingAudio" aria-pressed="true">音あり <span>♪</span></button></div>
         <p class="start-help" id="loadingStatus" role="status">雪の街を支度しています…</p>
       </section>
@@ -52,7 +52,7 @@
     </div>
     <dialog id="mapDialog" aria-labelledby="mapTitle">
       <div class="dialog-top"><span class="overline">WALKING MAP</span><button class="close" data-close aria-label="地図を閉じる">×</button></div>
-      <h2 id="mapTitle">喫茶店から、倉庫と川辺へ。</h2><p class="dialog-sub">北へ歩き、案内板で左折。倉庫沿いから川辺の道へ。</p>
+      <h2 id="mapTitle">喫茶こはく前</h2><p class="dialog-sub">車道の轍から、店先の雪道へ。</p>
       <div id="mapCanvas" class="map-canvas"></div>
       <div class="map-legend"><span><i class="you-dot"></i>現在地</span><span><i class="place-dot"></i>散策地点</span><span>線は主な散策ルート</span></div>
       <div id="spotList" class="spot-list"></div>
@@ -65,7 +65,7 @@
       <div class="sound-audition"><span>足音を聴く</span><button id="audition-snow" type="button">新雪</button><button id="audition-slush" type="button">濡れた雪</button></div>
       <label class="setting"><span>歩行時の視点の揺れ<small>小さな上下動。酔いやすい方はオフに。</small></span><input id="swaySetting" type="checkbox"></label>
       <label class="setting"><span>描画品質<small>重いときは「軽量」を選んでください。</small></span><select id="qualitySetting"><option value="auto">自動</option><option value="high">高品質</option><option value="low">軽量</option></select></label>
-      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>喫茶店のドアは、近づくと開きます。<br>そのまま歩いて入り、同じドアから外へ戻れます。<br>窓辺から雪道を眺めて、ひと休み。</p></div>
+      <div class="instructions"><h3>歩きかた</h3><p>PC：WASDで移動、画面をドラッグして見回す。<br>矢印キー：前進・後退と左右の見回し。<br>Shift：少し早歩き ／ M：地図 ／ Esc：ひと休み</p><p>スマホ・タブレット：左下のスティックで歩き、<br>画面の右側をなぞって見回します。</p><p>今回は店先の雪道だけを歩けます。</p></div>
       <button class="primary resume" data-close>散策に戻る →</button><button id="resetPosition" class="text-button">喫茶店前の開始位置に戻る</button>
     </dialog>
     <div id="fatal" hidden role="alert"><h1>街を表示できませんでした</h1><p id="fatalMessage"></p><a href="../">ゲーム一覧へ戻る</a></div>
