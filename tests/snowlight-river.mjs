@@ -64,3 +64,20 @@ for(const [x,z] of [...trip.slice(1),...trip.slice(0,-1).reverse()]){
   }
 }
 console.log('Connected café to courtyard round trip passed');
+
+const cat=scene.getObjectByName('Courtyard tabby');
+const camera=new THREE.PerspectiveCamera();
+camera.position.set(-4,1.9,61);
+let last=cat.position.clone(),travel=0,rests=0;
+for(let tick=1;tick<=1200;tick++){
+  ground.update(1/30,tick/30,camera);
+  const step=cat.position.distanceTo(last);
+  assert.ok(step<.09,'tabby stays on a continuous path');
+  if(step<.0001)rests++;
+  travel+=step;last.copy(cat.position);
+  const {x,y,z}=cat.position;
+  assert.ok(Math.abs(y-ground.heightAt(-4-x,71-z))<.001);
+  assert.ok(!yard.colliders.some(c=>Math.abs(x-c.x)<c.hx+.1&&Math.abs(z-c.z)<c.hz+.1));
+}
+assert.ok(travel>15&&rests>30);
+console.log('Garden cat walk, snow contact and pauses passed');

@@ -1,3 +1,4 @@
+import {gardenCat} from './garden-cat.js';
 import {winterFoliage} from './winter-foliage.js';
 import {sample} from './thaw.js';
 // A standalone winter courtyard. All positions are in fictional local metres.
@@ -47,7 +48,8 @@ export function gardenScene(T,scene,world){
   const mat=color=>new T.MeshStandardMaterial({color,roughness:.91});
   const dark=mat(0x302322),bark=mat(0x483632),trim=mat(0xc4bdb0);
   const pane=new T.MeshStandardMaterial({color:0x34404a,roughness:.29,envMapIntensity:.34});
-  const tile=mat(0x202730),brick=mat(0x643f32);
+  const tile=new T.MeshStandardMaterial({color:0x1758ae,roughness:.46,emissive:0x092955,emissiveIntensity:.42});
+  const brick=mat(0x643f32);
   // Plinth, overlapping siding and recessed screens.
   block(s.plaster,0,1.68,-3.12,10.6,3.36,6);
   block(s.plaster,0,4.26,-3.8,9.7,2.1,4.1);
@@ -70,7 +72,7 @@ export function gardenScene(T,scene,world){
   for(const y of [.47,1.06,2.47,2.74])block(bark,.37,y,.19,2.1,.081,.084);
   block(s.metal,.52,1.31,.228,.048,.4,.06);
   block(s.wall,.37,.16,.51,2.36,.32,1.11);
-  block(dark,.37,2.86,.48,2.84,.13,1.28);
+  block(tile,.37,2.86,.48,2.84,.13,1.28);
   block(s.snow,.37,2.95,.49,2.88,.082,1.31);
   for(const y of [3,3.19,3.35])block(dark,0,y,.18,10.96,.117,.48);
   for(let i=-22;i<=22;i++)block(bark,.24*i,3.29,.57,.1,.115,1.42,.23);
@@ -146,6 +148,7 @@ export function connectGarden(T,scene,world,surface){
   const yard=new T.Group(),local={surfaces:world.surfaces,colliders:[]};
   yard.position.set(-4,0,71);yard.rotation.y=Math.PI;scene.add(yard);
   const garden=gardenScene(T,yard,local);
+  const walkCat=gardenCat(T,yard,garden.heightAt);
   const transform=o=>({...o,x:-4-o.x,z:71-o.z});
   world.spots.push(...local.spots.map(transform));
   world.colliders.push(...local.colliders.map(transform),
@@ -159,5 +162,6 @@ export function connectGarden(T,scene,world,surface){
   surface.update=(dt,time,camera)=>{
     previous(dt,time,camera);
     yard.visible=camera.position.z>12;
+    if(yard.visible)walkCat(dt,time);
   };
 }
