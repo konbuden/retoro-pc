@@ -1,6 +1,6 @@
 import { createDetailGeometry } from './detail-geometry.js';
 /** A fictional snowbound port town, inspired by Sakata's Nakamachi and storehouses. */
-export function createWorld(THREE, scene, { mobile = false, heroCafe = false } = {}) {
+export function createWorld(THREE, scene, { mobile = false, heroCafe = false, garden = false } = {}) {
   const colliders = [], batches = new Map(), signs = [], people = [], wires = [];
   const root = new THREE.Group(); root.name = 'Snowlight town'; scene.add(root);
   let seed = 61934;
@@ -52,6 +52,7 @@ export function createWorld(THREE, scene, { mobile = false, heroCafe = false } =
   const wood=mat(0xaaa49c,1,{map:texture('wood',2)}), woodLight=mat(0x82766a), plaster=mat(0xc8c6b6,1,{map:texture('plaster',2)}), wall=mat(0xa2a6a3,1,{map:texture('wall',2)});
   const roof=mat(0x333f49), metal=mat(0x343e45,.72), rust=mat(0x5b4842), black=mat(0x18242c), red=mat(0x8d3931);
   const road=mat(0x8495a0,.72,{map:texture('road',8)}), wet=mat(0x7d8d98,.68,{metalness:.01}), glass=mat(0x31434c,.24,{metalness:.3});
+  if(garden)return {surfaces:{snow,snowDark,packed,wood,woodLight,plaster,wall,roof,metal,rust,black,red,road,wet,glass},colliders,spots:[]};
   const warm=new THREE.MeshStandardMaterial({color:0xeac98b,emissive:0xffba60,emissiveIntensity:.58,roughness:.5});
   const dimWarm=new THREE.MeshStandardMaterial({color:0x987f55,emissive:0xe9aa52,emissiveIntensity:.23,roughness:.7});
   // A window is a little room: soft curtains, dark depth, and uneven pools of lamplight.
