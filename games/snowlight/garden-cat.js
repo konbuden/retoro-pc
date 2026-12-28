@@ -6,7 +6,7 @@ export function gardenCat(T,yard,height){
     [-3.31,6.45],[-1.4,7.15],[.78,6.56]
   ].map(([x,z])=>new T.Vector3(x,0,z)),true);
   const length=curve.getLength(),{sin,cos,PI}=Math;
-  const fur=0xcb702d,cream=0xffeed4,stripe=0x63341e,ink=0x201a15;
+  const fur=0xb9c3cc,cream=0xffffff,stripe=0x525a64,ink=0x201a15;
   const sphere=new T.SphereGeometry(1,12,9),ear=new T.ConeGeometry(1,1,5);
   const material=new T.MeshPhongMaterial({specular:0x080808});
   const parts=new T.InstancedMesh(sphere,material,50);
@@ -50,6 +50,7 @@ export function gardenCat(T,yard,height){
     head.rotation.set(.08+sin(time*2)*.055,(1-motion)*sin(time*2.2)*.84,0);
     n=0;
     oval(fur,0,back,0,.106,.112,.251);
+    oval(cream,0,back-.052,-.008,.103,.079,.203);
     oval(cream,0,back-.018,.166,.088,.108,.084);
     oval(fur,0,back+.047,.181,.087,.096,.093);
     for(let j=-2;j<=2;j++)oval(stripe,0,back+.04,j*.059,.099-.006*j*j,.078-.005*j*j,.013);

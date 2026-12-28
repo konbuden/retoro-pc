@@ -1,3 +1,5 @@
+import {walkResident} from './pedestrians.js';
+import {modelY} from './model-y.js';
 import { createDetailGeometry } from './detail-geometry.js';
 /** A fictional snowbound port town, inspired by Sakata's Nakamachi and storehouses. */
 export function createWorld(THREE, scene, { mobile = false, heroCafe = false, garden = false } = {}) {
@@ -312,41 +314,89 @@ export function createWorld(THREE, scene, { mobile = false, heroCafe = false, ga
     for(let k=0;k<3;k++)dynamicMesh(sphereGeo,metal,g,.043,.8+k*.18,.172,.012,.012,.009);
     // Only small shadowed eyes show between hat and scarf; no exaggerated face features.
     for(const side of [-1,1]){dynamicMesh(sphereGeo,black,g,side*.04,1.661,.084,.012,.005,.005);dynamicMesh(sphereGeo,skin,g,side*.102,1.63,-.003,.019,.035,.018);}
-    const legs=[],arms=[],knees=[];
+    const legs=[],arms=[],knees=[],ankles=[];
     for(const side of [-1,1]){
-      const l=new THREE.Group();l.position.set(side*.105,.69,0);g.add(l);dynamicMesh(trouserGeometry,pants,l,0,0,0);const knee=new THREE.Group();knee.position.set(0,-.31,0);l.add(knee);dynamicMesh(trouserGeometry,pants,knee,0,0,.004,.85,.92,.9);const shoe=dynamicMesh(detail.beveledBox(.145,.12,.29,.04),black,knee,0,-.31,.057);legs.push(l);knees.push(knee);
+      const l=new THREE.Group();l.position.set(side*.105,.69,0);g.add(l);dynamicMesh(trouserGeometry,pants,l,0,0,0);const knee=new THREE.Group();knee.position.set(0,-.31,0);l.add(knee);dynamicMesh(trouserGeometry,pants,knee,0,0,.004,.85,.92,.9);const ankle=new THREE.Group();ankle.position.y=-.31;knee.add(ankle);dynamicMesh(detail.beveledBox(.145,.12,.29,.04),black,ankle,0,0,.057);ankles.push(ankle);legs.push(l);knees.push(knee);
       const a=new THREE.Group();a.position.set(side*.238,1.31,0);a.rotation.z=side*.06;g.add(a);dynamicMesh(sleeveGeometry,coat,a,0,0,0);const elbow=new THREE.Group();elbow.position.set(0,-.27,0);elbow.rotation.x=-.22;a.add(elbow);dynamicMesh(sleeveGeometry,coat,elbow,0,0,0,.84,.92,.84);dynamicMesh(sphereGeo,hat,elbow,0,-.32,.015,.055,.085,.049);arms.push(a);
     }
-    if(index===0){dynamicMesh(detail.beveledBox(.28,.30,.11,.025),woodLight,g,.31,.51,.09);}
+    if(index===0){dynamicMesh(detail.beveledBox(.28,.30,.11,.025),woodLight,arms[1],.073,-.8,.09);}
     if(shovel){const sg=new THREE.Group();sg.position.set(.21,.44,.48);sg.rotation.x=-.65;dynamicMesh(cylinderGeo,woodLight,sg,0,.3,0,.02,1.27,.02);dynamicMesh(detail.beveledBox(.39,.34,.06,.03),metal,sg,0,-.42,.02);g.add(sg);arms[0].rotation.x=-.48;arms[1].rotation.x=-.53;}
-    for(const arm of arms)collapseRigid(arm);for(const knee of knees)collapseRigid(knee);collapseRigid(g,new Set([...legs,...arms]));people.push({group:g,x,z,heading,legs,arms,knees,index,shovel});return g;
+    for(const arm of arms)collapseRigid(arm);for(const knee of knees)collapseRigid(knee,new Set(ankles));collapseRigid(g,new Set([...legs,...arms]));people.push({group:g,x,z,heading,legs,arms,knees,ankles,index,shovel});return g;
   }
-  resident(5.9,17,pi,coatBlue,0);resident(-6.4,-7,0,coatBrown,1);resident(-7.6,heroCafe?17:25.6,pi/2,coatWine,2,true);resident(-43.5,-62,pi,coatBlue,3);
-  // A compact local car has a bevelled pressed body, sloping glazing and rubber wheel sidewalls.
-  const car=new THREE.Group();root.add(car);let carZ=31,carSpeed=1.45;const carCollider={x:1.6,z:carZ,hx:.95,hz:1.95};colliders.push(carCollider);car.position.set(1.6,0,carZ);car.rotation.y=pi;
-  const carPaint=mat(0x617174,.3,{metalness:.54}),rubber=mat(0x141b20,.94),chrome=mat(0x717b7d,.23,{metalness:.85});
-  dynamicMesh(detail.carBody(),carPaint,car,0,0,0);
-  const frontGlass=dynamicMesh(detail.beveledBox(1.29,.57,.025,.012),glass,car,0,1.16,.72);frontGlass.rotation.x=.65;
-  const rearGlass=dynamicMesh(detail.beveledBox(1.28,.43,.025,.012),glass,car,0,1.19,-1.02);rearGlass.rotation.x=-.68;
-  for(const side of [-1,1]){
-    // Side windows follow the roof's tapered outline, with physical door trim below.
-    const sideShape=new THREE.Shape();sideShape.moveTo(-.93,1.02);sideShape.lineTo(.69,1.02);sideShape.lineTo(.43,1.34);sideShape.lineTo(-.72,1.35);sideShape.closePath();const sg=new THREE.ShapeGeometry(sideShape);sg.rotateY(-pi/2);dynamicMesh(sg,glass,car,side*.808,0,0);
-    const sideWindow=car.children[car.children.length-1];if(side===-1)sideWindow.material=glass.clone(),sideWindow.material.side=THREE.DoubleSide;
-    dynamicMesh(boxGeo,black,car,side*.818,1.19,-.13,.028,.36,.06);
-    dynamicMesh(boxGeo,chrome,car,side*.821,.98,-.11,.022,.025,1.72);
-    dynamicMesh(detail.beveledBox(.025,.045,.19,.012),chrome,car,side*.838,.89,-.42);
-    dynamicMesh(detail.beveledBox(.19,.12,.18,.035),carPaint,car,side*.88,1.05,.54);
-    for(const zz of [-1.12,1.12]){
-      const wheel=new THREE.Group();wheel.position.set(side*.79,.34,zz);wheel.rotation.z=pi/2;car.add(wheel);dynamicMesh(new THREE.TorusGeometry(.225,.075,8,20),rubber,wheel,0,0,0);wheel.children[0].rotation.x=pi/2;const hub=dynamicMesh(new THREE.CylinderGeometry(.18,.18,.055,16),metal,wheel,0,0,0);for(let k=0;k<5;k++){const spoke=dynamicMesh(boxGeo,chrome,wheel,Math.sin(k*pi*.4)*.09,-side*.043,Math.cos(k*pi*.4)*.09,.045,.018,.12);spoke.rotation.y=k*pi*.4;}}
-    dynamicMesh(detail.beveledBox(.44,.16,.06,.04),lampMaterial,car,side*.55,.76,1.82);dynamicMesh(detail.beveledBox(.34,.14,.05,.03),new THREE.MeshBasicMaterial({color:0x853b32}),car,side*.58,.76,-1.85);const glowSprite=glow(0,0,0,1.0);root.remove(glowSprite);car.add(glowSprite);glowSprite.position.set(side*.55,.76,1.87);
-  }
-  dynamicMesh(detail.snowCap(1.40,1.25,.03,61),snow,car,0,1.29,-.16);
-  dynamicMesh(detail.beveledBox(1.3,.16,.09,.035),black,car,0,.53,1.84);dynamicMesh(boxGeo,chrome,car,0,.59,1.9,1.32,.025,.035);
-  dynamicMesh(detail.beveledBox(.38,.16,.018,.008),paper,car,0,.53,1.905);dynamicMesh(detail.beveledBox(.35,.15,.02,.008),paper,car,0,.57,-1.9);
-  // Wiper blades rest against the windscreen instead of a flat unbroken blue rectangle.
-  for(const xx of [-.38,.29]){const wiper=dynamicMesh(boxGeo,black,car,xx,1.03,.9,.014,.014,.38);wiper.rotation.y=-.25;}
+  resident(-6.1,19,pi,coatBlue,0);resident(-6.4,-7,0,coatBrown,1);resident(-7.6,heroCafe?17:25.6,pi/2,coatWine,2,true);resident(-43.5,-62,pi,coatBlue,3);
+  const car=new THREE.Group();car.name='Model Y';root.add(car);
+  let carZ=31,carSpeed=1.45;
+  const carCollider={x:1.6,z:carZ,hx:1.065,hz:2.42};colliders.push(carCollider);
+  car.position.set(1.6,.072,carZ);car.rotation.y=pi;
+  const roll=modelY(THREE,car,dynamicMesh,detail,collapseRigid);
+  const contact=new THREE.Mesh(new THREE.PlaneGeometry(3.8,7.4),new THREE.MeshBasicMaterial({
+    map:glowTex,color:0x101622,transparent:true,opacity:.82,depthWrite:false
+  }));
+  contact.rotation.x=-pi/2;contact.position.y=.078;car.add(contact);
   const headPools=[];for(const xx of [-.6,.6]){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.3,7),new THREE.MeshBasicMaterial({map:glowTex,color:0xfce8b7,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}));m.rotation.x=-pi/2;m.position.set(xx,.085,5);car.add(m);headPools.push(m);}
-  collapseRigid(car);
+
+  // Beyond the playable limits, continue the opposite bank and frame the
+  // open ends of the streets. No extra collision or navigation areas.
+  const bough=new THREE.ConeGeometry(1,1,9),needles=mat(0x243e3d);
+  function cedar(x,z,h){
+    cyl(wood,x,h*.27,z,.112,h*.54);
+    for(let j=0;j<4;j++){
+      const r=h*(.221-.043*j),y=h*(.35+.173*j);
+      instance(bough,needles,x,y,z,r,h*.405,r);
+      instance(bough,snow,x,y+h*.044,z,r*.92,h*.38,r*.92);
+    }
+  }
+  function cottage(x,z,angle,wide=false){
+    const h=2.94+rand()*1.36+(wide?1.65:0),w=5+rand()*2;
+    box(rand()>.5?wood:plaster,x,h/2,z,w,h,5,angle);
+    instance(roofGeo,roof,x,h,z,wide?6.3:w+1,3.6,wide?w+1:6.3,0,wide?angle+pi/2:angle);
+    instance(roofGeo,snow,x,h+.2,z,wide?6.42:w+1.13,3.64,wide?w+1.13:6.42,0,wide?angle+pi/2:angle);
+    const facade=(m,u,y,v,a,b,d)=>box(m,x+Math.cos(angle)*u+Math.sin(angle)*v,y,z-Math.sin(angle)*u+Math.cos(angle)*v,a,b,d,angle);
+    for(const side of [-1,1]){
+      const u=side*w*.25;
+      if(wide){
+        facade(wood,u,4,2.54,1.43,1.06,.13);
+        facade(side<0?dimWarm:glass,u,4,2.62,1.32,.94,.05);
+        facade(black,u,4,2.66,.08,1,.04);
+      }
+      facade(black,u,1.84,2.52,1.66,1.38,.14);
+      for(const dir of [-1,1])facade(rand()<.42?dimWarm:glass,u+.38*dir,1.84,2.61,.71,1.18,.045);
+      facade(snow,u,1.16,2.65,1.78,.13,.31);
+    }
+  }
+  box(wall,-78,-.46,-57,15,1.2,99);
+  box(snow,-78,.24,-57,15.3,.35,99);
+  for(let i=0;i<8;i++){
+    const z=-94+i*10;
+    if(i!==4)cottage(-76.5-rand()*2,z,pi/2,i%3===0);
+    if(i%2===0)tree(-71.85,z+1,i);
+    if(i!==2)cedar(-72-rand(),z+1+rand()*4,4+rand()*5);
+    if(i===4)for(let j=0;j<4;j++)cedar(-76-rand()*3,z-4+j*2,6+rand()*5);
+    ball(snow,-71,.33,z,1.24,.43+rand()*.52,5.8);
+  }
+  for(let i=0;i<10;i++){
+    cedar(-54+i*2.1,-92-rand()*4,5+rand()*6);
+    cedar(-21+i*2.64,-47-rand()*3,5+rand()*5);
+  }
+  for(const x of [-16,-7,7])cottage(x,-42,0);
+  for(const x of [-31,-23,-14])cottage(x,-22,pi);
+  for(const x of [-19,8]){
+    for(let i=0;i<5;i++){
+      const z=56+i*4;
+      cedar(x+rand()*2,z,4+rand()*6);
+      ball(snow,x,.12,z,2.16,.62+rand()*.42,3.08);
+    }
+  }
+  for(const x of [-18,-9,0,10])cottage(x,82,pi);
+  for(let i=0;i<7;i++)cedar(-26+i*2.7,-27,4+rand()*3);
+  // Snow-covered fence at the end of the warehouse path.
+  for(let i=0;i<7;i++){
+    const x=-52.5+i*2.65;
+    box(wood,x,.75,-87,.14,1.5,.14);
+    box(wood,x+1.32,.94,-87,2.68,.57,.09);
+    box(snow,x+1.32,1.3,-87,2.7,.17,.23);
+    ball(snow,x,.01,-87,2,.47+rand()*.4,1.27);
+  }
   // Draw static details in a small number of shared instanced batches.
   for(const [material,geometries] of freeBatches){const mesh=new THREE.Mesh(detail.merge(geometries),material);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);}
   for(const {geometry,material,matrices} of batches.values()){const mesh=new THREE.InstancedMesh(geometry,material,matrices.length);matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.castShadow=material!==lampMaterial;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);}
@@ -357,16 +407,22 @@ export function createWorld(THREE, scene, { mobile = false, heroCafe = false, ga
     {id:'river',title:'川辺の冬景色',label:'川辺のベンチ',description:'暗い水面がゆっくり揺れている。風の合間に、遠くの街の音がかすかに届く。',x:-49.7,z:-71,radius:4.3},
     {id:'shrine',title:'路地の小さな社',label:'小さな社',description:'鳥居にも、枝先にも、厚い雪。ここだけ少し、時間がゆっくり流れている。',x:16,z:-37,radius:4}
   ];
-  function update(dt,time,player){
-    for(const p of people){const phase=time*.7+p.index*2.5;const walk=p.shovel?0:Math.sin(time*3+p.index);p.group.position.x=p.x+(p.index===3?.45:0)*Math.sin(phase);p.group.position.z=p.z+(p.shovel?0:Math.sin(phase)*5);p.group.rotation.y=p.shovel?p.heading:(Math.cos(phase)<0?pi:0);p.legs.forEach((l,i)=>l.rotation.x=walk*.23*(i?1:-1));p.knees.forEach((k,i)=>k.rotation.x=Math.max(0,walk*(i?1:-1))*.22);p.group.position.y=p.shovel?0:Math.abs(Math.sin(time*3+p.index))*.012;if(!p.shovel)p.arms.forEach((a,i)=>a.rotation.x=walk*.21*(i?-1:1));else p.group.rotation.z=Math.sin(time*1.3)*.055;}
+  function update(dt,time,player,height){
+    for(const p of people){
+      if(!p.shovel)walkResident(p,time,height);
+      else{
+        p.group.position.y=height?.(p.x,p.z)??.066;
+        p.group.rotation.z=Math.sin(time*1.3)*.055;
+      }
+    }
     // Brake smoothly for anyone in front of the bonnet; crossing the road never teleports the car.
     const inLane=player&&Math.abs(player.x-1.6)<1.65;
     const ahead=inLane?carZ-player.z:Infinity;
-    const desired=ahead>0&&ahead<9?Math.max(0,Math.min(1.45,(ahead-3.4)*.45)):1.45;
+    const desired=ahead>0&&ahead<9?Math.max(0,Math.min(1.45,(ahead-3.8)*.45)):1.45;
     carSpeed+=(desired-carSpeed)*(1-Math.exp(-dt*3.5));
     let travel=carSpeed*dt;
-    if(ahead>0&&ahead<9)travel=Math.min(travel,Math.max(0,ahead-3.1));
-    carZ-=travel;
+    if(ahead>0&&ahead<9)travel=Math.min(travel,Math.max(0,ahead-3.45));
+    carZ-=travel;roll(travel);
     // The far end is beyond the walking street. Respawn only when the arrival is out of sight.
     if(carZ < -58){
       if(!player||Math.hypot(player.x-1.6,player.z-53)>42){carZ=53;carSpeed=1.45;}

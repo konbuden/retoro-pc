@@ -109,13 +109,16 @@ async function init() {
   world=createWorld(THREE,scene,{mobile,heroCafe:heroLoaded});
   world.bounds={minX:-8.6,maxX:4,minZ:24.3,maxZ:55.85};
   world.spots=world.spots.filter(spot=>['coffee','warehouse','river'].includes(spot.id));
-  backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'),{minX:-74,maxX:23,minZ:-94,maxZ:56});
+  backdropRendering=trimCafeBackdrop(THREE,scene.getObjectByName('Snowlight town'),{minX:-86,maxX:23,minZ:-106,maxZ:88});
   if(hero){hero.scene.position.set(-12.1,0,35);hero.scene.rotation.y=Math.PI/2;hero.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material.transparent&&o.material.opacity<.5);o.receiveShadow=true;}});scene.add(hero.scene);createCafeWindowBay(THREE,hero.scene);}
   world.spawn={x:-3.25,z:43.8,yaw:.19};
   for(const z of [33.2,37.8]){const light=new THREE.PointLight(0xffbb78,6,6,2);light.position.set(-7.9,1.85,z);scene.add(light);}
   const interior=new THREE.PointLight(0xffca91,8,7,2);interior.position.set(-10.1,2.3,35.25);interior.name='Café centre pendant fill';scene.add(interior);
-  if(garden){world.spawn={x:-4.3,z:61.4,yaw:Math.PI-.039};pitch=.015;}
+  if(garden){world.spawn={x:-4.3,z:61.4,yaw:Math.PI-.039};pitch=-.097;}
+  if(startAt==='street'){world.spawn={x:-4.05,z:24.5,yaw:-2.34};pitch=-.15;}
   if(startAt==='path'){world.spawn={x:-5.75,z:43.8,yaw:Math.PI};pitch=-.115;}
+  if(startAt==='lane'){world.spawn={x:-5.8,z:24.7,yaw:.04};pitch=-.12;}
+  world.spawn.pitch=pitch;
   position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw;
   snow=makeSnow();footprints=makeFootprints();breath=makeBreath();
   cinema=createCinema(THREE,renderer,camera,{mobile});
@@ -292,7 +295,7 @@ function loop(now) {
     keyLight.position.set(position.x-18,32,position.z-12);keyLight.target.position.set(position.x,0,position.z);
     if(started){frameIntervals.push(elapsed);if(frameIntervals.length>600)frameIntervals.shift();animatePlayer(dt);}
     else {camera.position.set(position.x,eyeY,position.z);camera.rotation.set(pitch,yaw+Math.sin(time*.11)*.035,0);}
-    world.update?.(dt,time,position);
+    world.update?.(dt,time,position,cafeGround.heightAt);
     cafeGround?.update(dt,time,camera);
     snow.material.uniforms.clock.value=time;
     snow.material.uniforms.origin.value.set(position.x,0,position.z);
@@ -309,7 +312,7 @@ $('startButton').addEventListener('click',async()=>{
   started=true;$('opening').hidden=true;$('hud').hidden=false;$('touchControls').hidden=!mobile;
   syncPause();
   if(audioWanted) {const enabled=await audio.unlock();if(!enabled){toast('音を再生するには「設定」から街の音を入れてください。');audioWanted=false;$('soundSetting').checked=false;}}
-  if(!garden&&startAt!=='path')toast('商店街の南端、雪の庭の案内板から玄関へ。');
+  if(!garden&&!startAt)toast('商店街の南端、雪の庭の案内板から玄関へ。');
 });
 $('openingAudio').addEventListener('click',()=>{audioWanted=!audioWanted;$('openingAudio').setAttribute('aria-pressed',String(audioWanted));$('openingAudio').innerHTML=audioWanted?'音あり <span>♪</span>':'音なし <span>−</span>';$('soundSetting').checked=audioWanted;});
 $('soundSetting').addEventListener('change',async e=>{audioWanted=e.target.checked;if(audioWanted){const ok=await audio.unlock();if(!ok){e.target.checked=false;toast('音声を開始できませんでした。ブラウザの設定をご確認ください。');}syncPause();}else audio.setEnabled(false);});
@@ -318,7 +321,7 @@ $('qualitySetting').addEventListener('change',e=>{quality=e.target.value;automat
 $('mapButton').onclick=$('journalButton').onclick=()=>showDialog($('mapDialog'));
 $('settingsButton').onclick=()=>showDialog($('settingsDialog'));
 $('viewButton').onclick=()=>setViewOnly(true);$('restoreView').onclick=()=>setViewOnly(false);
-$('resetPosition').onclick=()=>{position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;pitch=garden?.015:startAt==='path'?-.115:-.29;clearInput();dialogs.forEach(d=>d.close());syncPause();toast('開始位置に戻りました。');};
+$('resetPosition').onclick=()=>{position={x:world.spawn.x,z:world.spawn.z};yaw=world.spawn.yaw||0;pitch=world.spawn.pitch;clearInput();dialogs.forEach(d=>d.close());syncPause();toast('開始位置に戻りました。');};
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('dialog').close();syncPause();}));
 dialogs.forEach(dialog=>{dialog.addEventListener('close',syncPause);dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){dialog.close();syncPause();}});});
 
