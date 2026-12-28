@@ -1,7 +1,7 @@
 import {Reflector} from './vendor/Reflector.js';
 import {sample,relief,snowFinish,water} from './thaw.js';
 const BOUNDS={minX:-8.1,maxX:4,minZ:24,maxZ:45};
-const inside=(x,z)=>x>=-8.1&&x<=4&&z>=24&&z<=45;
+const inside=(x,z)=>x>=-8.10001&&x<=4&&z>=24&&z<=45;
 function groundSurface(x,z){
   const {wet,packed,bank}=sample(x,z);
   return wet>.55?'slush':packed>.27&&bank<.25?'packed':'snow';
