@@ -45,3 +45,39 @@ for(const [x,z] of [[.3,1],[.3,8],[-3,8],[-3,4],[-3,9],[.3,9.6]]){
 }
 assert.ok(resolveMovement({x:.3,z:4.55},4,0,yard.colliders,yard.bounds).x<1.76);
 console.log('Garden gate, front step, shed path and hedge collision passed');
+
+const {connectGarden}=await import('../games/snowlight/garden.js');
+connectGarden(THREE,scene,world,ground);
+assert.ok(world.spots.find(s=>s.id==='gate'&&s.z===69.5));
+const trip=[[-5.75,35.7],[-5.75,56],[-4.3,61.4],[-4.37,69.5],[-4.37,70]];
+let walker={x:trip[0][0],z:trip[0][1]};
+for(const [x,z] of [...trip.slice(1),...trip.slice(0,-1).reverse()]){
+  const from={...walker},steps=Math.ceil(Math.hypot(from.x-x,from.z-z)/.06);
+  for(let i=1;i<=steps;i++){
+    const nx=from.x+(x-from.x)*i/steps,nz=from.z+(z-from.z)*i/steps;
+    const next=resolveMovement(walker,nx-walker.x,nz-walker.z,world.colliders,world.bounds);
+    assert.ok(Math.hypot(next.x-nx,next.z-nz)<1e-5,JSON.stringify({next,nx,nz}));
+    const height=ground.heightAt(nx,nz);
+    assert.ok(height>0&&height<.6);
+    if(Math.abs(nz-56)<.12)assert.ok(Math.abs(height-ground.heightAt(walker.x,walker.z))<.04);
+    walker=next;
+  }
+}
+console.log('Connected café to courtyard round trip passed');
+
+const cat=scene.getObjectByName('Courtyard tabby');
+const camera=new THREE.PerspectiveCamera();
+camera.position.set(-4,1.9,61);
+let last=cat.position.clone(),travel=0,rests=0;
+for(let tick=1;tick<=1200;tick++){
+  ground.update(1/30,tick/30,camera);
+  const step=cat.position.distanceTo(last);
+  assert.ok(step<.09,'tabby stays on a continuous path');
+  if(step<.0001)rests++;
+  travel+=step;last.copy(cat.position);
+  const {x,y,z}=cat.position;
+  assert.ok(Math.abs(y-ground.heightAt(-4-x,71-z))<.001);
+  assert.ok(!yard.colliders.some(c=>Math.abs(x-c.x)<c.hx+.1&&Math.abs(z-c.z)<c.hz+.1));
+}
+assert.ok(travel>15&&rests>30);
+console.log('Garden cat walk, snow contact and pauses passed');

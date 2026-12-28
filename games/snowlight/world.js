@@ -279,6 +279,10 @@ export function createWorld(THREE, scene, { mobile = false, heroCafe = false, ga
   box(wood,16,1.4,-47,5,2.8,4);instance(roofGeo,snow,16,2.8,-47,6.5,2.2,5.8);box(black,16,1.4,-44.96,1.8,2.5,.08);box(warm,16,2,-44.89,.65,.7,.05);box(wood,16,.2,-43.6,4,.4,1.1);collide(16,-47,2.6,2.1);
   for(const x of [13.8,18.2]){cyl(red,x,1.8,-39,.14,3.6);ball(snow,x,3.6,-39,.2,.12,.2);collide(x,-39,.2,.2);}box(red,16,3.35,-39,5.7,.22,.3);box(red,16,2.88,-39,4.7,.16,.2);box(snow,16,3.53,-39,5.9,.16,.41);label('小さな社',16,2.74,-38.82,.65,.9,0,{bg:'#554a3e',color:'#decda7'});
   // Junction wayfinding and street furniture.
+  cyl(wood,-7.35,1.15,52,.066,2.3);
+  label('雪の庭 ↑',-7.35,1.95,51.94,1.72,.46,pi,{bg:'#36483f',color:'#fff6dc',lit:true});
+  label('喫茶こはく ↑',-7.35,1.95,52.06,1.72,.46,0,{bg:'#36483f',color:'#fff6dc',lit:true});
+  box(snow,-7.35,2.25,52,1.82,.14,.26);collide(-7.35,52,.13,.13);
   cyl(wood,-6.6,1.4,-30,.075,2.8);label('← 倉庫と川辺',-6.6,2.42,-29.86,2.55,.52,0,{bg:'#394b50',color:'#ebe5cf'});label('中町通り →',-6.6,1.83,-29.85,2.3,.46,0,{bg:'#d8d6c9',color:'#33464b'});box(snow,-6.6,2.73,-29.84,2.7,.12,.28);collide(-6.6,-30,.18,.18);
   label('中 町 通 り',0,5.3,-24.5,5.4,.8,0,{bg:'#c9d2cd',color:'#354b50'});for(const x of [-4,4])cyl(metal,x,2.8,-24.5,.07,5.6);beam(metal,[-4,5.75,-24.5],[4,5.75,-24.5],.06);
   // Telephone box and the blue vending machine at a sheltered corner.
@@ -365,7 +369,7 @@ export function createWorld(THREE, scene, { mobile = false, heroCafe = false, ga
     carZ-=travel;
     // The far end is beyond the walking street. Respawn only when the arrival is out of sight.
     if(carZ < -58){
-      if(!player||Math.hypot(player.x-1.6,player.z-70)>42){carZ=70;carSpeed=1.45;}
+      if(!player||Math.hypot(player.x-1.6,player.z-53)>42){carZ=53;carSpeed=1.45;}
       else carZ=-65;
     }
     car.position.set(1.6,0,carZ);carCollider.z=carZ;
